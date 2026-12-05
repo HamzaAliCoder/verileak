@@ -263,3 +263,55 @@ def self_referencing_form() -> bytes:
         {NameObject("/Fm1"): ref}
     )
     return _bytes(writer)
+
+
+# --- objects that no revision references ------------------------------------
+
+
+def orphan_string(number: int, text: str) -> bytes:
+    escaped = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+    return f"{number} 0 obj\n({escaped})\nendobj\n".encode("latin-1")
+
+
+def orphan_stream(number: int, payload: bytes, filters: tuple[str, ...] = ()) -> bytes:
+    data = payload
+    for name in reversed(filters):
+        if name == "/FlateDecode":
+            data = zlib.compress(data)
+        elif name == "/ASCII85Decode":
+            data = base64.a85encode(data, adobe=True)[2:]
+        elif name == "/ASCIIHexDecode":
+            data = data.hex().encode() + b">"
+    filt = (" /Filter [" + " ".join(filters) + "]") if filters else ""
+    head = f"{number} 0 obj\n<< /Length {len(data)}{filt} >>\nstream\n".encode()
+    return head + data + b"\nendstream\nendobj\n"
+
+
+def orphan_object_stream(number: int, members: list[bytes]) -> bytes:
+    """An object stream (/Type /ObjStm) whose members nobody references."""
+    offsets, body = [], b""
+    for member in members:
+        offsets.append(len(body))
+        body += member + b" "
+    header = " ".join(f"{900 + i} {o}" for i, o in enumerate(offsets)).encode() + b" "
+    data = zlib.compress(header + body)
+    head = (
+        f"{number} 0 obj\n<< /Type /ObjStm /N {len(members)} /First {len(header)} "
+        f"/Length {len(data)} /Filter /FlateDecode >>\nstream\n"
+    ).encode()
+    return head + data + b"\nendstream\nendobj\n"
+
+
+def with_orphans(*objects: bytes, base: bytes | None = None) -> bytes:
+    """Append objects after the final %%EOF: present in the file, unreferenced."""
+    return (base or plain("Quarterly summary")) + b"\n" + b"".join(objects)
+
+
+def with_object_streams(base: bytes) -> bytes:
+    """Re-save with compressed object streams and a cross-reference stream."""
+    import pikepdf
+
+    out = io.BytesIO()
+    with pikepdf.open(io.BytesIO(base)) as pdf:
+        pdf.save(out, object_stream_mode=pikepdf.ObjectStreamMode.generate)
+    return out.getvalue()

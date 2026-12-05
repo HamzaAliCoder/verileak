@@ -21,7 +21,10 @@ All notable changes are recorded here. The format follows
 - Adapters for text, Markdown, JSON, JSON Lines and CSV/TSV.
 - PDF adapter (technical spike):
   - every revision, read through two extraction paths;
-  - metadata, XMP, form fields, annotations, outlines and attachments.
+  - metadata, XMP, form fields, annotations, outlines and attachments;
+  - objects that no revision references, including members of object
+    streams, with per-object coverage gaps for undecodable data and a
+    `max_pdf_objects` bound on the reference walk.
 - Eight built-in detectors with evidence classes (validated, format,
   context).
 - Command line: `verileak scan`, `verileak verify`, `verileak version`.

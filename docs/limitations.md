@@ -19,6 +19,7 @@ the result `INCOMPLETE` or `UNSUPPORTED`.
 ## PDF
 
 **Inspected:**
+- objects in the file that no revision refers to (see below for limits);
 - page text through two paths: pypdf extraction (P1) and VeriLeak's own
   scan of content-stream strings (P2);
 - every incremental revision;
@@ -34,11 +35,14 @@ the result `INCOMPLETE` or `UNSUPPORTED`.
 - JavaScript;
 - encrypted documents that need a password;
 - streams that exceed a size limit or use an unsupported filter;
-- **unreferenced objects**: objects that no revision refers to are not scanned
-  yet. Every PDF therefore carries `pdf.unreferenced_objects:
-  NOT_INSPECTED_UNSUPPORTED`, so a PDF result is at best `UNSUPPORTED` unless
-  you accept that gap explicitly with `--accept-incomplete
-  pdf.unreferenced_objects`;
+- **unreferenced objects that cannot be decoded**: objects that no revision
+  refers to are scanned (strings, and stream data decoded with FlateDecode,
+  ASCII85Decode or ASCIIHexDecode). An object with another filter, a
+  predictor, corrupt data or data over the size limit is declared as
+  `pdf.unreferenced_object` for that object. In encrypted files unreferenced
+  objects cannot be decrypted and are declared as `pdf.unreferenced_objects:
+  NOT_INSPECTED_ENCRYPTED`. If no revision can be opened, which objects are
+  unreferenced is unknown, and that is declared too;
 - **text inside Form XObjects on the P2 path**: P1 (pypdf) reads this text,
   but VeriLeak's own scanner reads only the page content stream. Pages that
   use Form XObjects (including nested ones) carry
@@ -93,8 +97,9 @@ National Insurance numbers and Pakistani CNICs have no public checksum.
 - **Timeouts.** The deadline is checked between surfaces and between PDF
   pages. One pathological page or parser loop can take longer than the
   timeout. Isolated worker processes are planned.
-- **PDF object limit.** `max_pdf_objects` exists in the limits but is not
-  enforced yet.
+- **PDF object limit.** `max_pdf_objects` bounds the reference-graph walk
+  used to find unreferenced objects. When it is reached,
+  `pdf.unreferenced_objects` is declared `NOT_INSPECTED_LIMIT`.
 
 ## Privacy
 

@@ -39,6 +39,7 @@ from pypdf import PasswordType, PdfReader, apply_configuration
 from pypdf.errors import FileNotDecryptedError, LimitReachedError
 from pypdf.generic import DictionaryObject, IndirectObject
 
+from verileak.adapters.pdf_objects import scan_unreferenced
 from verileak.engine import EncryptedContent, TargetContext, UnsupportedContent
 from verileak.errors import LimitExceeded
 from verileak.model import CoverageState
@@ -382,9 +383,6 @@ def inspect_pdf(data: bytes, ctx: TargetContext) -> None:
 
 def _inspect_pdf(data: bytes, ctx: TargetContext) -> None:
     limits = ctx.budget.limits
-    # Objects that no revision references are not scanned yet. Declared on
-    # every PDF so that a value hidden only there cannot yield success.
-    ctx.declare("pdf.unreferenced_objects", CoverageState.NOT_INSPECTED_UNSUPPORTED)
     if b"/Linearized" in data[:1024]:
         ctx.observe("pdf.linearized")
     ends = revision_ends(data)
@@ -397,14 +395,19 @@ def _inspect_pdf(data: bytes, ctx: TargetContext) -> None:
     if len(prefixes) > 1:
         ctx.observe("pdf.superseded_revision", detail=f"{len(prefixes) - 1}")
     last = len(prefixes) - 1
+    readers: list[PdfReader | None] = []
+    encrypted = False
     for rev in range(first, len(prefixes)):
         reader: PdfReader | None = None
         with ctx.channel("pdf.rev.structure", f"rev{rev}", revisions=(rev,)), _pypdf_errors():
             opened = PdfReader(io.BytesIO(prefixes[rev]), strict=False)
             if opened.is_encrypted:
+                encrypted = True
                 if opened.decrypt("") == PasswordType.NOT_DECRYPTED:
                     raise EncryptedContent
                 ctx.observe("pdf.encrypted_empty_user_password", instance=f"rev{rev}")
             reader = opened  # only a fully opened reader is inspected
+        readers.append(reader)
         if reader is not None:
             _inspect_revision(reader, ctx, rev, rev == last)
+    scan_unreferenced(data, readers, ctx, encrypted=encrypted)
