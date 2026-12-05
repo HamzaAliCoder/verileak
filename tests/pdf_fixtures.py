@@ -70,14 +70,13 @@ def _stream(content: bytes, filters: list[str]) -> StreamObject:
     return stream
 
 
-def incremental_redaction(secret_line: str, safe_line: str) -> bytes:
-    """REG-BUG-001 shape: revision 0 shows the value; an incremental update
-    replaces the page content (ASCII85 + Flate) with a redacted version."""
+def show_text(line: str) -> bytes:
+    """A content stream that draws one line of Helvetica text."""
+    escaped = line.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+    return f"BT /F1 12 Tf 72 720 Td ({escaped}) Tj ET".encode("latin-1")
 
-    def page_content(line: str) -> bytes:
-        escaped = line.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
-        return f"BT /F1 12 Tf 72 720 Td ({escaped}) Tj ET".encode("latin-1")
 
+def _writer_with_page(content: bytes, filters: list[str]) -> PdfWriter:
     writer = PdfWriter()
     page = writer.add_blank_page(612, 792)
     font = DictionaryObject(
@@ -85,22 +84,58 @@ def incremental_redaction(secret_line: str, safe_line: str) -> bytes:
             NameObject("/Type"): NameObject("/Font"),
             NameObject("/Subtype"): NameObject("/Type1"),
             NameObject("/BaseFont"): NameObject("/Helvetica"),
+            NameObject("/Encoding"): NameObject("/WinAnsiEncoding"),
         }
     )
     page[NameObject("/Resources")] = DictionaryObject(
         {NameObject("/Font"): DictionaryObject({NameObject("/F1"): writer._add_object(font)})}
     )
-    filters = ["/ASCII85Decode", "/FlateDecode"]
-    page[NameObject("/Contents")] = writer._add_object(_stream(page_content(secret_line), filters))
-    first = io.BytesIO()
-    writer.write(first)
+    page[NameObject("/Contents")] = writer._add_object(_stream(content, filters))
+    return writer
 
-    update = PdfWriter(io.BytesIO(first.getvalue()), incremental=True)
-    upage = update.pages[0]
-    upage[NameObject("/Contents")] = update._add_object(_stream(page_content(safe_line), filters))
+
+def _bytes(writer: PdfWriter) -> bytes:
     out = io.BytesIO()
-    update.write(out)
+    writer.write(out)
     return out.getvalue()
+
+
+def raw_page(content: bytes, filters: tuple[str, ...] = ("/FlateDecode",)) -> bytes:
+    """One page with a hand-written content stream (TJ arrays, hex strings, ...)."""
+    return _bytes(_writer_with_page(content, list(filters)))
+
+
+def incremental_redaction(
+    secret_line: str,
+    safe_line: str,
+    filters: tuple[str, ...] = ("/ASCII85Decode", "/FlateDecode"),
+) -> bytes:
+    """REG-BUG-001 shape: revision 0 shows the value; an incremental update
+    replaces the page content with a redacted version."""
+    first = _bytes(_writer_with_page(show_text(secret_line), list(filters)))
+    update = PdfWriter(io.BytesIO(first), incremental=True)
+    update.pages[0][NameObject("/Contents")] = update._add_object(
+        _stream(show_text(safe_line), list(filters))
+    )
+    return _bytes(update)
+
+
+def with_xmp(creator: str) -> bytes:
+    """Visible page text is harmless; the value is only in the XMP packet."""
+    writer = _writer_with_page(show_text("Quarterly summary"), ["/FlateDecode"])
+    packet = (
+        '<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>'
+        '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF '
+        'xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+        '<rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/">'
+        f"<dc:creator><rdf:Seq><rdf:li>{creator}</rdf:li></rdf:Seq></dc:creator>"
+        '</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>'
+    ).encode()
+    meta = _stream(packet, ["/FlateDecode"])
+    meta[NameObject("/Type")] = NameObject("/Metadata")
+    meta[NameObject("/Subtype")] = NameObject("/XML")
+    writer._root_object[NameObject("/Metadata")] = writer._add_object(meta)
+    return _bytes(writer)
 
 
 def with_extras(
@@ -186,11 +221,5 @@ def linearized(text: str) -> bytes:
 
 
 def big_flate(size: int) -> bytes:
-    """One page whose content stream decompresses to ``size`` bytes."""
-    body = b"BT /F1 12 Tf 72 720 Td (x) Tj ET\n" + b" " * size
-    writer = PdfWriter()
-    page = writer.add_blank_page(612, 792)
-    page[NameObject("/Contents")] = writer._add_object(_stream(body, ["/FlateDecode"]))
-    out = io.BytesIO()
-    writer.write(out)
-    return out.getvalue()
+    """One page whose content stream decompresses to more than ``size`` bytes."""
+    return raw_page(b"BT /F1 12 Tf 72 720 Td (x) Tj ET\n" + b" " * size)

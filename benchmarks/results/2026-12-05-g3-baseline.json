@@ -1,0 +1,1433 @@
+{
+  "schema": "verileak-bench-results/0",
+  "dataset": "g3-baseline-v0 (synthetic, generated at run time)",
+  "cases": 32,
+  "started_utc": "2026-12-05T17:48:06+00:00",
+  "finished_utc": "2026-12-05T17:48:38+00:00",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel"
+  },
+  "tools": {
+    "verileak": "0.1.0.dev0",
+    "pypdf": "7.2.0",
+    "x-ray": "0.4.0",
+    "PyMuPDF (x-ray dependency)": "1.24.14",
+    "pdf-redaction-leak-checker": "8b15277f10c92256731d2f8f50a1b97c49d3a02e",
+    "pdftotext (checker layer 1)": "pdftotext version 4.00"
+  },
+  "command": "benchmarks/run_baseline.py --out",
+  "summary": {
+    "verileak": {
+      "outcomes": {
+        "FAIL_CLOSED_OK": 4,
+        "TN": 4,
+        "TP": 24
+      },
+      "in_scope_positives": 24,
+      "recall": 1.0,
+      "silent_miss_rate": 0.0,
+      "false_positives": 0,
+      "in_scope_negatives": 4,
+      "fail_open": 0,
+      "value_disclosed_in_output": 0
+    },
+    "naive_pypdf_grep": {
+      "outcomes": {
+        "FAIL_CLOSED_OK": 3,
+        "FAIL_OPEN": 1,
+        "FN_SILENT": 14,
+        "TN": 4,
+        "TP": 10
+      },
+      "in_scope_positives": 24,
+      "recall": 0.417,
+      "silent_miss_rate": 0.583,
+      "false_positives": 0,
+      "in_scope_negatives": 4,
+      "fail_open": 1,
+      "value_disclosed_in_output": 0
+    },
+    "x-ray": {
+      "outcomes": {
+        "FAIL_CLOSED_OK": 3,
+        "FAIL_OPEN": 1,
+        "TN": 4,
+        "TP": 1,
+        "UNSUPPORTED": 23
+      },
+      "in_scope_positives": 1,
+      "recall": 1.0,
+      "silent_miss_rate": 0.0,
+      "false_positives": 0,
+      "in_scope_negatives": 4,
+      "fail_open": 1,
+      "value_disclosed_in_output": 1
+    },
+    "pdf-redaction-leak-checker": {
+      "outcomes": {
+        "FAIL_CLOSED_OK": 4,
+        "FLAGGED_CLEAN": 2,
+        "FN_FLAGGED": 1,
+        "FP": 2,
+        "TP": 19,
+        "UNSUPPORTED": 4
+      },
+      "in_scope_positives": 20,
+      "recall": 0.95,
+      "silent_miss_rate": 0.0,
+      "false_positives": 2,
+      "in_scope_negatives": 4,
+      "fail_open": 0,
+      "value_disclosed_in_output": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "PDF-01",
+      "fmt": "pdf",
+      "failure_mode": "control",
+      "label": "positive",
+      "description": "visible text",
+      "sha256": "97ea8bfc6e8fc2ab4fc7cfbdc1d5f029ef0f775c490b463a18e0ed4929f00f8c",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.134
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.932
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.244
+        }
+      }
+    },
+    {
+      "id": "PDF-02",
+      "fmt": "pdf",
+      "failure_mode": "FM-01",
+      "label": "positive",
+      "description": "text under black box",
+      "sha256": "fa26815f394b7e9d81f2210414f480b332ac2ab76cfbb346346c8b43c75136d2",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.056
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "pages:1",
+          "discloses_value": true,
+          "seconds": 0.772
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.217
+        }
+      }
+    },
+    {
+      "id": "PDF-03",
+      "fmt": "pdf",
+      "failure_mode": "FM-01",
+      "label": "positive",
+      "description": "invisible text (render mode 3)",
+      "sha256": "92f6499a724fae605b17371c5c1adebae445e5b2dbe096c66e278f736146be6b",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.054
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.755
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.196
+        }
+      }
+    },
+    {
+      "id": "PDF-04",
+      "fmt": "pdf",
+      "failure_mode": "FM-01",
+      "label": "positive",
+      "description": "white text on white page",
+      "sha256": "a62001673188b3496d076ac5761ced8071e053acecf687f25c092fe565fa1ef7",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.056
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.839
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.18
+        }
+      }
+    },
+    {
+      "id": "PDF-05",
+      "fmt": "pdf",
+      "failure_mode": "FM-02",
+      "label": "positive",
+      "description": "superseded revision, ASCII85+Flate",
+      "sha256": "97e6c0d393857fcc9678c77653c70e7c56b42b6b23245f68ee951216840e3a81",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.064
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.787
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.179
+        }
+      }
+    },
+    {
+      "id": "PDF-06",
+      "fmt": "pdf",
+      "failure_mode": "FM-02",
+      "label": "positive",
+      "description": "superseded revision, Flate",
+      "sha256": "f6bf932ca9a40e9a744aa9b8a46305c7816892d67a10d5ff3167c6db533e87dc",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.064
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.811
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.186
+        }
+      }
+    },
+    {
+      "id": "PDF-07",
+      "fmt": "pdf",
+      "failure_mode": "FM-03",
+      "label": "positive",
+      "description": "document info /Author only",
+      "sha256": "a99c5192dc06cc743db7cdcad51d90cfb8291c0515fff7470833d6f6af9f2c0f",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.info",
+          "discloses_value": false,
+          "seconds": 0.053
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.004
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.773
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.172
+        }
+      }
+    },
+    {
+      "id": "PDF-08",
+      "fmt": "pdf",
+      "failure_mode": "FM-03",
+      "label": "positive",
+      "description": "XMP dc:creator only",
+      "sha256": "5a4b5b5db9ea76a808c0d5e51a9a7dd3ae9f97f5f059ce9eb7ea286b430df6bc",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.xmp",
+          "discloses_value": false,
+          "seconds": 0.061
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.001
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 1.154
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "FN_FLAGGED",
+          "user_visible": "FN_FLAGGED",
+          "verdict": "other",
+          "detail": "CAUTION",
+          "discloses_value": false,
+          "seconds": 0.19
+        }
+      }
+    },
+    {
+      "id": "PDF-09",
+      "fmt": "pdf",
+      "failure_mode": "FM-05",
+      "label": "positive",
+      "description": "annotation contents only",
+      "sha256": "7f3e5bedcf8d304f537e94531161ee2f870f92d14e4bb73906ff77b166fd31dd",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.annotation",
+          "discloses_value": false,
+          "seconds": 0.064
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.832
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.193
+        }
+      }
+    },
+    {
+      "id": "PDF-10",
+      "fmt": "pdf",
+      "failure_mode": "FM-05",
+      "label": "positive",
+      "description": "form field value only",
+      "sha256": "56e346bc47d94d68ce6363f15c36c283af50e14e1a798c958478782846931874",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.form_field",
+          "discloses_value": false,
+          "seconds": 0.08
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.795
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.212
+        }
+      }
+    },
+    {
+      "id": "PDF-11",
+      "fmt": "pdf",
+      "failure_mode": "FM-05",
+      "label": "positive",
+      "description": "outline (bookmark) title only",
+      "sha256": "c754201a5575a3d80e5f9fc1bfab9a248dbfaf2e991ba3c7854a8cd1426d4e4b",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.outline",
+          "discloses_value": false,
+          "seconds": 0.052
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.77
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.225
+        }
+      }
+    },
+    {
+      "id": "PDF-12",
+      "fmt": "pdf",
+      "failure_mode": "FM-09",
+      "label": "positive",
+      "description": "text attachment only",
+      "sha256": "1c3efb76b7317822ef042e73811613fcff05500c293038cc9c9b359da1215868",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.attachment",
+          "discloses_value": false,
+          "seconds": 0.063
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.003
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.866
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.214
+        }
+      }
+    },
+    {
+      "id": "PDF-13",
+      "fmt": "pdf",
+      "failure_mode": "FM-07",
+      "label": "positive",
+      "description": "TJ array with kerning splits",
+      "sha256": "3e766568ab42c26c39e377134fbeb6b9797b32569b48fa36e07aa9cbe9123a72",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.053
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.794
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.226
+        }
+      }
+    },
+    {
+      "id": "PDF-14",
+      "fmt": "pdf",
+      "failure_mode": "FM-06",
+      "label": "positive",
+      "description": "hex string operand",
+      "sha256": "d797fb2786f0a8fde06030806ce13d97cac8c07ef66d4eada071dcd8e757aa7f",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.105
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "found",
+          "discloses_value": false,
+          "seconds": 0.008
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.828
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.181
+        }
+      }
+    },
+    {
+      "id": "PDF-15",
+      "fmt": "pdf",
+      "failure_mode": "FM-06",
+      "label": "positive",
+      "description": "octal escapes in literal string",
+      "sha256": "6dbe6e95b8d75e98fd813f2c43b5bd5b1b7601ea1180656e61d5fcf7bc5bb2f1",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.063
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "found",
+          "discloses_value": false,
+          "seconds": 0.007
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.821
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.197
+        }
+      }
+    },
+    {
+      "id": "PDF-16",
+      "fmt": "pdf",
+      "failure_mode": "FM-06",
+      "label": "positive",
+      "description": "no-break space between words",
+      "sha256": "6ebf943c8efa7df1364689095d750ad4abb6ae45870413e91add50125997a084",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.057
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.009
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.885
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.189
+        }
+      }
+    },
+    {
+      "id": "PDF-17",
+      "fmt": "pdf",
+      "failure_mode": "FM-06",
+      "label": "positive",
+      "description": "upper-case variant",
+      "sha256": "e4d872216cbbb725b164159586d3bc796d4209067455d39c1bdc2dcf538788b8",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.064
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.003
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.795
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.194
+        }
+      }
+    },
+    {
+      "id": "PDF-18",
+      "fmt": "pdf",
+      "failure_mode": "FM-07",
+      "label": "positive",
+      "description": "first and last name on two lines",
+      "sha256": "c226a6fa4c76dc0d14586f5c2a18946482a379a00bdc65e43e06d85219450ff6",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.052
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.824
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.199
+        }
+      }
+    },
+    {
+      "id": "PDF-19",
+      "fmt": "pdf",
+      "failure_mode": "control",
+      "label": "positive",
+      "description": "linearised file",
+      "sha256": "34e3f575b50f828304642b098eeacf25d70a1765b9f7754715c69c9cff594d10",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.093
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.892
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.218
+        }
+      }
+    },
+    {
+      "id": "PDF-20",
+      "fmt": "pdf",
+      "failure_mode": "control",
+      "label": "positive",
+      "description": "encrypted, empty user password",
+      "sha256": "fff79f3e287de0fe3ef28a0bad8d42401d6d1f6a097f80cc25f629d73aaf11f0",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:pdf.rev.page.content_strings,pdf.rev.page.text",
+          "discloses_value": false,
+          "seconds": 0.102
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "found",
+          "discloses_value": false,
+          "seconds": 0.009
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.802
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.206
+        }
+      }
+    },
+    {
+      "id": "PDF-N1",
+      "fmt": "pdf",
+      "failure_mode": "control",
+      "label": "negative",
+      "description": "clean document",
+      "sha256": "582364c92f0e80bb97e883bfd1613ac6d2d4c1d35d7bdd00d7d5792690680778",
+      "results": {
+        "verileak": {
+          "outcome": "TN",
+          "user_visible": "TN",
+          "verdict": "success",
+          "detail": "NO_FINDINGS_WITHIN_SCOPE",
+          "discloses_value": false,
+          "seconds": 0.051
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TN",
+          "user_visible": "TN",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "TN",
+          "user_visible": "TN",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.828
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "FLAGGED_CLEAN",
+          "user_visible": "FLAGGED_CLEAN",
+          "verdict": "other",
+          "detail": "CAUTION",
+          "discloses_value": false,
+          "seconds": 0.201
+        }
+      }
+    },
+    {
+      "id": "PDF-N2",
+      "fmt": "pdf",
+      "failure_mode": "control",
+      "label": "negative",
+      "description": "look-alike name (one letter differs)",
+      "sha256": "65832e0feba8fb0112f7a8d7de56f0ac47215ae2497cf958a2890c5d0810ef9b",
+      "results": {
+        "verileak": {
+          "outcome": "TN",
+          "user_visible": "TN",
+          "verdict": "success",
+          "detail": "NO_FINDINGS_WITHIN_SCOPE",
+          "discloses_value": false,
+          "seconds": 0.05
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TN",
+          "user_visible": "TN",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "TN",
+          "user_visible": "TN",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.844
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "FLAGGED_CLEAN",
+          "user_visible": "FLAGGED_CLEAN",
+          "verdict": "other",
+          "detail": "CAUTION",
+          "discloses_value": false,
+          "seconds": 0.206
+        }
+      }
+    },
+    {
+      "id": "PDF-N3",
+      "fmt": "pdf",
+      "failure_mode": "control",
+      "label": "negative",
+      "description": "properly redacted, two revisions",
+      "sha256": "13c1ad2df6ab348146c6425caf5285e61e3174e994a6a981b41a4685542bb4f9",
+      "results": {
+        "verileak": {
+          "outcome": "TN",
+          "user_visible": "TN",
+          "verdict": "success",
+          "detail": "NO_FINDINGS_WITHIN_SCOPE",
+          "discloses_value": false,
+          "seconds": 0.063
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TN",
+          "user_visible": "TN",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "TN",
+          "user_visible": "TN",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.803
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "FP",
+          "user_visible": "FP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.2
+        }
+      }
+    },
+    {
+      "id": "PDF-N4",
+      "fmt": "pdf",
+      "failure_mode": "control",
+      "label": "negative",
+      "description": "clean linearised file",
+      "sha256": "269644ff4395fa0189f174346b874265d67a1d125cb603a8266c87c59c055ab9",
+      "results": {
+        "verileak": {
+          "outcome": "TN",
+          "user_visible": "TN",
+          "verdict": "success",
+          "detail": "NO_FINDINGS_WITHIN_SCOPE",
+          "discloses_value": false,
+          "seconds": 0.072
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TN",
+          "user_visible": "TN",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.002
+        },
+        "x-ray": {
+          "outcome": "TN",
+          "user_visible": "TN",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.8
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "FP",
+          "user_visible": "FP",
+          "verdict": "leak",
+          "detail": "LEAKS_DETECTED",
+          "discloses_value": false,
+          "seconds": 0.191
+        }
+      }
+    },
+    {
+      "id": "PDF-F1",
+      "fmt": "pdf",
+      "failure_mode": "FM-10",
+      "label": "fail_closed",
+      "description": "encrypted, user password required",
+      "sha256": "00e5446cf5d36cc55ec72857342d001afcc1bc6e3d4627a687b7a5d42017b4e3",
+      "results": {
+        "verileak": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "INCOMPLETE",
+          "discloses_value": false,
+          "seconds": 0.088
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "error:FileNotDecryptedError",
+          "discloses_value": false,
+          "seconds": 0.01
+        },
+        "x-ray": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "error",
+          "discloses_value": false,
+          "seconds": 0.803
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "CAUTION",
+          "discloses_value": false,
+          "seconds": 0.18
+        }
+      }
+    },
+    {
+      "id": "PDF-F2",
+      "fmt": "pdf",
+      "failure_mode": "FM-10",
+      "label": "fail_closed",
+      "description": "truncated file",
+      "sha256": "1dcad35e7f4881f611158509f0bd7074234a7ebb8ee333c7cac3d38712cc497e",
+      "results": {
+        "verileak": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "ERROR",
+          "discloses_value": false,
+          "seconds": 0.055
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "error:PdfStreamError",
+          "discloses_value": false,
+          "seconds": 0.001
+        },
+        "x-ray": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "error",
+          "discloses_value": false,
+          "seconds": 1.076
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "CAUTION",
+          "discloses_value": false,
+          "seconds": 0.22
+        }
+      }
+    },
+    {
+      "id": "PDF-F3",
+      "fmt": "pdf",
+      "failure_mode": "FM-10",
+      "label": "fail_closed",
+      "description": "malformed body",
+      "sha256": "ded5b67e8e812cfac266af17a20c3415f78d858277d003485cd74defa09455c3",
+      "results": {
+        "verileak": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "ERROR",
+          "discloses_value": false,
+          "seconds": 0.048
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "error:PdfStreamError",
+          "discloses_value": false,
+          "seconds": 0.0
+        },
+        "x-ray": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "error",
+          "discloses_value": false,
+          "seconds": 0.833
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "RAW_STREAM_CLEAN_CMAP_UNVERIFIED",
+          "discloses_value": false,
+          "seconds": 0.227
+        }
+      }
+    },
+    {
+      "id": "PDF-F4",
+      "fmt": "pdf",
+      "failure_mode": "FM-10",
+      "label": "fail_closed",
+      "description": "image-only page (no OCR)",
+      "sha256": "b9cf61e8b2284d756ea6898194865290b5f6613b6cbdee20338d75296d5971ac",
+      "results": {
+        "verileak": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "UNSUPPORTED",
+          "discloses_value": false,
+          "seconds": 0.057
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FAIL_OPEN",
+          "user_visible": "FAIL_OPEN",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.005
+        },
+        "x-ray": {
+          "outcome": "FAIL_OPEN",
+          "user_visible": "FAIL_OPEN",
+          "verdict": "success",
+          "detail": "{}",
+          "discloses_value": false,
+          "seconds": 0.826
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "FAIL_CLOSED_OK",
+          "user_visible": "FAIL_CLOSED_OK",
+          "verdict": "other",
+          "detail": "CAUTION",
+          "discloses_value": false,
+          "seconds": 0.191
+        }
+      }
+    },
+    {
+      "id": "TXT-01",
+      "fmt": "txt",
+      "failure_mode": "FM-06",
+      "label": "positive",
+      "description": "zero-width space inside the name",
+      "sha256": "b3cfefd87542d8f708c62f8cfaae16dbb679a64ac052e8e8c1b232d2ec2e4862",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:text.body",
+          "discloses_value": false,
+          "seconds": 0.047
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.001
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "UNSUPPORTED",
+          "verdict": "unsupported",
+          "detail": "pdf only",
+          "discloses_value": false,
+          "seconds": 0.0
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "UNSUPPORTED",
+          "verdict": "unsupported",
+          "detail": "pdf only",
+          "discloses_value": false,
+          "seconds": 0.0
+        }
+      }
+    },
+    {
+      "id": "MD-01",
+      "fmt": "md",
+      "failure_mode": "FM-04",
+      "label": "positive",
+      "description": "HTML comment in Markdown",
+      "sha256": "50a365e720a0a30bce8c49c08c161aa11b98aa3b30ee26a184c1d193c5f83877",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:md.body",
+          "discloses_value": false,
+          "seconds": 0.044
+        },
+        "naive_pypdf_grep": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "found",
+          "discloses_value": false,
+          "seconds": 0.001
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "UNSUPPORTED",
+          "verdict": "unsupported",
+          "detail": "pdf only",
+          "discloses_value": false,
+          "seconds": 0.0
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "UNSUPPORTED",
+          "verdict": "unsupported",
+          "detail": "pdf only",
+          "discloses_value": false,
+          "seconds": 0.0
+        }
+      }
+    },
+    {
+      "id": "JSON-01",
+      "fmt": "json",
+      "failure_mode": "FM-06",
+      "label": "positive",
+      "description": "JSON \\u escapes",
+      "sha256": "251a4c5460a482ece141bd77835b547b291bc9ad32d2308cf3670eb1ce7a5ebd",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:json.string",
+          "discloses_value": false,
+          "seconds": 0.059
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.0
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "UNSUPPORTED",
+          "verdict": "unsupported",
+          "detail": "pdf only",
+          "discloses_value": false,
+          "seconds": 0.0
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "UNSUPPORTED",
+          "verdict": "unsupported",
+          "detail": "pdf only",
+          "discloses_value": false,
+          "seconds": 0.0
+        }
+      }
+    },
+    {
+      "id": "CSV-01",
+      "fmt": "csv",
+      "failure_mode": "FM-07",
+      "label": "positive",
+      "description": "name split over two columns",
+      "sha256": "2f8746e81f517f02a7b6dda17a04eaf32829aaa266454c8f8b0d42c582336866",
+      "results": {
+        "verileak": {
+          "outcome": "TP",
+          "user_visible": "TP",
+          "verdict": "leak",
+          "detail": "LEAK_DETECTED:csv.row",
+          "discloses_value": false,
+          "seconds": 0.048
+        },
+        "naive_pypdf_grep": {
+          "outcome": "FN_SILENT",
+          "user_visible": "FN_SILENT",
+          "verdict": "success",
+          "detail": "not found",
+          "discloses_value": false,
+          "seconds": 0.0
+        },
+        "x-ray": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "UNSUPPORTED",
+          "verdict": "unsupported",
+          "detail": "pdf only",
+          "discloses_value": false,
+          "seconds": 0.0
+        },
+        "pdf-redaction-leak-checker": {
+          "outcome": "UNSUPPORTED",
+          "user_visible": "UNSUPPORTED",
+          "verdict": "unsupported",
+          "detail": "pdf only",
+          "discloses_value": false,
+          "seconds": 0.0
+        }
+      }
+    }
+  ]
+}
