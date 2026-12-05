@@ -1,0 +1,20 @@
+# Local hooks only: they run the locked tool versions from uv.lock.
+repos:
+  - repo: local
+    hooks:
+      - id: public-safety
+        name: public-safety guard (no private material, no credentials)
+        entry: uv run python scripts/check_public_safety.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format --check
+        language: system
+        types: [python]
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check
+        language: system
+        types: [python]
