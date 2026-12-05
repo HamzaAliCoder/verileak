@@ -238,6 +238,8 @@ class Report:
     policy_summary: dict[str, Any] = field(default_factory=dict)
     limits: dict[str, Any] = field(default_factory=dict)
     schema: str = REPORT_SCHEMA
+    #: Output guard of the run (holds sensitive values in memory; never serialised).
+    guard: Any = field(default=None, repr=False, compare=False)
 
     @property
     def findings(self) -> tuple[Finding, ...]:
@@ -248,6 +250,27 @@ class Report:
 
     def exit_code(self) -> int:
         return self.status.exit_code
+
+    def to_json(self) -> str:
+        """Serialise to JSON through the output guard (raises OutputGuardError)."""
+        from verileak.report import render_json  # local import avoids a cycle
+
+        return render_json(self)
+
+    def to_text(self, *, color: bool = False) -> str:
+        """Render the human-readable report through the output guard."""
+        from verileak.report import render_text
+
+        return render_text(self, color=color)
+
+    def write_json(self, path: str) -> None:
+        """Write JSON to a new file. Nothing is written if the guard trips.
+
+        The file must not exist (mode ``x``): reports never overwrite files.
+        """
+        data = self.to_json()
+        with open(path, "x", encoding="utf-8", newline="\n") as fh:
+            fh.write(data)
 
     def to_dict(self) -> dict[str, Any]:
         return {
