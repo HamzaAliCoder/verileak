@@ -228,13 +228,12 @@ def main() -> int:
         "rows": rows,
     }
     args.out.mkdir(parents=True, exist_ok=True)
-    stamp = started.strftime("%Y-%m-%d")
-    (args.out / f"{stamp}-g3-baseline.json").write_text(
-        json.dumps(result, indent=2) + "\n", encoding="utf-8", newline=""
-    )
-    (args.out / f"{stamp}-g3-baseline.md").write_text(
-        render_markdown(result), encoding="utf-8", newline=""
-    )
+    stamp = started.strftime("%Y-%m-%dT%H%M%SZ")
+    # Mode "x": an existing result file is never overwritten.
+    with open(args.out / f"{stamp}-g3-baseline.json", "x", encoding="utf-8", newline="") as fh:
+        fh.write(json.dumps(result, indent=2) + "\n")
+    with open(args.out / f"{stamp}-g3-baseline.md", "x", encoding="utf-8", newline="") as fh:
+        fh.write(render_markdown(result))
     print(json.dumps(summary, indent=2))
     return 0
 
