@@ -4,7 +4,7 @@ Fail-closed verification that sensitive values are really gone from files.
 """
 
 from verileak._version import __version__
-from verileak.api import make_run, raise_for_status, scan_text
+from verileak.api import make_run, raise_for_status, scan, scan_text
 from verileak.budget import Limits
 from verileak.errors import (
     ConfigError,
@@ -56,5 +56,6 @@ __all__ = [
     "__version__",
     "make_run",
     "raise_for_status",
+    "scan",
     "scan_text",
 ]

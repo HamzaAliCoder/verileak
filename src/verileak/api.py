@@ -2,17 +2,20 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterable, Sequence
 from typing import Literal
 
+from verileak.adapters import get_adapter
 from verileak.budget import Limits
 from verileak.detectors import Detector, default_detectors
-from verileak.engine import Run
-from verileak.errors import ConfigError, LeakDetected, VerificationIncomplete
+from verileak.engine import Run, TargetContext
+from verileak.errors import ConfigError, LeakDetected, LimitExceeded, VerificationIncomplete
 from verileak.expected import ExpectedValues
 from verileak.fingerprint import FingerprintKey
+from verileak.loader import discover, read_bounded, sniff
 from verileak.matching import Backend
-from verileak.model import Report, Status
+from verileak.model import CoverageState, Report, Status
 from verileak.policy import Policy
 
 DetectorSpec = Literal["default", "none"] | Sequence[Detector]
@@ -53,6 +56,76 @@ def make_run(
         fingerprint_key=fingerprint_key,
         backend=backend,
     )
+
+
+def _inspect_file(run: Run, ctx: TargetContext, path: str) -> None:
+    with ctx.channel("fs.name") as names:
+        names.emit(path.replace("\\", "/"))
+    try:
+        data = read_bounded(path, run.limits.max_file_bytes)
+    except LimitExceeded as exc:
+        ctx.declare("file.content", CoverageState.NOT_INSPECTED_LIMIT)
+        ctx.diagnose(f"limit.{exc.kind}")
+        return
+    except OSError as exc:
+        ctx.declare("file.content", CoverageState.NOT_INSPECTED_ERROR)
+        ctx.diagnose("io.read_failed", exc=exc)
+        return
+    fmt = sniff(data, path)
+    adapter = get_adapter(fmt) if fmt else None
+    if adapter is None:
+        ctx.format = fmt
+        ctx.declare("file.content", CoverageState.NOT_INSPECTED_UNSUPPORTED)
+        return
+    adapter(data, ctx)
+
+
+_SKIPPED = {
+    "symlink": ("fs.symlink", CoverageState.NOT_INSPECTED_UNSUPPORTED),
+    "special": ("fs.special_file", CoverageState.NOT_INSPECTED_UNSUPPORTED),
+    "loop": ("fs.directory_loop", CoverageState.NOT_INSPECTED_UNSUPPORTED),
+    "missing": ("fs.missing", CoverageState.NOT_INSPECTED_ERROR),
+}
+
+
+def scan(
+    targets: str | os.PathLike[str] | Iterable[str | os.PathLike[str]],
+    *,
+    expected: ExpectedValues | Iterable[str] | None = None,
+    policy: Policy | None = None,
+    limits: Limits | None = None,
+    detectors: DetectorSpec = "default",
+    follow_symlinks: bool = False,
+    fingerprint_key: FingerprintKey | None = None,
+) -> Report:
+    """Verify files and directories (recursively). Inputs are never modified."""
+    paths = (
+        [os.fspath(targets)]
+        if isinstance(targets, (str, os.PathLike))
+        else [os.fspath(t) for t in targets]
+    )
+    if not paths:
+        raise ConfigError("no targets given")
+    run = make_run(
+        expected=expected,
+        policy=policy,
+        limits=limits,
+        detectors=detectors,
+        fingerprint_key=fingerprint_key,
+    )
+    for found in discover(paths, follow_symlinks=follow_symlinks):
+        ctx = run.context(found.path)
+        if found.kind == "file":
+            try:
+                _inspect_file(run, ctx, found.path)
+            except Exception as exc:  # noqa: BLE001 - any failure must fail closed (FC-1)
+                # Keep findings made before the failure; the target cannot succeed.
+                ctx.diagnose("error.engine", exc=exc)
+        else:
+            channel, state = _SKIPPED[found.kind]
+            ctx.declare(channel, state)
+        run.targets.append(ctx.finish(run.policy))
+    return run.report()
 
 
 def scan_text(

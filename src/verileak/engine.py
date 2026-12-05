@@ -16,7 +16,7 @@ The engine enforces two invariants that adapters cannot bypass:
 from __future__ import annotations
 
 import time
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from types import TracebackType
@@ -185,14 +185,26 @@ class ChannelHandle:
     def __enter__(self) -> Self:
         return self
 
-    def emit(self, text: str, where: str = "", path: str = "P1") -> None:
-        """Scan one extracted surface of this channel."""
+    def emit(
+        self,
+        text: str,
+        where: str = "",
+        path: str = "P1",
+        accept: Callable[[int, int], bool] | None = None,
+    ) -> None:
+        """Scan one extracted surface of this channel.
+
+        ``accept`` optionally filters hits by source span; adapters use it to
+        report only matches that a finer-grained surface could not see (for
+        example a name split across two CSV cells).
+        """
         self._ctx.budget.charge_surface(len(text))
         if path not in self._rec.paths:
             self._rec.paths.append(path)
         loc = replace(self._rec.location, instance=where or self._rec.location.instance)
         for hit in self._ctx.scanner.scan(text):
-            self._ctx.add_hit(hit, loc, path)
+            if accept is None or accept(hit.start, hit.end):
+                self._ctx.add_hit(hit, loc, path)
 
     def mark_partial(self) -> None:
         self._partial = True
@@ -224,6 +236,30 @@ class ChannelHandle:
             rec.state = CoverageState.NOT_INSPECTED_ERROR
             self._ctx.diagnose("adapter.exception", rec.location, exc)
         return True  # contained: other channels continue (fail closed via coverage)
+
+
+class ChannelGroup:
+    """Several channel handles filled by one extraction pass.
+
+    Nesting ``with a, b, c:`` would be wrong here: the innermost handle would
+    absorb an exception and the others would be marked as inspected. A group
+    applies the same outcome to every member.
+    """
+
+    def __init__(self, handles: list[ChannelHandle]) -> None:
+        self.handles = handles
+
+    def __enter__(self) -> tuple[ChannelHandle, ...]:
+        return tuple(self.handles)
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        tb: TracebackType | None,
+    ) -> bool:
+        results = [h.__exit__(exc_type, exc, tb) for h in self.handles]
+        return all(results) if exc is not None else False
 
 
 class TargetContext:
@@ -264,6 +300,10 @@ class TargetContext:
         rec = _Coverage(self.location(channel, instance, revisions=revisions, in_latest=in_latest))
         self._coverage.append(rec)
         return ChannelHandle(self, rec)
+
+    def channels(self, *names: str, instance: str = "") -> ChannelGroup:
+        """Declare several channels inspected by one pass; a failure applies to all."""
+        return ChannelGroup([self.channel(n, instance) for n in names])
 
     def declare(self, channel: str, state: CoverageState, instance: str = "") -> None:
         """Record a channel instance that is known but deliberately not inspected."""
