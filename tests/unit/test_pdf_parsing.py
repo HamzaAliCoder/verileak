@@ -71,3 +71,16 @@ def test_revision_ends_are_in_bounds(data: bytes) -> None:
     ends = revision_ends(data)
     assert ends == sorted(ends)
     assert all(0 < e <= len(data) for e in ends)
+
+
+def test_pypdf_configuration_is_scoped_and_disables_jbig2dec() -> None:
+    from pypdf import apply_configuration, get_configuration
+
+    from verileak.adapters.pdf import pypdf_limits
+
+    before = get_configuration()
+    with apply_configuration(**pypdf_limits(1234)) as cfg:
+        assert cfg.jbig2dec_binary is None  # never start an external program
+        assert cfg.zlib_maximum_output_length == 1234
+        assert get_configuration() is cfg
+    assert get_configuration() is before
