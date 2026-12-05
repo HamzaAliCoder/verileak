@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
+[Semantic Versioning](https://semver.org/). Nothing has been released yet.
+
+## [Unreleased]
+
+### Added
+- Verification engine.
+  - Statuses in precedence order: `LEAK_DETECTED`, `ERROR`, `INCOMPLETE`,
+    `UNSUPPORTED`, `NO_FINDINGS_WITHIN_SCOPE`. There is no "clean" state.
+  - A per-channel coverage record; unfinished channels cannot become
+    success.
+- Unicode normalisation views with offset maps, and an Aho-Corasick matcher
+  in pure Python, with optional `pyahocorasick`.
+- Expected values from files, standard input or `VERILEAK_EXPECTED_FILE`,
+  with short-value rejection and keyed HMAC fingerprints.
+- Output guard, path and location sanitising, and hashed path style.
+- File discovery with symlink and special-file safety, and bounded reading.
+- Adapters for text, Markdown, JSON, JSON Lines and CSV/TSV.
+- PDF adapter (technical spike):
+  - every revision, read through two extraction paths;
+  - metadata, XMP, form fields, annotations, outlines and attachments.
+- Eight built-in detectors with evidence classes (validated, format,
+  context).
+- Command line: `verileak scan`, `verileak verify`, `verileak version`.
+- A 32-case synthetic baseline comparison in `benchmarks/`.
+
+### Known limitations
+- See [docs/limitations.md](docs/limitations.md).

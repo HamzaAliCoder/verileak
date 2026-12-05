@@ -1,0 +1,109 @@
+# Known limitations
+
+VeriLeak reports *no findings within the inspected scope*. It never says a
+file is clean. This page lists what is outside that scope, or only partly
+inside it, in version 0.1.0.dev0. Every gap that VeriLeak can detect in a
+specific file also appears in that file's coverage record and usually makes
+the result `INCOMPLETE` or `UNSUPPORTED`.
+
+## Formats
+
+| Format | Status |
+|---|---|
+| Text, Markdown, JSON, JSON Lines, CSV/TSV | Supported |
+| PDF | Technical spike: supported channels are listed below |
+| DOCX, XLSX, PPTX and other zip-based formats | Reported as `UNSUPPORTED` |
+| Images, scanned pages (OCR) | Reported as `UNSUPPORTED` |
+| Anything else with binary content | Reported as `UNSUPPORTED` |
+
+## PDF
+
+**Inspected:**
+- page text through two paths: pypdf extraction (P1) and VeriLeak's own
+  scan of content-stream strings (P2);
+- every incremental revision;
+- the document information dictionary and XMP metadata;
+- form field names and values;
+- annotation text and link targets;
+- outline titles;
+- attachment names and UTF-8 attachment content.
+
+**Not inspected, and declared in the coverage record:**
+- images (no OCR);
+- binary attachments;
+- JavaScript;
+- encrypted documents that need a password;
+- streams that exceed a size limit or use an unsupported filter.
+
+**Not inspected, and not yet declared in the coverage record:**
+- **Unreferenced objects.** Objects that no revision refers to are not
+  scanned. A value that survives only in such an object is missed without
+  warning.
+- **Text inside Form XObjects on the P2 path.** P1 (pypdf) does read this
+  text. However, if pypdf fails to decode such a stream it returns no text
+  instead of an error, and VeriLeak cannot see that failure.
+- **Other unscanned locations.** The structure tree (`/Alt`, `/ActualText`),
+  optional-content layer names, page labels and named destinations.
+
+**Other limits:**
+- **Fonts without a Unicode map.** Text drawn with fonts that have no
+  Unicode mapping may be extracted incorrectly by P1. P2 sees raw string
+  bytes, which may not match either.
+- **Length and position side channels.** The length of a black box, or the
+  layout around it, can reveal information. VeriLeak does not analyse this.
+
+## Matching
+
+- **Confusable characters are not matched.** These are letters from other
+  scripts that look identical, such as Cyrillic "а" in place of Latin "a"
+  (Unicode UTS #39).
+- **Dotless i.** Case folding is not reversible for U+0131. An expected value
+  written in one case form may not match the other.
+- **Split values.**
+  - A value split across JSON fields is not reassembled.
+  - A value split across CSV cells is found only when the cells are in the
+    same row, joined by a single space.
+  - A value split across PDF text lines is found only through P1, which
+    joins lines with a newline. That newline counts as whitespace in the
+    normalised views.
+- **Unknown encodings.** Text files that are not valid UTF-8 or UTF-16 are
+  decoded as Latin-1. The channel is then marked partially inspected, so the
+  result is at best `INCOMPLETE`.
+- **Short values.** Expected values shorter than 4 characters, and purely
+  numeric values shorter than 6 digits, are rejected unless you pass
+  `--allow-short`. They would match far too often.
+
+## Detectors
+
+The built-in detectors find shapes, not facts. Each finding says how strong
+it is:
+- `DETECTED_VALIDATED` means a checksum or allocation rule passed;
+- `DETECTED_FORMAT` means only the shape matched;
+- `DETECTED_CONTEXT` means the shape is ambiguous and a nearby keyword was
+  required.
+
+No detector has a measured real-world precision yet. Phone numbers, UK
+National Insurance numbers and Pakistani CNICs have no public checksum.
+
+## Resources
+
+- **Timeouts.** The deadline is checked between surfaces and between PDF
+  pages. One pathological page or parser loop can take longer than the
+  timeout. Isolated worker processes are planned.
+- **PDF object limit.** `max_pdf_objects` exists in the limits but is not
+  enforced yet.
+
+## Privacy
+
+- **Values in memory.** Python cannot erase strings from memory. Expected
+  values may remain in process memory, swap or core dumps.
+- **Environment variables.** Other processes of the same user can read
+  environment variables. `VERILEAK_EXPECTED_FILE` holds only a path, but the
+  file it points to must itself be protected.
+
+## Evidence
+
+The only comparison so far is a 32-case synthetic set. Its cases, its
+generators and VeriLeak were written by the same author, so it is not
+evidence of real-world reliability. See
+[`benchmarks/README.md`](../benchmarks/README.md).

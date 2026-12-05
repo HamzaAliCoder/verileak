@@ -2,11 +2,118 @@
 
 **Find what redaction missed.**
 
-VeriLeak checks whether sensitive values you meant to remove are really gone from a file, including in places viewers do not show: earlier PDF revisions, metadata, annotations, attachments, JSON keys and CSV headers. It never prints the values it finds, and it never declares a file "clean": the best possible result is *no findings within the inspected scope*, together with a record of what was and was not inspected.
+VeriLeak checks whether sensitive values you meant to remove are really gone
+from a file. It also looks in places viewers do not show: earlier PDF
+revisions, metadata, annotations, attachments, form fields, JSON keys and
+CSV headers.
 
-> **Status: pre-alpha, under active development.** Nothing is released yet. The interfaces below may change.
+It never prints the values it finds. It also never declares a file "clean".
+The best possible result is *no findings within the inspected scope*,
+together with a record of what was and was not inspected.
 
-VeriLeak is a working name.
+> **Status: pre-alpha.** Nothing is released. Interfaces may change.
+> VeriLeak is a working name.
+
+## Why
+
+Redaction often fails in ways that are invisible on screen:
+- a black box drawn over text that is still selectable;
+- an incremental save that keeps the previous version of the file;
+- a name left in the document properties;
+- a value that only differs by a zero-width or no-break space.
+
+Searching the visible text misses all of these. VeriLeak verifies the file
+itself.
+
+## Quick start (from source)
+
+```sh
+uv sync
+# values to look for, one per line (never on the command line)
+printf 'Zara Testperson\n' > expected.txt
+uv run verileak verify redacted.pdf --expected-file expected.txt
+```
+
+Real output for a synthetic PDF whose name was "redacted" by an incremental
+save:
+
+```text
+redacted.pdf  [pdf]  LEAK_DETECTED
+  high    KNOWN_EXACT         known-value     pdf.rev.page.content_strings  rev0/page1  expected:file1:1  (rev=0; only in superseded revisions; seen_by=P2)
+  high    KNOWN_EXACT         known-value     pdf.rev.page.text  rev0/page1  expected:file1:1  (rev=0; only in superseded revisions; seen_by=P1)
+  note    pdf.superseded_revision
+  coverage: 11 channel instance(s) inspected, 0 other
+
+Targets: 1 (1 LEAK_DETECTED)
+Status: LEAK_DETECTED (exit 1)
+Sensitive values were found. Values are never printed; see references.
+```
+
+To look for common identifiers without a list of values, use the built-in
+detectors:
+
+```sh
+uv run verileak scan exports/
+```
+
+The output shows a reference (`expected:file1:1`) instead of the value.
+Matching file and folder names are shown as `<segment#n>`.
+
+## Results and exit codes
+
+| Status | Exit code | Meaning |
+|---|---|---|
+| `LEAK_DETECTED` | 1 | at least one value or detector match was found |
+| `ERROR` | 3 | a target could not be processed |
+| `INCOMPLETE` | 2 | something could not be inspected (limit, timeout, encryption, partial decoding) |
+| `UNSUPPORTED` | 2 | a format or part is not supported (for example images without OCR) |
+| `NO_FINDINGS_WITHIN_SCOPE` | 0 | nothing found in the inspected scope, which is not a guarantee |
+| usage error | 64 | invalid arguments or configuration |
+
+The worst status wins. One unreadable file in a folder makes the whole
+result non-success. You can accept specific gaps on purpose, for example
+`--accept-incomplete 'pdf.rev.page.image'`. Accepted gaps are listed in the
+report. Errors can never be accepted.
+
+## What is checked
+
+| Format | Channels |
+|---|---|
+| Text, Markdown | body (UTF-8, UTF-16; other encodings marked partial), HTML comments noted |
+| JSON, JSON Lines | keys, strings (escapes decoded), number literals, every duplicate key |
+| CSV, TSV | header, cells, and values split across neighbouring cells |
+| PDF (spike) | page text by two independent paths, every incremental revision, document info, XMP, form fields, annotations, outlines, attachments |
+| All | the file name |
+
+Matching runs on several normalised forms of the text. They handle Unicode
+compatibility forms, case, zero-width characters, whitespace variants and
+digits from other scripts. Findings say which form matched.
+
+See [docs/limitations.md](docs/limitations.md) for what is **not** checked.
+
+## Python API
+
+```python
+from verileak import scan
+
+report = scan("exports/", expected=["Zara Testperson"])
+print(report.status, report.exit_code())
+report.write_json("verileak-report.json")  # never overwrites an existing file
+```
+
+## Comparison
+
+[`benchmarks/`](benchmarks/README.md) holds a 32-case synthetic comparison
+with naive text search, x-ray and pdf-redaction-leak-checker. It includes
+per-case results and the conditions under which they were measured. These
+cases were written by the same author as VeriLeak, so read the
+limitations section there before drawing conclusions.
+
+## Security
+
+See [SECURITY.md](SECURITY.md). VeriLeak reads files and never modifies,
+executes or uploads them.
 
 ## Licence
+
 Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
