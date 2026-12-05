@@ -1,0 +1,220 @@
+"""Command-line interface.
+
+Sensitive values never travel on the command line (process lists, shell
+history and CI logs expose arguments). Expected values come from a file,
+standard input or ``VERILEAK_EXPECTED_FILE`` (which holds a path).
+
+Exit codes: 0 no findings within scope, 1 leak detected, 2 incomplete or
+unsupported, 3 error, 64 usage error.
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+from collections.abc import Sequence
+from importlib.metadata import PackageNotFoundError, version
+
+import click
+
+from verileak._version import __version__
+from verileak.api import scan
+from verileak.budget import Limits
+from verileak.errors import ConfigError, OutputGuardError
+from verileak.expected import ENV_VAR, ExpectedValues
+from verileak.fingerprint import FingerprintKey
+from verileak.model import EXIT_USAGE, Report
+from verileak.policy import Policy
+
+#: Options people might expect that would put secrets on the command line.
+_INLINE_VALUE_OPTIONS = ("--expected", "--value", "--values", "--secret", "--password", "--term")
+_INLINE_MESSAGE = (
+    "VeriLeak does not accept sensitive values as command-line arguments, because "
+    "arguments are visible in process lists, shell history and CI logs. Put the "
+    "values in a file and use --expected-file PATH or --expected-stdin."
+)
+
+
+def _limits(max_file_size: int | None, timeout: float | None) -> Limits:
+    kwargs: dict[str, float] = {}
+    if max_file_size is not None:
+        kwargs["max_file_bytes"] = max_file_size
+    if timeout is not None:
+        kwargs["timeout_seconds_per_target"] = timeout
+    return Limits(**kwargs)  # type: ignore[arg-type]
+
+
+def _emit(report: Report, fmt: str | None, output: str | None) -> None:
+    chosen = fmt or ("text" if sys.stdout.isatty() and not output else "json")
+    rendered = report.to_text() if chosen == "text" else report.to_json()
+    if output:
+        with open(output, "x", encoding="utf-8", newline="\n") as fh:
+            fh.write(rendered)
+    else:
+        click.echo(rendered, nl=False)
+
+
+def _common(func: click.decorators.FC) -> click.decorators.FC:
+    options = [
+        click.argument("paths", nargs=-1, required=True, type=click.Path()),
+        click.option(
+            "--format",
+            "fmt",
+            type=click.Choice(["text", "json"]),
+            help="Output format (default: text on a terminal, JSON otherwise).",
+        ),
+        click.option(
+            "-o",
+            "--output",
+            type=click.Path(dir_okay=False),
+            help="Write the report to a new file (never overwrites).",
+        ),
+        click.option(
+            "--detectors",
+            type=click.Choice(["default", "none"]),
+            default="default",
+            show_default=True,
+        ),
+        click.option(
+            "--accept-incomplete",
+            multiple=True,
+            metavar="CHANNEL_GLOB",
+            help="Accept a coverage gap for matching channels (echoed in the report).",
+        ),
+        click.option(
+            "--path-style",
+            type=click.Choice(["relative", "hashed"]),
+            default="relative",
+            show_default=True,
+            help="'hashed' replaces paths with keyed identifiers (for public CI logs).",
+        ),
+        click.option("--follow-symlinks", is_flag=True, help="Follow symbolic links."),
+        click.option("--max-file-size", type=click.IntRange(min=1), metavar="BYTES"),
+        click.option("--timeout", type=click.FloatRange(min=0.001), metavar="SECONDS"),
+        click.option(
+            "--fingerprint-key-file",
+            type=click.Path(dir_okay=False),
+            help="Stable fingerprint key (default: a random key per run).",
+        ),
+    ]
+    for option in reversed(options):
+        func = option(func)
+    return func
+
+
+def _run(
+    paths: Sequence[str],
+    expected: ExpectedValues | None,
+    *,
+    fmt: str | None,
+    output: str | None,
+    detectors: str,
+    accept_incomplete: Sequence[str],
+    path_style: str,
+    follow_symlinks: bool,
+    max_file_size: int | None,
+    timeout: float | None,
+    fingerprint_key_file: str | None,
+) -> None:
+    key = FingerprintKey.from_file(fingerprint_key_file) if fingerprint_key_file else None
+    report = scan(
+        list(paths),
+        expected=expected,
+        policy=Policy(
+            accept_incomplete=tuple(accept_incomplete),
+            path_style="hashed" if path_style == "hashed" else "relative",
+        ),
+        limits=_limits(max_file_size, timeout),
+        detectors="none" if detectors == "none" else "default",
+        follow_symlinks=follow_symlinks,
+        fingerprint_key=key,
+    )
+    _emit(report, fmt, output)
+    sys.exit(report.exit_code())
+
+
+@click.group(context_settings={"help_option_names": ["-h", "--help"]})
+@click.version_option(__version__, prog_name="verileak")
+def cli() -> None:
+    """VeriLeak: find what redaction missed."""
+
+
+@cli.command("scan")
+@_common
+def scan_cmd(**kwargs: object) -> None:
+    """Scan files with the built-in detectors (no expected values)."""
+    _run(expected=None, **kwargs)  # type: ignore[arg-type]
+
+
+@cli.command("verify")
+@click.option(
+    "--expected-file",
+    "expected_files",
+    multiple=True,
+    type=click.Path(dir_okay=False),
+    help="File with one expected value per line (repeatable).",
+)
+@click.option("--expected-stdin", is_flag=True, help="Read expected values from stdin.")
+@click.option("--allow-short", is_flag=True, help="Accept short or low-entropy values.")
+@_common
+def verify_cmd(
+    expected_files: tuple[str, ...], expected_stdin: bool, allow_short: bool, **kwargs: object
+) -> None:
+    """Check that the expected values do not appear anywhere in the files."""
+    sources: list[ExpectedValues] = []
+    for i, path in enumerate(expected_files, 1):
+        sources.append(ExpectedValues.from_file(path, source=f"file{i}", allow_short=allow_short))
+    if expected_stdin:
+        lines = sys.stdin.read().splitlines()
+        sources.append(ExpectedValues.from_lines(lines, source="stdin", allow_short=allow_short))
+    if not sources and os.environ.get(ENV_VAR):
+        sources.append(ExpectedValues.from_env(allow_short=allow_short))
+    if not sources:
+        raise ConfigError(f"verify needs --expected-file, --expected-stdin or {ENV_VAR}")
+    merged = ExpectedValues(
+        [v for s in sources for v in s], source="+".join(s.source for s in sources)
+    )
+    _run(expected=merged, **kwargs)  # type: ignore[arg-type]
+
+
+@cli.command("version")
+def version_cmd() -> None:
+    """Show VeriLeak and key dependency versions."""
+    click.echo(f"verileak {__version__}")
+    for dist in ("pypdf", "click", "pyahocorasick"):
+        try:
+            click.echo(f"  {dist} {version(dist)}")
+        except PackageNotFoundError:
+            click.echo(f"  {dist} not installed")
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    if any(a == opt or a.startswith(opt + "=") for a in args for opt in _INLINE_VALUE_OPTIONS):
+        click.echo(f"error: {_INLINE_MESSAGE}", err=True)
+        return EXIT_USAGE
+    try:
+        cli.main(args=args, prog_name="verileak", standalone_mode=False)
+    except SystemExit as exc:
+        return int(exc.code or 0)
+    except click.exceptions.Exit as exc:
+        return exc.exit_code
+    except click.UsageError as exc:
+        click.echo(f"usage error: {exc.format_message()}", err=True)
+        return EXIT_USAGE
+    except click.Abort:
+        return EXIT_USAGE
+    except ConfigError as exc:
+        click.echo(f"configuration error: {exc}", err=True)
+        return EXIT_USAGE
+    except OutputGuardError:
+        click.echo("error: the report contained a guarded value and was not written", err=True)
+        return 3
+    except FileExistsError:
+        click.echo("error: output file exists; VeriLeak never overwrites files", err=True)
+        return EXIT_USAGE
+    return 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())
