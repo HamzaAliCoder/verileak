@@ -273,7 +273,7 @@ class TargetContext:
         self.format: str | None = None
         self.empty_allowed = False
         self._coverage: list[_Coverage] = []
-        self._findings: dict[tuple[str, str, str, str, tuple[int, ...]], Finding] = {}
+        self._findings: dict[tuple[str, str, str, str], Finding] = {}
         self._observations: list[Observation] = []
         self._diagnostics: list[Diagnostic] = []
         self.children: list[TargetReport] = []
@@ -301,9 +301,17 @@ class TargetContext:
         self._coverage.append(rec)
         return ChannelHandle(self, rec)
 
-    def channels(self, *names: str, instance: str = "") -> ChannelGroup:
+    def channels(
+        self,
+        *names: str,
+        instance: str = "",
+        revisions: tuple[int, ...] = (),
+        in_latest: bool | None = None,
+    ) -> ChannelGroup:
         """Declare several channels inspected by one pass; a failure applies to all."""
-        return ChannelGroup([self.channel(n, instance) for n in names])
+        return ChannelGroup(
+            [self.channel(n, instance, revisions=revisions, in_latest=in_latest) for n in names]
+        )
 
     def declare(self, channel: str, state: CoverageState, instance: str = "") -> None:
         """Record a channel instance that is known but deliberately not inspected."""
@@ -319,7 +327,8 @@ class TargetContext:
         self._diagnostics.append(Diagnostic(code, location, type(exc).__name__ if exc else None))
 
     def add_hit(self, hit: Hit, loc: Location, path: str) -> None:
-        key = (hit.rule, hit.ref, loc.channel, loc.instance, loc.revisions)
+        # Revisions are merged into one finding: "found in revisions 0 and 2".
+        key = (hit.rule, hit.ref, loc.channel, loc.instance)
         old = self._findings.get(key)
         if old is None:
             self._findings[key] = Finding(
@@ -335,8 +344,17 @@ class TargetContext:
             return
         seen = old.seen_by if path in old.seen_by else (*old.seen_by, path)
         stricter = hit.view.rank < old.view.rank
+        in_latest = old.location.in_latest
+        if loc.in_latest is not None:
+            in_latest = bool(in_latest) or loc.in_latest
+        location = replace(
+            old.location,
+            revisions=tuple(sorted(set(old.location.revisions) | set(loc.revisions))),
+            in_latest=in_latest,
+        )
         self._findings[key] = replace(
             old,
+            location=location,
             seen_by=seen,
             view=hit.view if stricter else old.view,
             evidence_class=hit.evidence_class if stricter else old.evidence_class,

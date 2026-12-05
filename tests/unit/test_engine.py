@@ -285,3 +285,35 @@ def test_canary_plugin_catches_leak(
     result = pytester.runpytest_subprocess("-p", "no:cacheprovider")
     assert result.ret == pytest.ExitCode.TESTS_FAILED
     result.stdout.fnmatch_lines(["*PRIV-GUARD-ALL*", "*test_x*"])
+
+
+def test_finding_merges_revisions_and_in_latest() -> None:
+    run = make_run(expected=[canaries.NAME], detectors="none")
+    for ctx in run.iter_contexts(["doc.pdf"]):
+        for rev, latest in ((0, False), (2, True), (1, False)):
+            with ctx.channel(
+                "pdf.rev.page.text", "page1", revisions=(rev,), in_latest=latest
+            ) as ch:
+                ch.emit(f"x {canaries.NAME} y")
+    report = run.report()
+    show(report)
+    (finding,) = report.findings
+    assert finding.location.revisions == (0, 1, 2)
+    assert finding.location.in_latest is True
+
+
+def test_finding_only_in_superseded_revisions() -> None:
+    run = make_run(expected=[canaries.NAME], detectors="none")
+    for ctx in run.iter_contexts(["doc.pdf"]):
+        for rev in (0, 1):
+            with ctx.channel("pdf.rev.info", "", revisions=(rev,), in_latest=False) as ch:
+                ch.emit(canaries.NAME)
+        with ctx.channels("a", "b", instance="i", revisions=(2,), in_latest=True) as (a, b):
+            a.emit("nothing")
+            b.emit("nothing")
+    report = run.report()
+    show(report)
+    (finding,) = report.findings
+    assert finding.location.revisions == (0, 1)
+    assert finding.location.in_latest is False
+    assert "only in superseded revisions" in report.to_text()

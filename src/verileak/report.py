@@ -42,7 +42,7 @@ def _target_lines(t: TargetReport, indent: str = "") -> list[str]:
         if loc.revisions:
             extra.append("rev=" + ",".join(map(str, loc.revisions)))
         if loc.in_latest is False:
-            extra.append("only in superseded revision")
+            extra.append("only in superseded revisions")
         if f.seen_by:
             extra.append("seen_by=" + ",".join(f.seen_by))
         if f.allowlisted_by:
