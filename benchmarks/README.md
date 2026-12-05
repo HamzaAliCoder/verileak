@@ -13,6 +13,13 @@ values, and no real document or real personal data is used.
 | [x-ray](https://github.com/freelawproject/x-ray) 0.4.0 | Free Law Project's bad-redaction finder | PDF: text under a drawn shape (positives), plus clean and unreadable PDFs |
 | [pdf-redaction-leak-checker](https://github.com/oneguo-boop/pdf-redaction-leak-checker) at commit `8b15277` | single-script PDF auditor with `--term` | all PDF cases |
 
+> **Frozen result.** The G3 run below was made on 2026-12-05 against the
+> VeriLeak code of commit `77cc972` (the harness was committed in `cb59c49`).
+> It is kept unchanged as development evidence. Since `0c4960d`, every PDF
+> declares `pdf.unreferenced_objects` as not inspected, so a rerun reports
+> VeriLeak's clean PDF controls as `FLAGGED_CLEAN` (`UNSUPPORTED`) instead of
+> `TN`. New runs are written to new files; old files are never overwritten.
+
 Results: [`results/2026-12-05-g3-baseline.md`](results/2026-12-05-g3-baseline.md)
 (machine-readable: the `.json` next to it, with tool versions, platform,
 per-case verdicts, timings and SHA-256 of every generated file).
