@@ -9,4 +9,6 @@ __all__ = ["SEVERITY", "Detection", "Detector", "default_detectors"]
 
 def default_detectors() -> list[Detector]:
     """Return fresh instances of the default detector set."""
-    return []
+    from verileak.detectors.builtin import builtin_detectors
+
+    return list(builtin_detectors())
