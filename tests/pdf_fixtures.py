@@ -15,6 +15,7 @@ from pypdf.generic import (
     ArrayObject,
     DictionaryObject,
     NameObject,
+    NumberObject,
     StreamObject,
 )
 from reportlab.lib.colors import black
@@ -223,3 +224,42 @@ def linearized(text: str) -> bytes:
 def big_flate(size: int) -> bytes:
     """One page whose content stream decompresses to more than ``size`` bytes."""
     return raw_page(b"BT /F1 12 Tf 72 720 Td (x) Tj ET\n" + b" " * size)
+
+
+def in_form_xobject(text: str, *, nested: bool = False) -> bytes:
+    """Text drawn only inside a Form XObject (optionally a form within a form)."""
+
+    def draw(c: canvas.Canvas) -> None:
+        c.beginForm("inner")
+        c.drawString(72, 720, text)
+        c.endForm()
+        if nested:
+            c.beginForm("outer")
+            c.doForm("inner")
+            c.endForm()
+            c.doForm("outer")
+        else:
+            c.doForm("inner")
+
+    return make(draw)
+
+
+def self_referencing_form() -> bytes:
+    """A Form XObject whose resources name itself (a reference cycle)."""
+    writer = _writer_with_page(b"q /Fm1 Do Q", ["/FlateDecode"])
+    form = _stream(b"BT /F1 12 Tf 72 700 Td (cycle) Tj ET", ["/FlateDecode"])
+    form[NameObject("/Type")] = NameObject("/XObject")
+    form[NameObject("/Subtype")] = NameObject("/Form")
+    form[NameObject("/BBox")] = ArrayObject(
+        [NumberObject(0)] * 2 + [NumberObject(612), NumberObject(792)]
+    )
+    ref = writer._add_object(form)
+    form_resources = DictionaryObject(
+        {NameObject("/XObject"): DictionaryObject({NameObject("/Fm1"): ref})}
+    )
+    form[NameObject("/Resources")] = form_resources
+    page = writer.pages[0]
+    page[NameObject("/Resources")][NameObject("/XObject")] = DictionaryObject(
+        {NameObject("/Fm1"): ref}
+    )
+    return _bytes(writer)

@@ -29,21 +29,24 @@ the result `INCOMPLETE` or `UNSUPPORTED`.
 - attachment names and UTF-8 attachment content.
 
 **Not inspected, and declared in the coverage record:**
-- images (no OCR);
+- images (no OCR), declared as `pdf.rev.page.image`;
 - binary attachments;
 - JavaScript;
 - encrypted documents that need a password;
-- streams that exceed a size limit or use an unsupported filter.
+- streams that exceed a size limit or use an unsupported filter;
+- **unreferenced objects**: objects that no revision refers to are not scanned
+  yet. Every PDF therefore carries `pdf.unreferenced_objects:
+  NOT_INSPECTED_UNSUPPORTED`, so a PDF result is at best `UNSUPPORTED` unless
+  you accept that gap explicitly with `--accept-incomplete
+  pdf.unreferenced_objects`;
+- **text inside Form XObjects on the P2 path**: P1 (pypdf) reads this text,
+  but VeriLeak's own scanner reads only the page content stream. Pages that
+  use Form XObjects (including nested ones) carry
+  `pdf.rev.page.form_xobject.content_strings: NOT_INSPECTED_UNSUPPORTED`.
 
 **Not inspected, and not yet declared in the coverage record:**
-- **Unreferenced objects.** Objects that no revision refers to are not
-  scanned. A value that survives only in such an object is missed without
-  warning.
-- **Text inside Form XObjects on the P2 path.** P1 (pypdf) does read this
-  text. However, if pypdf fails to decode such a stream it returns no text
-  instead of an error, and VeriLeak cannot see that failure.
-- **Other unscanned locations.** The structure tree (`/Alt`, `/ActualText`),
-  optional-content layer names, page labels and named destinations.
+- the structure tree (`/Alt`, `/ActualText`), optional-content layer names,
+  page labels and named destinations.
 
 **Other limits:**
 - **Fonts without a Unicode map.** Text drawn with fonts that have no

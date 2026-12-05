@@ -184,12 +184,36 @@ def _resolve(obj: Any) -> Any:
     return obj.get_object() if isinstance(obj, IndirectObject) else obj
 
 
-def _has_images(page: Any) -> bool:
-    resources = _resolve(page.get("/Resources")) or {}
-    xobjects = _resolve(resources.get("/XObject")) if isinstance(resources, dict) else None
-    if not isinstance(xobjects, dict):
-        return False
-    return any(_resolve(x).get("/Subtype") == "/Image" for x in xobjects.values())
+def _xobject_kinds(page: Any, max_depth: int = 32) -> set[str]:
+    """Subtypes of XObjects reachable from a page, including nested forms.
+
+    Walks Form XObject resources iteratively with a visited set (reference
+    cycles are legal in malformed files) and a depth limit; ``"/Limit"`` is
+    added when the depth limit stops the walk.
+    """
+    kinds: set[str] = set()
+    seen: set[int] = set()
+    stack: list[tuple[Any, int]] = [(page, 0)]
+    while stack:
+        holder, depth = stack.pop()
+        resources = _resolve(holder.get("/Resources")) or {}
+        xobjects = _resolve(resources.get("/XObject")) if isinstance(resources, dict) else None
+        if not isinstance(xobjects, dict):
+            continue
+        for ref in xobjects.values():
+            key = id(_resolve(ref))
+            if key in seen:
+                continue
+            seen.add(key)
+            xobj = _resolve(ref)
+            subtype = str(xobj.get("/Subtype", ""))
+            kinds.add(subtype)
+            if subtype == "/Form":
+                if depth + 1 >= max_depth:
+                    kinds.add("/Limit")
+                else:
+                    stack.append((xobj, depth + 1))
+    return kinds
 
 
 def _outline_titles(items: Any) -> Iterator[str]:
@@ -299,8 +323,18 @@ def _inspect_revision(reader: PdfReader, ctx: TargetContext, rev: int, latest: b
                     action = _resolve(annot.get("/A")) or {}
                     if isinstance(action, dict) and "/URI" in action:
                         ch.emit(str(action["/URI"]), where=f"{where}/annot{j}/URI")
-        if _has_images(page):
+        kinds = _xobject_kinds(page)
+        if "/Image" in kinds:
             ctx.declare("pdf.rev.page.image", CoverageState.NOT_INSPECTED_UNSUPPORTED, where)
+        if "/Form" in kinds:
+            # P2 reads only the page content stream, not Form XObjects.
+            ctx.declare(
+                "pdf.rev.page.form_xobject.content_strings",
+                CoverageState.NOT_INSPECTED_UNSUPPORTED,
+                where,
+            )
+        if "/Limit" in kinds:
+            ctx.declare("pdf.rev.page.xobject_tree", CoverageState.NOT_INSPECTED_LIMIT, where)
 
 
 class _Counter(logging.Handler):
@@ -348,6 +382,9 @@ def inspect_pdf(data: bytes, ctx: TargetContext) -> None:
 
 def _inspect_pdf(data: bytes, ctx: TargetContext) -> None:
     limits = ctx.budget.limits
+    # Objects that no revision references are not scanned yet. Declared on
+    # every PDF so that a value hidden only there cannot yield success.
+    ctx.declare("pdf.unreferenced_objects", CoverageState.NOT_INSPECTED_UNSUPPORTED)
     if b"/Linearized" in data[:1024]:
         ctx.observe("pdf.linearized")
     ends = revision_ends(data)

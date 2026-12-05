@@ -8,12 +8,14 @@ from pathlib import Path
 
 import pytest
 
-from verileak import CoverageState, Limits, Report, Status, scan
+from verileak import CoverageState, Limits, Policy, Report, Status, scan
 
 import canaries
 import pdf_fixtures as fx
 
 NAME = canaries.NAME
+#: Declared on every PDF until unreferenced objects are scanned (DEC-020).
+UNREF = {"pdf.unreferenced_objects": CoverageState.NOT_INSPECTED_UNSUPPORTED}
 
 
 def run(tmp_path: Path, data: bytes, name: str = "doc.pdf", **kw: object) -> Report:
@@ -71,9 +73,16 @@ def test_reg_bug_001_incremental_redaction(tmp_path: Path) -> None:
 
 
 def test_redaction_in_latest_only_is_clean_within_scope(tmp_path: Path) -> None:
-    r = run(tmp_path, fx.incremental_redaction("Client [REDACTED]", "Client [REDACTED]"))
-    assert r.status is Status.NO_FINDINGS_WITHIN_SCOPE
+    data = fx.incremental_redaction("Client [REDACTED]", "Client [REDACTED]")
+    r = run(tmp_path, data)
+    # Not success: unreferenced objects are a declared gap on every PDF.
+    assert r.status is Status.UNSUPPORTED
+    assert gaps(r) == UNREF
     assert "pdf.superseded_revision" in observations(r)
+    accepted = run(
+        tmp_path, data, name="b.pdf", policy=Policy(accept_incomplete=("pdf.unreferenced_objects",))
+    )
+    assert accepted.status is Status.NO_FINDINGS_WITHIN_SCOPE
 
 
 def test_annotation_form_outline_attachment(tmp_path: Path) -> None:
@@ -95,27 +104,32 @@ def test_annotation_form_outline_attachment(tmp_path: Path) -> None:
 def test_binary_attachment_is_unsupported(tmp_path: Path) -> None:
     r = run(tmp_path, fx.with_extras(attachment=("a.bin", bytes(range(256)))))
     assert r.status is Status.UNSUPPORTED
-    assert gaps(r) == {"pdf.rev.attachment.content": CoverageState.NOT_INSPECTED_UNSUPPORTED}
+    assert gaps(r) == {
+        **UNREF,
+        "pdf.rev.attachment.content": CoverageState.NOT_INSPECTED_UNSUPPORTED,
+    }
 
 
 def test_image_without_ocr_is_unsupported(tmp_path: Path) -> None:
     r = run(tmp_path, fx.with_image())
     assert r.status is Status.UNSUPPORTED
-    assert gaps(r) == {"pdf.rev.page.image": CoverageState.NOT_INSPECTED_UNSUPPORTED}
+    assert gaps(r) == {**UNREF, "pdf.rev.page.image": CoverageState.NOT_INSPECTED_UNSUPPORTED}
 
 
 def test_image_gap_can_be_accepted_explicitly(tmp_path: Path) -> None:
-    from verileak import Policy
-
-    r = run(tmp_path, fx.with_image(), policy=Policy(accept_incomplete=("pdf.rev.page.image",)))
+    policy = Policy(accept_incomplete=("pdf.rev.page.image", "pdf.unreferenced_objects"))
+    r = run(tmp_path, fx.with_image(), policy=policy)
     assert r.status is Status.NO_FINDINGS_WITHIN_SCOPE
-    assert r.policy_summary["accept_incomplete"] == ["pdf.rev.page.image"]
+    assert r.policy_summary["accept_incomplete"] == [
+        "pdf.rev.page.image",
+        "pdf.unreferenced_objects",
+    ]
 
 
 def test_encrypted_with_password_is_incomplete(tmp_path: Path) -> None:
     r = run(tmp_path, fx.encrypted(NAME, user_password="pw"))
     assert r.status is Status.INCOMPLETE
-    assert gaps(r) == {"pdf.rev.structure": CoverageState.NOT_INSPECTED_ENCRYPTED}
+    assert gaps(r) == {**UNREF, "pdf.rev.structure": CoverageState.NOT_INSPECTED_ENCRYPTED}
     assert r.exit_code() == 2
 
 
@@ -211,3 +225,28 @@ def test_pdf_input_unchanged(tmp_path: Path) -> None:
         == hashlib.sha256(data).digest()
     )
     assert r.status is Status.LEAK_DETECTED
+
+
+FORM_GAP = "pdf.rev.page.form_xobject.content_strings"
+
+
+@pytest.mark.parametrize("nested", [False, True], ids=["form", "nested-form"])
+def test_form_xobject_text_found_by_p1_and_p2_gap_declared(tmp_path: Path, nested: bool) -> None:
+    r = run(tmp_path, fx.in_form_xobject(f"Dear {NAME}", nested=nested))
+    assert r.status is Status.LEAK_DETECTED
+    assert found(r)["pdf.rev.page.text"][0] == ("P1",)
+    assert gaps(r)[FORM_GAP] is CoverageState.NOT_INSPECTED_UNSUPPORTED
+
+
+def test_clean_form_xobject_is_not_success(tmp_path: Path) -> None:
+    r = run(tmp_path, fx.in_form_xobject("Quarterly summary"))
+    assert r.status is Status.UNSUPPORTED
+    assert set(gaps(r)) == {FORM_GAP, "pdf.unreferenced_objects"}
+    assert r.to_dict()["targets"][0]["coverage"]  # machine-readable record exists
+    assert FORM_GAP in r.to_json()
+
+
+def test_form_xobject_reference_cycle_terminates(tmp_path: Path) -> None:
+    r = run(tmp_path, fx.self_referencing_form())
+    assert r.status in {Status.UNSUPPORTED, Status.ERROR, Status.INCOMPLETE}
+    assert FORM_GAP in gaps(r)
