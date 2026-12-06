@@ -183,3 +183,25 @@ def test_orphan_next_to_object_streams_is_found(tmp_path: Path) -> None:
     base = fx.with_object_streams(fx.plain("Quarterly summary"))
     r = run(tmp_path, fx.with_orphans(fx.orphan_string(90, NAME), base=base))
     assert unreferenced_findings(r) == {"obj90"}
+
+
+def test_shadowed_object_number_is_still_scanned(tmp_path: Path) -> None:
+    # Same number as a live object, but no xref points at this copy.
+    r = run(tmp_path, fx.with_orphans(fx.orphan_string(1, NAME)))
+    assert unreferenced_findings(r) == {"obj1"}
+
+
+def test_repaired_xref_does_not_create_false_orphans(tmp_path: Path) -> None:
+    base = fx.plain("Quarterly summary")
+    i = base.index(b"1 0 obj")
+    shifted = base[:i] + b"% padding that shifts every xref offset\n" + base[i:]
+    r = run(tmp_path, shifted)
+    assert r.status is Status.NO_FINDINGS_WITHIN_SCOPE
+    assert CHANNEL not in {o.id for o in r.targets[0].observations}
+
+
+def test_missing_xref_fails_closed(tmp_path: Path) -> None:
+    base = fx.plain(f"Dear {NAME}")
+    r = run(tmp_path, base[: base.rindex(b"xref")] + b"%%EOF\n")
+    assert r.status is not Status.NO_FINDINGS_WITHIN_SCOPE
+    assert gaps(r)[(CHANNEL, "")] is CoverageState.NOT_INSPECTED_ERROR
