@@ -1,0 +1,114 @@
+name: VeriLeak
+description: Find what redaction missed. Fail-closed check that listed values are really gone from PDF, DOCX and text files.
+author: Hamza Ali
+branding:
+  icon: search
+  color: orange
+
+inputs:
+  paths:
+    description: Files or directories to check, one per line.
+    required: true
+  expected-values:
+    description: >
+      Values that must not appear, one per line. Pass a secret
+      (for example `secrets.VERILEAK_EXPECTED`); it is written to a
+      file readable only by the runner user and never placed on a command line.
+      Leave empty to run the built-in detectors only (`verileak scan`).
+    required: false
+    default: ""
+  format:
+    description: Report format written to `report-file` (text, json or sarif).
+    required: false
+    default: sarif
+  report-file:
+    description: Where to write the report. Must not exist.
+    required: false
+    default: verileak.sarif
+  path-style:
+    description: "`relative` or `hashed` (keyed identifiers instead of file names, for public logs)."
+    required: false
+    default: hashed
+  accept-incomplete:
+    description: Channel globs whose coverage gaps are accepted, one per line.
+    required: false
+    default: ""
+  fail-on-findings:
+    description: Fail the step when the status is anything other than NO_FINDINGS_WITHIN_SCOPE.
+    required: false
+    default: "true"
+  python-version:
+    description: Python used to run VeriLeak.
+    required: false
+    default: "3.13"
+  package:
+    description: >
+      Package to install. Empty (default) installs VeriLeak from this action's
+      own checkout, so the action and the tool always have the same version.
+    required: false
+    default: ""
+
+outputs:
+  exit-code:
+    description: "VeriLeak exit code (0 no findings within scope, 1 leak, 2 incomplete or unsupported, 3 error, 64 usage)."
+    value: ${{ steps.run.outputs.exit-code }}
+  report-file:
+    description: Path of the report.
+    value: ${{ steps.run.outputs.report-file }}
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        enable-cache: false
+    - name: Install VeriLeak
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        PACKAGE: ${{ inputs.package }}
+        PY: ${{ inputs.python-version }}
+      run: |
+        set -euo pipefail
+        venv="$RUNNER_TEMP/verileak-venv"
+        uv venv --quiet --python "$PY" "$venv"
+        uv pip install --quiet --python "$venv" "${PACKAGE:-$ACTION_PATH}"
+        if [ -x "$venv/bin/verileak" ]; then bin="$venv/bin"; else bin="$venv/Scripts"; fi
+        echo "VERILEAK_BIN=$bin/verileak" >> "$GITHUB_ENV"
+        "$bin/verileak" version
+    - name: Run VeriLeak
+      id: run
+      shell: bash
+      env:
+        VL_PATHS: ${{ inputs.paths }}
+        VL_VALUES: ${{ inputs.expected-values }}
+        VL_FORMAT: ${{ inputs.format }}
+        VL_REPORT: ${{ inputs.report-file }}
+        VL_PATH_STYLE: ${{ inputs.path-style }}
+        VL_ACCEPT: ${{ inputs.accept-incomplete }}
+        VL_FAIL: ${{ inputs.fail-on-findings }}
+      run: |
+        set -uo pipefail
+        mapfile -t paths < <(printf '%s\n' "$VL_PATHS" | sed '/^[[:space:]]*$/d')
+        if [ "${#paths[@]}" -eq 0 ]; then echo "::error::paths is empty"; exit 64; fi
+        args=(--format "$VL_FORMAT" --output "$VL_REPORT" --path-style "$VL_PATH_STYLE")
+        while IFS= read -r glob; do
+          [ -n "$glob" ] && args+=(--accept-incomplete "$glob")
+        done < <(printf '%s\n' "$VL_ACCEPT")
+        if [ -n "$VL_VALUES" ]; then
+          values="$RUNNER_TEMP/verileak-expected-$$.txt"
+          ( umask 077; printf '%s\n' "$VL_VALUES" > "$values" )
+          unset VL_VALUES
+          "$VERILEAK_BIN" verify --expected-file "$values" "${args[@]}" -- "${paths[@]}"
+          code=$?
+          rm -f "$values"
+        else
+          "$VERILEAK_BIN" scan "${args[@]}" -- "${paths[@]}"
+          code=$?
+        fi
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        echo "report-file=$VL_REPORT" >> "$GITHUB_OUTPUT"
+        echo "VeriLeak exit code: $code"
+        if [ "$VL_FAIL" = "true" ] && [ "$code" -ne 0 ]; then exit "$code"; fi
+        if [ "$code" -ge 3 ]; then exit "$code"; fi
+        exit 0

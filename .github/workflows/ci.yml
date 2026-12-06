@@ -98,3 +98,80 @@ jobs:
       - name: Export every locked dependency except the project itself
         run: uv export --no-hashes --no-emit-project --all-groups --all-extras --format requirements-txt > /tmp/requirements.txt
       - run: uvx pip-audit --strict -r /tmp/requirements.txt
+
+  action:
+    name: GitHub Action (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    defaults:
+      run:
+        shell: bash
+    env:
+      # Synthetic value, used only by this job.
+      SYNTHETIC: Quillon Brackwater-Example
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Synthetic files
+        run: |
+          mkdir -p e2e
+          printf 'Account holder: %s\n' "$SYNTHETIC" > e2e/leak.txt
+          printf 'Account holder: [REDACTED]\n' > e2e/clean.txt
+      - name: Leak is reported (exit 1, step not failed)
+        id: leak
+        uses: ./
+        with:
+          paths: e2e/leak.txt
+          expected-values: ${{ env.SYNTHETIC }}
+          report-file: leak.sarif
+          fail-on-findings: "false"
+      - name: Clean file passes
+        id: clean
+        uses: ./
+        with:
+          paths: e2e/clean.txt
+          expected-values: ${{ env.SYNTHETIC }}
+          format: json
+          report-file: clean.json
+      - name: Built-in detectors only
+        id: scan
+        uses: ./
+        with:
+          paths: e2e/clean.txt
+          report-file: scan.sarif
+      - name: Leak fails the step by default
+        id: strict
+        continue-on-error: true
+        uses: ./
+        with:
+          paths: |
+            e2e/clean.txt
+            e2e/leak.txt
+          expected-values: ${{ env.SYNTHETIC }}
+          report-file: strict.sarif
+      - name: Check outcomes, and that no report contains the value
+        env:
+          LEAK: ${{ steps.leak.outputs.exit-code }}
+          CLEAN: ${{ steps.clean.outputs.exit-code }}
+          SCAN: ${{ steps.scan.outputs.exit-code }}
+          STRICT: ${{ steps.strict.outcome }}
+        run: |
+          set -eu
+          test "$LEAK" = 1
+          test "$CLEAN" = 0
+          test "$SCAN" = 0
+          test "$STRICT" = failure
+          python - <<'PY'
+          import json, os, pathlib
+          value = os.environ["SYNTHETIC"].casefold()
+          for name in ("leak.sarif", "clean.json", "scan.sarif", "strict.sarif"):
+              text = pathlib.Path(name).read_text(encoding="utf-8")
+              assert value not in text.casefold(), name
+          sarif = json.loads(pathlib.Path("leak.sarif").read_text(encoding="utf-8"))
+          assert sarif["runs"][0]["results"], "leak.sarif has no results"
+          print("action e2e ok")
+          PY
