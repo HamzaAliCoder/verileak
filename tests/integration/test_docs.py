@@ -33,8 +33,8 @@ def test_readme_sample_output_matches_the_cli(
     code = main(["verify", "redacted.pdf", "--expected-file", "expected.txt", "--format", "text"])
     assert code == 1
     out = capsys.readouterr().out
-    if sys.platform == "darwin":  # macOS adds one note: its memory limit is not enforced
-        out = out.replace("  note    worker.memory_limit_unenforced  worker\n", "", 1)
+    if sys.platform == "darwin":  # macOS adds one note: its memory limit is only polled
+        out = out.replace("  note    worker.memory_limit_polled  worker\n", "", 1)
     assert out == _readme_sample()
 
 

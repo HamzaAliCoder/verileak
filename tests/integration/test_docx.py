@@ -292,13 +292,13 @@ def test_docx_in_worker_equals_in_process(tmp_path: Path) -> None:
         path.write_bytes(data)
     local = scan(str(tmp_path), expected=[NAME], detectors="none")
     isolated = scan(str(tmp_path), expected=[NAME], detectors="none", isolation="process")
-    strip = "worker.memory_limit_unenforced"
+    strip = ("worker.memory_limit_unenforced", "worker.memory_limit_polled")  # macOS notes
 
     def dicts(rep: Report) -> list[dict[str, object]]:
         out = []
         for t in rep.targets:
             d = t.to_dict()
-            d["observations"] = [o for o in d["observations"] if o["id"] != strip]  # type: ignore[union-attr]
+            d["observations"] = [o for o in d["observations"] if o["id"] not in strip]  # type: ignore[union-attr]
             out.append(d)
         return out
 
