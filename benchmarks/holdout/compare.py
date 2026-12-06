@@ -96,7 +96,10 @@ def make_xray(python: str) -> Callable[[Path, dict[str, Any]], Raw]:
         disclosed = _found(shown, case["values"])
         if proc.returncode != 0:
             return OTHER, disclosed
-        result = json.loads(proc.stdout)
+        try:
+            result = json.loads(proc.stdout)
+        except ValueError:  # exit 0 without a JSON result: not a verdict
+            return OTHER, disclosed
         return (LEAK if result else SUCCESS), disclosed
 
     return run
