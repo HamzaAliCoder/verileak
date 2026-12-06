@@ -64,6 +64,7 @@ runs:
       with:
         enable-cache: false
     - name: Install VeriLeak
+      id: install
       shell: bash
       env:
         ACTION_PATH: ${{ github.action_path }}
@@ -75,7 +76,9 @@ runs:
         uv venv --quiet --python "$PY" "$venv"
         uv pip install --quiet --python "$venv" "${PACKAGE:-$ACTION_PATH}"
         if [ -x "$venv/bin/verileak" ]; then bin="$venv/bin"; else bin="$venv/Scripts"; fi
-        echo "VERILEAK_BIN=$bin/verileak" >> "$GITHUB_ENV"
+        # A step output, not GITHUB_ENV: later steps of the caller's job are
+        # not affected.
+        echo "bin=$bin/verileak" >> "$GITHUB_OUTPUT"
         "$bin/verileak" version
     - name: Run VeriLeak
       id: run
@@ -88,6 +91,7 @@ runs:
         VL_PATH_STYLE: ${{ inputs.path-style }}
         VL_ACCEPT: ${{ inputs.accept-incomplete }}
         VL_FAIL: ${{ inputs.fail-on-findings }}
+        VERILEAK_BIN: ${{ steps.install.outputs.bin }}
       run: |
         # GitHub starts bash with -e; VeriLeak's exit code is handled below.
         set +e -uo pipefail
