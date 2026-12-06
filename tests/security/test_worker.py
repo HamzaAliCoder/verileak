@@ -147,7 +147,7 @@ def test_memory_limit_is_enforced(tmp_path: Path) -> None:
     r = scan(
         str(tmp_path),
         expected=[NAME],
-        limits=Limits(max_worker_memory_bytes=24 * 1024 * 1024),
+        limits=Limits(max_worker_memory_bytes=8 * 1024 * 1024),
         isolation="process",
     )
     assert r.status is Status.ERROR
