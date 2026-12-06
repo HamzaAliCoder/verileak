@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 authors = [{ name = "Hamza Ali" }]
 keywords = ["privacy", "redaction", "pii", "verification", "pdf", "data-leak", "security"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",

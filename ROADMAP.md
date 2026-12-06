@@ -1,6 +1,6 @@
 # Roadmap
 
-VeriLeak is pre-release (`0.1.0.dev0`). Nothing has been published yet. This
+VeriLeak is a release candidate (`0.1.0rc1`). Nothing has been published to PyPI yet. This
 roadmap lists intended work in priority order; it carries no dates, and items
 can change after review or user feedback.
 

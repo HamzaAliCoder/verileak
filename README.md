@@ -16,8 +16,33 @@ It never prints the values it finds. It also never declares a file "clean".
 The best possible result is *no findings within the inspected scope*,
 together with a record of what was and was not inspected.
 
-> **Status: pre-alpha.** Nothing is released. Interfaces may change.
-> VeriLeak is a working name.
+> **Status: release candidate (0.1.0rc1), not yet on PyPI.** Install from
+> source. Interfaces may change before 1.0. VeriLeak is a working name.
+
+## Try it in one minute
+
+```sh
+git clone https://github.com/HamzaAliCoder/verileak && cd verileak
+uv sync
+uv run verileak demo /tmp/verileak-demo      # six synthetic documents, one fictional name
+uv run verileak verify /tmp/verileak-demo/documents     --expected-file /tmp/verileak-demo/expected.txt
+```
+
+The demo folder holds five documents where redaction went wrong (an
+incrementally saved PDF, a PDF object no page uses, a tracked deletion in
+Word, a forgotten comment, JSON unicode escapes) and one that was rewritten
+properly. VeriLeak reports the five leaks with the channel of each, and the
+sixth as `NO_FINDINGS_WITHIN_SCOPE`.
+
+## Where it runs
+
+| Where | How |
+|---|---|
+| Terminal | `verileak verify PATHS --expected-file FILE`, `verileak scan PATHS` |
+| Python | `verileak.scan(...)` returns a report object |
+| Tests | pytest plugin: `verileak.assert_absent(path, values=[...])` |
+| Before commits | pre-commit hooks `verileak-verify`, `verileak-scan` |
+| CI | GitHub Action `HamzaAliCoder/verileak`, SARIF for code scanning |
 
 ## Why
 
@@ -164,7 +189,8 @@ conclusions.
 - [Formats and channels](docs/formats.md), [limitations](docs/limitations.md),
   [worker isolation](docs/isolation.md)
 - [Architecture](docs/architecture.md), [threat model](docs/threat-model.md)
-- [Integration design](docs/integrations.md) (SARIF and pytest plugin built; pre-commit and CI designed)
+- [Getting started](docs/getting-started.md), [integrations](docs/integrations.md) (pytest, SARIF, pre-commit, GitHub Action)
+- [Benchmarks and how to reproduce them](docs/benchmarks.md)
 - [Roadmap](ROADMAP.md), [changelog](CHANGELOG.md), [citation](CITATION.cff)
 
 ## Security

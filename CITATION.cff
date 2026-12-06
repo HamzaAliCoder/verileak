@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Ali
     given-names: Hamza
-version: 0.1.0.dev0
+version: 0.1.0rc1
 license: Apache-2.0
 repository-code: "https://github.com/HamzaAliCoder/verileak"
 abstract: >-

@@ -6,6 +6,10 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0rc1] - 2026-12-06
+
+First release candidate. Built and verified locally; not published.
+
 ### Changed
 - macOS: the worker memory limit is now polled. The parent reads the
   worker's physical footprint every 50 ms and kills it above the limit
