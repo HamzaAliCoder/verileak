@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use VeriLeak in research, please cite it as below."
+title: "VeriLeak: verification of sensitive-data leakage in documents"
+type: software
+authors:
+  - family-names: Ali
+    given-names: Hamza
+version: 0.1.0.dev0
+license: Apache-2.0
+repository-code: "https://github.com/HamzaAliCoder/verileak"
+abstract: >-
+  VeriLeak checks whether values that should have been removed from a
+  document (for example by redaction) are still present in any channel of
+  the file: text, earlier revisions, metadata, comments, tracked changes,
+  attachments and unreferenced objects. It reports where values remain
+  without printing them and never reports a file as safe when part of it
+  could not be inspected.
+keywords:
+  - privacy
+  - redaction
+  - data leakage
+  - PDF
+  - DOCX
+  - verification

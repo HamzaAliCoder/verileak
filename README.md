@@ -100,7 +100,8 @@ Matching runs on several normalised forms of the text. They handle Unicode
 compatibility forms, case, zero-width characters, whitespace variants and
 digits from other scripts. Findings say which form matched.
 
-See [docs/limitations.md](docs/limitations.md) for what is **not** checked.
+See [docs/limitations.md](docs/limitations.md) for what is **not** checked and
+[docs/formats.md](docs/formats.md) for every channel ID.
 
 ## Python API
 
@@ -119,6 +120,14 @@ with naive text search, x-ray and pdf-redaction-leak-checker. It includes
 per-case results and the conditions under which they were measured. These
 cases were written by the same author as VeriLeak, so read the
 limitations section there before drawing conclusions.
+
+## Documentation
+
+- [Formats and channels](docs/formats.md), [limitations](docs/limitations.md),
+  [worker isolation](docs/isolation.md)
+- [Architecture](docs/architecture.md), [threat model](docs/threat-model.md)
+- [Integration design](docs/integrations.md) (pytest, SARIF, pre-commit, CI: not built yet)
+- [Roadmap](ROADMAP.md), [changelog](CHANGELOG.md), [citation](CITATION.cff)
 
 ## Security
 

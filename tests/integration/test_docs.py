@@ -45,3 +45,30 @@ def test_readme_options_exist(capsys: pytest.CaptureFixture[str]) -> None:
     helptext = capsys.readouterr().out
     for option in set(re.findall(r"`(--[a-z-]+)", text)):
         assert option in helptext, option
+
+
+DOC_FILES = [
+    "README.md",
+    "ROADMAP.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    *(str(p.relative_to(ROOT)) for p in sorted((ROOT / "docs").glob("*.md"))),
+]
+
+
+@pytest.mark.parametrize("name", DOC_FILES)
+def test_relative_links_resolve(name: str) -> None:
+    path = ROOT / name
+    for target in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", path.read_text(encoding="utf-8")):
+        if "://" in target or target.startswith("mailto:"):
+            continue
+        assert (path.parent / target).exists(), f"{name}: broken link {target}"
+
+
+def test_mkdocs_navigation_lists_existing_pages() -> None:
+    nav = re.findall(
+        r"^  - [^:]+: (\S+\.md)$", (ROOT / "mkdocs.yml").read_text(encoding="utf-8"), re.M
+    )
+    assert nav, "no navigation entries found"
+    assert all((ROOT / "docs" / page).exists() for page in nav)
+    assert set(nav) == {p.name for p in (ROOT / "docs").glob("*.md")}
