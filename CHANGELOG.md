@@ -16,6 +16,8 @@ All notable changes are recorded here. The format follows
   (`.githooks/pre-push`) reject commits that use the maintainer's name
   without the maintainer's no-reply address; addresses are never printed.
 - Package metadata lists the maintainer.
+- Documentation site: link-preview (OpenGraph) tags with the social card,
+  page descriptions, `sitemap.xml` and `robots.txt`.
 
 ### Fixed
 - Package metadata now lists project URLs (documentation, repository,

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hamzaalicoder.github.io/verileak/sitemap.xml

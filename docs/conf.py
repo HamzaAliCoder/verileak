@@ -18,9 +18,15 @@ copyright = "Hamza Ali and VeriLeak contributors"
 release = __version__
 version = __version__
 
-extensions = ["myst_parser", "sphinxcontrib.mermaid", "sphinx_copybutton"]
+extensions = [
+    "myst_parser",
+    "sphinxcontrib.mermaid",
+    "sphinx_copybutton",
+    "sphinxext.opengraph",
+    "sphinx_sitemap",
+]
 source_suffix = {".md": "markdown"}
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+exclude_patterns = ["_build", "_extra", "Thumbs.db", ".DS_Store"]
 myst_enable_extensions = ["colon_fence", "deflist"]
 myst_fence_as_directive = ["mermaid"]
 myst_heading_anchors = 3
@@ -39,4 +45,19 @@ html_theme_options = {
     "dark_css_variables": {"color-brand-primary": "#3bc9db", "color-brand-content": "#3bc9db"},
 }
 html_show_sphinx = False
+html_baseurl = "https://hamzaalicoder.github.io/verileak/"
+html_extra_path = ["_extra"]
+
+# Search engines and link previews (official site; see GOVERNANCE.md).
+sitemap_url_scheme = "{link}"
+ogp_site_url = html_baseurl
+ogp_site_name = "VeriLeak"
+ogp_image = (
+    "https://raw.githubusercontent.com/HamzaAliCoder/verileak/main/docs/assets/social-preview.png"
+)
+ogp_image_alt = "VeriLeak: find what redaction missed"
+ogp_description_length = 200
+ogp_social_cards = {"enable": False}  # the static card above is used instead
+ogp_enable_meta_description = True
+ogp_custom_meta_tags = ('<meta name="twitter:card" content="summary_large_image">',)
 html_copy_source = False
