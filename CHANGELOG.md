@@ -16,6 +16,8 @@ All notable changes are recorded here. The format follows
   small files).
 
 ### Added
+- CI builds a CycloneDX 1.5 SBOM of the runtime dependencies
+  (`dist/verileak.cdx.json`) next to the wheel.
 - `verify` warns on stderr when an expected-values file is tracked by git or
   sits in a work tree without being ignored (threat T-27). The warning names
   the file by its label (`file1`), never its path or values.

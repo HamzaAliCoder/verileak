@@ -89,7 +89,7 @@ Residual risk: **L** low, **M** medium, **H** high.
 
 | ID | Threat | Mitigation | Residual |
 |---|---|---|---|
-| T-30 | Compromised dependency | Three runtime dependencies (click, pypdf, defusedxml); locked versions; dependency audit and licence check in CI; third-party GitHub Actions pinned to commits | M |
+| T-30 | Compromised dependency | Three runtime dependencies (click, pypdf, defusedxml); locked versions; dependency audit and licence check in CI; a CycloneDX SBOM of the runtime dependencies is built with every package build; third-party GitHub Actions pinned to commits | M |
 | T-31 | Malicious detector plugin | Plugins only run when explicitly enabled and are fully trusted code; refused with process isolation | M (by design) |
 | T-32 | Real personal data in fixtures | All test and benchmark files are generated from fictional values at run time; no binary fixtures are committed | L |
 | T-33, T-39 | Benchmark written by the same author as the tool | The holdout benchmark uses a separate generator and value pool, enforced by tests, and is labelled **internal**. An independent evaluation is still needed before any public claim | **H** for public claims |
