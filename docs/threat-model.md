@@ -51,7 +51,7 @@ Residual risk: **L** low, **M** medium, **H** high.
 | T-02 | Zip bombs in DOCX | Entries are read in chunks and the **actual** decompressed bytes are counted (header sizes are not trusted); per-entry and per-target budgets; entry-count limit; embedded documents followed only to a fixed depth | `tests/integration/test_docx.py` | L. No compression-ratio check; the byte budgets bound the cost instead |
 | T-03 | Zip path traversal ("zip slip") | Nothing is ever extracted to disk. Entry names are only strings; unsafe names are reported as an observation and still scanned | `test_docx.py` (unsafe names) | L |
 | T-04 | XML external entities, entity expansion | All XML goes through `defusedxml` with DTDs forbidden; a part with a DTD is reported unsupported; XML nesting depth is limited | `test_docx.py` (DTD, depth) | L |
-| T-05 | Malformed PDFs (cycles, broken cross-reference tables, broken object streams) | Iterative object walk with a visited set and an object budget; every channel is wrapped; any parser exception gives `NOT_INSPECTED_ERROR` | `test_pdf.py`, `test_pdf_unreferenced.py`, `test_failure_paths.py` | M: parser bugs in dependencies remain possible; no fuzzing yet |
+| T-05 | Malformed PDFs (cycles, broken cross-reference tables, broken object streams) | Iterative object walk with a visited set and an object budget; every channel is wrapped; any parser exception gives `NOT_INSPECTED_ERROR` | `test_pdf.py`, `test_pdf_unreferenced.py`, `test_failure_paths.py` | M: parser bugs in dependencies remain possible. Structure-aware fuzzing (`tests/fuzz`, weekly randomised CI job) found no violation in 6,000 random cases; that is evidence, not proof |
 | T-06 | Slow matching (regex backtracking, huge value lists) | Linear Aho–Corasick matching; detector patterns without nested quantifiers; value count limited | matcher property tests | M: no automated ReDoS check |
 | T-07 | CPU, memory or time exhaustion by a legal but hostile file | With `--isolation process` (the CLI default) each file is inspected in a separate worker with a hard deadline and a memory limit; on expiry the worker is killed and the file is `NOT_INSPECTED_TIMEOUT` | `tests/security/test_worker.py`, [isolation.md](isolation.md) | L on Windows and Linux. **M on macOS**: the memory limit is not enforced there, and the report says so (`worker.memory_limit_unenforced`) |
 | T-08 | Symlinks, devices, FIFOs, loops | Links not followed by default; only regular files are read; loops detected | `tests/security/test_loader.py` (runs on Linux and macOS in CI) | L |
@@ -109,7 +109,7 @@ These are open and visible in reports where they apply:
 - length and position side channels (a black box the exact width of a name);
 - XLSX, PPTX, ODT and legacy `.doc` (reported `UNSUPPORTED`);
 - macOS worker memory limit (T-07);
-- no fuzzing or mutation testing yet;
+- no mutation testing; fuzzing is time-limited (see T-05);
 - no warning for expected-value files inside a repository (T-27).
 
 See [limitations.md](limitations.md) for the user-facing list.

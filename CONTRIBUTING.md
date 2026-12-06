@@ -12,6 +12,9 @@ uv run pytest            # tests, with the canary privacy plugin always on
 uv run ruff check . && uv run ruff format --check .
 uv run mypy              # strict
 uv run python scripts/check_public_safety.py --all-files
+
+# longer, randomised fuzzing of the PDF and DOCX adapters
+VERILEAK_FUZZ_RANDOM=1 VERILEAK_FUZZ_EXAMPLES=3000 uv run pytest tests/fuzz
 ```
 
 Rules that keep the project trustworthy:

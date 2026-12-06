@@ -7,6 +7,10 @@ All notable changes are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- Structure-aware fuzz tests for the PDF and DOCX adapters (`tests/fuzz`):
+  every mutated file must produce a report, never print the planted value
+  and never report success after a failed or partial parse; lossless
+  repacking must keep a detected leak. A weekly CI job runs them randomised.
 - Opt-in pytest plugin `verileak.pytest_plugin` with a `verileak` fixture:
   `assert_absent()` fails on leaks and on anything not fully inspected;
   failure messages contain no values.

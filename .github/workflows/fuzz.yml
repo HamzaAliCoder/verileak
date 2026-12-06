@@ -1,0 +1,48 @@
+name: Fuzz
+
+# Longer randomised fuzzing of the PDF and DOCX adapters. Weekly and on
+# demand only, to keep runner use low; every push already runs the fixed
+# (derandomised) fuzz cases as part of the normal test suite.
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      examples:
+        description: "Hypothesis examples per fuzz test"
+        default: "3000"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz
+  cancel-in-progress: true
+
+env:
+  UV_LOCKED: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  fuzz:
+    name: Fuzz PDF and DOCX adapters
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync
+      - name: Randomised fuzzing
+        env:
+          VERILEAK_FUZZ_RANDOM: "1"
+          VERILEAK_FUZZ_EXAMPLES: ${{ github.event.inputs.examples || '3000' }}
+        run: uv run pytest -q -p no:cacheprovider tests/fuzz
+      - name: Keep the failing examples
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hypothesis-examples
+          path: .hypothesis/
+          retention-days: 7

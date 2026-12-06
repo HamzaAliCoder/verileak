@@ -13,7 +13,7 @@ can change after review or user feedback.
 - [x] DOCX with tracked changes, comments, notes, properties, relationships and embedded documents
 - [x] Internal holdout benchmark with a separate generator ([SPEC](benchmarks/holdout/SPEC.md))
 - [ ] Independent evaluation of the benchmark by someone other than the author
-- [ ] Fuzzing of the PDF and DOCX adapters
+- [x] Fuzzing of the PDF and DOCX adapters (structure-aware, Hypothesis)
 - [ ] macOS worker memory limit
 
 ## Next: first release candidate
