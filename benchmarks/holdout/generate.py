@@ -21,7 +21,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
-GENERATOR_VERSION = 1
+GENERATOR_VERSION = 2
 
 # --- values ------------------------------------------------------------------
 # A pool of its own: syllables that do not occur in the development canaries.
@@ -750,8 +750,8 @@ DOCX_SPECS = [
 TEXT_SPECS = [
     Spec("txt.body", "txt", t_txt, "text.body", "stdlib", ALL_VARIANTS),
     Spec("txt.utf16", "txt", t_utf16, "text.body", "stdlib", ("exact", "fullwidth")),
-    Spec("md.body", "md", t_md, "markdown.body", "stdlib", ("exact", "nbsp", "zwsp")),
-    Spec("md.comment", "md", t_md_comment, "markdown", "stdlib", ("exact",)),
+    Spec("md.body", "md", t_md, "md.body", "stdlib", ("exact", "nbsp", "zwsp")),
+    Spec("md.comment", "md", t_md_comment, "md.body", "stdlib", ("exact",)),
     Spec("json.string", "json", t_json_string, "json.string", "stdlib", ALL_VARIANTS),
     Spec(
         "json.escaped",

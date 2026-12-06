@@ -35,9 +35,11 @@ VeriLeak on inputs it had been built against. This benchmark adds:
    result, the cases that motivated it are marked burned in
    `burned.json` with the commit and reason. Burned cases are reported
    separately and are no longer counted as holdout.
-6. The generated corpus is not committed. It is regenerated from the seed;
-   the manifest records SHA-256 hashes of every file so that two runs can be
-   compared.
+6. The generated corpus is not committed. It is regenerated from the seed.
+   Values, labels, generators and variants are the same for the same seed,
+   but the bytes are **not** identical between generations (zip timestamps,
+   PDF `/ID` entries). The manifest records the SHA-256 of every file, so a
+   result always identifies the exact files it was measured on.
 
 ## 3. Case labels
 
@@ -120,3 +122,16 @@ approve one by one:
    publish the method, the tool versions and the aggregate results together,
    including failures.
 4. Only after this may a result be called "independent".
+
+## Change log
+
+| Generator version | Change | Reason | VeriLeak changed because of it? |
+|---|---|---|---|
+| 1 | first version (cfc6bad) | — | — |
+| 2 | channel label of the two Markdown families corrected from `markdown.*` to `md.body` | the labels named a channel that does not exist; found in the first run | no. No case is burned: the files are unchanged, only the expected channel label |
+
+A defect outside detection was also found in the first run: every file
+read allocated the full file-size limit (about 100 MB of Python heap). It
+was fixed in VeriLeak (`a31eba2`). This did not change any detection
+outcome, so no case is burned; the memory figures of the first run are
+kept as recorded and are not comparable with later runs.
