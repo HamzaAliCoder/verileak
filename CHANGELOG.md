@@ -6,6 +6,17 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Governance, copyright, authorship and name/logo policy: GOVERNANCE.md,
+  COPYRIGHT.md, AUTHORS.md, TRADEMARK.md; official sources listed in the
+  README, the documentation, NOTICE and CITATION.cff.
+- CONTRIBUTING.md now accepts external pull requests (Apache-2.0 section 5,
+  Developer Certificate of Origin sign-off).
+- `scripts/check_commit_identity.py`: CI and a maintainer pre-push hook
+  (`.githooks/pre-push`) reject commits that use the maintainer's name
+  without the maintainer's no-reply address; addresses are never printed.
+- Package metadata lists the maintainer.
+
 ### Fixed
 - Package metadata now lists project URLs (documentation, repository,
   issues, changelog), so the PyPI page links back to the project.
