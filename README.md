@@ -197,6 +197,7 @@ conclusions.
 - [Architecture](docs/architecture.md), [threat model](docs/threat-model.md)
 - [Getting started](docs/getting-started.md), [integrations](docs/integrations.md) (pytest, SARIF, pre-commit, GitHub Action)
 - [Benchmarks and how to reproduce them](docs/benchmarks.md)
+- [Experiments: what text extraction misses in PDF and Word files](benchmarks/experiments/README.md) (internal, reproducible)
 - [Roadmap](ROADMAP.md), [changelog](CHANGELOG.md), [citation](CITATION.cff)
 
 ## Security
