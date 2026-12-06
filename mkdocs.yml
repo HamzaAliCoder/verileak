@@ -15,6 +15,8 @@ nav:
   - Integrations: integrations.md
 theme:
   name: material
+  logo: assets/verileak-mark-dark.svg
+  favicon: assets/verileak-mark.svg
 markdown_extensions:
   - tables
   - admonition

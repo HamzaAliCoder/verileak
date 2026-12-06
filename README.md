@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/verileak-mark-dark.svg">
+  <img src="docs/assets/verileak-mark.svg" alt="" width="72" height="72">
+</picture>
+
 # VeriLeak
 
 **Find what redaction missed.**

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="t">
+  <title id="t">VeriLeak</title>
+  <!-- A "V" drawn as two redaction bars. Part of the right bar is signal
+       orange: something under the redaction still shows through. -->
+  <g stroke-width="21" stroke-linecap="butt" fill="none">
+    <path d="M14 12L64 116" stroke="#1f2933"/>
+    <path d="M114 12L89 64" stroke="#1f2933"/>
+    <path d="M86 70.2L77 89" stroke="#e8590c"/>
+    <path d="M74 95.2L64 116" stroke="#1f2933"/>
+  </g>
+</svg>
