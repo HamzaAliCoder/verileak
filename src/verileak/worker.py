@@ -211,6 +211,14 @@ def _list(d: dict[str, Any], key: str) -> list[Any]:
     return value
 
 
+def _child_name(d: Any, parent: str) -> str:
+    """An embedded target keeps its name, which must extend the parent's."""
+    name = d.get("target") if isinstance(d, dict) else None
+    if not isinstance(name, str) or not name.startswith(parent + "::"):
+        raise WorkerProtocolError("child target")
+    return name
+
+
 def _target(d: Any, display: str, depth: int = 0) -> TargetReport:
     if not isinstance(d, dict) or depth > MAX_CHILD_DEPTH:
         raise WorkerProtocolError("target")
@@ -266,7 +274,7 @@ def _target(d: Any, display: str, depth: int = 0) -> TargetReport:
         if state in (CoverageState.EXCLUDED_BY_POLICY, CoverageState.PENDING):
             raise WorkerProtocolError("state")  # acceptance is applied by the parent only
         coverage.append(CoverageRecord(_location(c.get("location"), display), state, tuple(paths)))
-    children = tuple(_target(c, display, depth + 1) for c in _list(d, "children"))
+    children = tuple(_target(c, _child_name(c, display), depth + 1) for c in _list(d, "children"))
     return TargetReport(
         target=display,
         format=_str(d, "format", optional=True),

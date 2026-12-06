@@ -13,17 +13,20 @@ pasted into a bug report.
 
 from __future__ import annotations
 
+import io
 import os
 import platform
 import secrets
 import sys
 import tempfile
 import time
+import zipfile
 import zlib
 from collections.abc import Callable
 from dataclasses import dataclass
 from importlib.metadata import PackageNotFoundError, version
 from typing import Any, Literal
+from xml.sax.saxutils import escape
 
 from verileak._version import __version__
 from verileak.api import Isolation, scan
@@ -125,6 +128,49 @@ def _image_page() -> bytes:
     return _pdf(objects, info=6)
 
 
+_W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+
+
+def _docx(paragraph_xml: str, extra: dict[str, str] | None = None) -> bytes:
+    document = f"<w:document {_W}><w:body><w:p>{paragraph_xml}</w:p></w:body></w:document>"
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("word/document.xml", document)
+        for name, data in (extra or {}).items():
+            archive.writestr(name, data)
+    return out.getvalue()
+
+
+def _docx_deleted(value: str) -> bytes:
+    """The value survives only as tracked-deleted text."""
+    return _docx(
+        '<w:r><w:t xml:space="preserve">Client </w:t></w:r>'
+        f'<w:del w:id="1" w:author="Reviewer"><w:r><w:delText>{escape(value)}</w:delText>'
+        "</w:r></w:del>"
+        '<w:ins w:id="2" w:author="Reviewer"><w:r><w:t>[REDACTED]</w:t></w:r></w:ins>'
+    )
+
+
+def _docx_comment(value: str) -> bytes:
+    comments = (
+        f'<w:comments {_W}><w:comment w:id="0" w:author="Reviewer"><w:p><w:r>'
+        f"<w:t>Ask {escape(value)}</w:t></w:r></w:p></w:comment></w:comments>"
+    )
+    return _docx("<w:r><w:t>Quarterly summary</w:t></w:r>", {"word/comments.xml": comments})
+
+
+def _docx_dtd() -> bytes:
+    """A part with an entity declaration: must be refused, never expanded."""
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(
+            "word/document.xml",
+            f'<!DOCTYPE w:document [<!ENTITY e "x">]><w:document {_W}><w:body><w:p><w:r>'
+            "<w:t>&e;</w:t></w:r></w:p></w:body></w:document>",
+        )
+    return out.getvalue()
+
+
 # --- checks ------------------------------------------------------------------
 
 
@@ -182,6 +228,26 @@ CHECKS: tuple[Check, ...] = (
         _unreferenced,
         Status.LEAK_DETECTED,
         "pdf.unreferenced_objects",
+    ),
+    Check(
+        "docx.deleted_text",
+        "m.docx",
+        _docx_deleted,
+        Status.LEAK_DETECTED,
+        "docx.body",
+    ),
+    Check("docx.comment", "n.docx", _docx_comment, Status.LEAK_DETECTED, "docx.comments"),
+    Check(
+        "no_findings.clean_docx",
+        "o.docx",
+        lambda v: _docx("<w:r><w:t>Quarterly summary</w:t></w:r>"),
+        Status.NO_FINDINGS_WITHIN_SCOPE,
+    ),
+    Check(
+        "fail_closed.docx_with_dtd",
+        "p.docx",
+        lambda v: _docx_dtd(),
+        Status.UNSUPPORTED,
     ),
     Check(
         "no_findings.clean_text",
@@ -256,6 +322,7 @@ def environment(isolation: Isolation = "process") -> dict[str, Any]:
         "machine": platform.machine(),
         "pypdf": _dist("pypdf"),
         "click": _dist("click"),
+        "defusedxml": _dist("defusedxml"),
         "pyahocorasick": _dist("pyahocorasick"),
         "isolation": isolation,
         "worker_memory_limit": memory,

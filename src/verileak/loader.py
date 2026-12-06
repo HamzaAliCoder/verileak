@@ -113,7 +113,12 @@ def sniff(data: bytes, name: str) -> str | None:
     if head.lstrip().startswith(b"%PDF-") or (suffix == ".pdf" and b"%PDF-" in head):
         return "pdf"
     if head.startswith(b"PK\x03\x04"):
-        return None  # zip-based (DOCX, XLSX, ...): not supported in this version
+        # Entry names are stored uncompressed in the central directory.
+        if b"word/document.xml" in data or suffix in (".docx", ".docm", ".dotx", ".dotm"):
+            return "docx"
+        return None  # other zip-based formats (XLSX, PPTX, ODT, ...): not supported
+    if head.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
+        return "ole"  # legacy .doc/.xls, or a password-protected OOXML file
     fmt = _EXTENSIONS.get(suffix)
     if fmt:
         return fmt

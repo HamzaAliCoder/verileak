@@ -277,6 +277,7 @@ class TargetContext:
         self._observations: list[Observation] = []
         self._diagnostics: list[Diagnostic] = []
         self.children: list[TargetReport] = []
+        self.depth = 0
 
     def location(
         self,
@@ -360,6 +361,18 @@ class TargetContext:
             evidence_class=hit.evidence_class if stricter else old.evidence_class,
         )
 
+    def child(self, name: str) -> TargetContext:
+        """A context for a document embedded in this one (shares the budget)."""
+        sub = TargetContext(
+            f"{self.raw_target}::{name}", f"{self.display}::{name}", self.scanner, self.budget
+        )
+        sub.depth = self.depth + 1
+        return sub
+
+    def add_child(self, child: TargetContext) -> None:
+        # Finished strictly here; the parent's finish() applies the run policy.
+        self.children.append(child.finish(Policy.strict()))
+
     def absorb(self, result: TargetReport) -> None:
         """Merge a worker's (already validated) result into this context."""
         self.format = result.format
@@ -384,11 +397,12 @@ class TargetContext:
             (CoverageRecord(c.location, c.state, tuple(c.paths)) for c in self._coverage),
             policy.accept_incomplete,
         )
+        children = tuple(_refinish(c, policy) for c in self.children)
         status = resolve(
             findings,
             self._diagnostics,
             coverage,
-            [c.status for c in self.children],
+            [c.status for c in children],
             empty_allowed=self.empty_allowed,
         )
         return TargetReport(
@@ -399,8 +413,25 @@ class TargetContext:
             observations=tuple(self._observations),
             diagnostics=tuple(self._diagnostics),
             coverage=coverage,
-            children=tuple(self.children),
+            children=children,
         )
+
+
+def _refinish(t: TargetReport, policy: Policy) -> TargetReport:
+    """Apply the run policy to an embedded target that was finished strictly."""
+    allow = policy.active_allowlist()
+    findings = []
+    for f in t.findings:
+        entry = next((i for i, e in allow if e.matches(f, t.target)), None)
+        findings.append(f if entry is None else replace(f, allowlisted_by=f"allow#{entry}"))
+    # Children are finished with the strict policy, so nothing is excluded yet.
+    coverage = apply_acceptance(t.coverage, policy.accept_incomplete)
+    children = tuple(_refinish(c, policy) for c in t.children)
+    empty = any(o.id == "target.empty" for o in t.observations)
+    status = resolve(
+        findings, t.diagnostics, coverage, [c.status for c in children], empty_allowed=empty
+    )
+    return replace(t, findings=tuple(findings), coverage=coverage, children=children, status=status)
 
 
 class Run:

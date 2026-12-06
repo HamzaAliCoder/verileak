@@ -92,6 +92,7 @@ report. Errors can never be accepted.
 | Text, Markdown | body (UTF-8, UTF-16; other encodings marked partial), HTML comments noted |
 | JSON, JSON Lines | keys, strings (escapes decoded), number literals, every duplicate key |
 | CSV, TSV | header, cells, and values split across neighbouring cells |
+| DOCX | body, headers, footers, notes, comments, text boxes (runs joined; accepted and original views of tracked changes), hidden text, authors, field codes, alt text, bookmarks, document properties, custom XML, relationship targets, every other XML part, entry names, embedded documents |
 | PDF (spike) | page text by two independent paths (the second also reads Form XObjects), every incremental revision, objects that no revision references, document info, XMP, form fields, annotations, outlines, attachments |
 | All | the file name |
 

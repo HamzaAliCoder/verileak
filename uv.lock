@@ -1520,6 +1520,7 @@ name = "verileak"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
+    { name = "defusedxml" },
     { name = "pypdf" },
 ]
 
@@ -1544,6 +1545,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "click", specifier = ">=8.1" },
+    { name = "defusedxml", specifier = ">=0.7.1" },
     { name = "pyahocorasick", marker = "extra == 'fast'", specifier = ">=2.1" },
     { name = "pypdf", specifier = ">=7.2" },
 ]

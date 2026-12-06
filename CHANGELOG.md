@@ -30,11 +30,18 @@ All notable changes are recorded here. The format follows
   memory limit (Job Object on Windows, `RLIMIT_AS` on Linux; reported as
   unenforced on macOS), JSON results validated field by field, no values on
   the command line.
-- `verileak selftest`: twelve checks on synthetic files (leaks in text,
-  JSON, CSV, PDF page text, metadata, superseded revisions and unreferenced
-  objects; clean controls; fail-closed cases) and an environment summary
+- `verileak selftest`: sixteen checks on synthetic files (leaks in text,
+  JSON, CSV, PDF page text, metadata, superseded revisions, unreferenced
+  objects, DOCX deleted text and comments; clean controls; fail-closed
+  cases) and an environment summary
   without values, paths or user names. Run in CI on every platform and
   against the installed wheel.
+- DOCX adapter: every zip entry, two views of tracked changes, runs joined
+  per paragraph, comments, notes, headers and footers, authors, properties,
+  relationships, alt text, field codes, custom XML, embedded documents as
+  child targets. XML through defusedxml with DTDs forbidden; archive entry
+  count, entry size and nesting depth bounded; nothing extracted to disk.
+- Password-protected Office files are reported as encrypted.
 - Eight built-in detectors with evidence classes (validated, format,
   context).
 - Command line: `verileak scan`, `verileak verify`, `verileak version`.

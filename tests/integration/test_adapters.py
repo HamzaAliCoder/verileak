@@ -194,11 +194,17 @@ def test_csv_field_limit(tmp_path: Path) -> None:
 
 def test_unsupported_binary_and_zip(tmp_path: Path) -> None:
     (tmp_path / "blob.bin").write_bytes(b"\x00\x01\x02" * 10)
-    (tmp_path / "doc.docx").write_bytes(b"PK\x03\x04" + b"\x00" * 20)
+    (tmp_path / "sheet.xlsx").write_bytes(b"PK\x03\x04" + b"\x00" * 20)
     r = run(tmp_path)
     assert [t.status for t in r.targets] == [Status.UNSUPPORTED, Status.UNSUPPORTED]
     assert r.status is Status.UNSUPPORTED
     assert r.exit_code() == 2
+
+
+def test_corrupt_docx_is_error_not_success(tmp_path: Path) -> None:
+    (tmp_path / "doc.docx").write_bytes(b"PK\x03\x04" + b"\x00" * 20)
+    r = run(tmp_path)
+    assert r.status is Status.ERROR
 
 
 def test_missing_target_is_error(tmp_path: Path) -> None:

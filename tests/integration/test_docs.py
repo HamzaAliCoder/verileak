@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -31,7 +32,10 @@ def test_readme_sample_output_matches_the_cli(
     Path("expected.txt").write_text("Zara Testperson\n", encoding="utf-8")
     code = main(["verify", "redacted.pdf", "--expected-file", "expected.txt", "--format", "text"])
     assert code == 1
-    assert capsys.readouterr().out == _readme_sample()
+    out = capsys.readouterr().out
+    if sys.platform == "darwin":  # macOS adds one note: its memory limit is not enforced
+        out = out.replace("  note    worker.memory_limit_unenforced  worker\n", "", 1)
+    assert out == _readme_sample()
 
 
 def test_readme_options_exist(capsys: pytest.CaptureFixture[str]) -> None:

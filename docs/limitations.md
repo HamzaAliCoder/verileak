@@ -12,7 +12,9 @@ the result `INCOMPLETE` or `UNSUPPORTED`.
 |---|---|
 | Text, Markdown, JSON, JSON Lines, CSV/TSV | Supported |
 | PDF | Technical spike: supported channels are listed below |
-| DOCX, XLSX, PPTX and other zip-based formats | Reported as `UNSUPPORTED` |
+| DOCX (Word 2007 and later) | Supported: channels and limits listed below |
+| Password-protected Office files | Reported as `NOT_INSPECTED_ENCRYPTED` (`INCOMPLETE`) |
+| Legacy `.doc`, XLSX, PPTX and other zip-based formats | Reported as `UNSUPPORTED` |
 | Images, scanned pages (OCR) | Reported as `UNSUPPORTED` |
 | Anything else with binary content | Reported as `UNSUPPORTED` |
 
@@ -57,6 +59,39 @@ the result `INCOMPLETE` or `UNSUPPORTED`.
   bytes, which may not match either.
 - **Length and position side channels.** The length of a black box, or the
   layout around it, can reveal information. VeriLeak does not analyse this.
+
+## DOCX
+
+**Inspected** (every zip entry is listed, not only the parts Word uses):
+- body text, headers, footers, footnotes, endnotes, comments, text boxes and
+  the glossary. Runs are joined per paragraph. Two views are scanned:
+  accepted (as displayed) and original (tracked deletions restored,
+  insertions removed);
+- hidden text (scanned; also noted as `docx.hidden_text`);
+- tracked-change and comment authors, `people.xml`, bookmark names, field
+  codes, alt text;
+- core, app and custom document properties, settings, custom XML parts,
+  relationship targets (hyperlinks and other external targets), entry names;
+- any other XML part, generically (text and attribute values);
+- embedded documents in a supported format, as child targets, up to
+  `max_nesting_depth` (default 3) levels.
+
+**Not inspected, and declared:**
+- images (`docx.media`), VBA macros (`docx.vba`), other binary parts such as
+  fonts (`docx.unknown_part`), and embedded files in unsupported formats
+  (`docx.embedding`);
+- parts with a DTD: refused before any entity is expanded (no XXE, no
+  entity-expansion attack), declared `NOT_INSPECTED_UNSUPPORTED`;
+- malformed XML (`NOT_INSPECTED_ERROR`), entries flagged as encrypted,
+  entries above the size limit, archives with more than
+  `max_archive_entries` entries, and XML nested deeper than `max_xml_depth`.
+
+**Other limits:**
+- A value split across two paragraphs is not joined.
+- Text produced by fields at display time (for example a page number or a
+  merged field value that is not stored in the file) is not visible.
+- The archive is read in memory only; entry names are never used as file
+  paths, so names such as `../x` cannot write anywhere.
 
 ## Matching
 

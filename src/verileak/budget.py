@@ -23,6 +23,10 @@ class Limits:
     max_pdf_objects: int = 1_000_000
     max_pdf_revisions: int = 64
     max_json_depth: int = 256
+    max_xml_depth: int = 512
+    max_archive_entries: int = 10_000
+    #: How deep embedded documents are followed (a file inside a file inside ...).
+    max_nesting_depth: int = 3
     max_csv_field_chars: int = 16 * MiB
     max_expected_values: int = 1_000_000
     timeout_seconds_per_target: float = 60.0

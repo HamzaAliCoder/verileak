@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from verileak.adapters import csvfmt, jsonfmt, pdf, text
+from verileak.adapters import csvfmt, docx, jsonfmt, pdf, text
 from verileak.engine import TargetContext
 
 Adapter = Callable[[bytes, TargetContext], None]
@@ -22,6 +22,8 @@ ADAPTERS: dict[str, Adapter] = {
     "jsonl": jsonfmt.inspect_jsonl,
     "csv": csvfmt.inspect_csv,
     "pdf": pdf.inspect_pdf,
+    "docx": docx.inspect_docx,
+    "ole": docx.inspect_ole,
 }
 
 

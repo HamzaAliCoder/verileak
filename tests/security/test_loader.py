@@ -79,7 +79,10 @@ def test_read_bounded_rejects_directory(tmp_path: Path) -> None:
         (b"%PDF-1.7\n...", "x.txt", "pdf"),  # content wins over extension
         (b"\n\n%PDF-1.4", "a.pdf", "pdf"),
         (b"see %PDF-1.4 docs", "notes.md", "markdown"),
-        (b"PK\x03\x04rest", "doc.docx", None),
+        (b"PK\x03\x04rest", "doc.docx", "docx"),
+        (b"PK\x03\x04rest", "sheet.xlsx", None),
+        (b"PK\x03\x04..word/document.xml..", "renamed.bin", "docx"),
+        (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1rest", "old.doc", "ole"),
         (b"{}", "a.JSON", "json"),
         (b"{}", "a.ndjson", "jsonl"),
         (b"a,b", "a.tsv", "csv"),

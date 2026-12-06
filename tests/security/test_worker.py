@@ -373,3 +373,15 @@ def test_unenforced_memory_limit_becomes_an_observation() -> None:
     doc = dict(GOOD, memory_limit="unenforced")
     report = w.parse_result(json.dumps(doc).encode(), "t")
     assert "worker.memory_limit_unenforced" in {o.id for o in report.observations}
+
+
+def test_child_targets_must_extend_the_parent_name() -> None:
+    child = json.loads(json.dumps(GOOD["target"]))
+    child["target"] = "t::word/embeddings/a.docx"
+    doc = json.loads(json.dumps(GOOD))
+    doc["target"]["children"] = [child]
+    report = w.parse_result(json.dumps(doc).encode(), "t")
+    assert report.children[0].target == "t::word/embeddings/a.docx"
+    child["target"] = "elsewhere.docx"
+    with pytest.raises(w.WorkerProtocolError):
+        w.parse_result(json.dumps(doc).encode(), "t")
