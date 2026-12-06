@@ -75,6 +75,10 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv build
+      - name: README as PyPI shows it (absolute links, markdown)
+        run: |
+          uv run --no-project python scripts/check_pypi_readme.py dist/*.whl
+          uvx twine check --strict dist/*
       - name: Software bill of materials (CycloneDX, runtime dependencies)
         run: uv export --frozen --no-dev --format cyclonedx1.5 --output-file dist/verileak.cdx.json
       - name: Install the wheel into a fresh environment and smoke-test it

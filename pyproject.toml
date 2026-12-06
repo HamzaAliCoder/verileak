@@ -1,12 +1,11 @@
 [build-system]
-requires = ["hatchling>=1.25"]
+requires = ["hatchling>=1.25", "hatch-fancy-pypi-readme>=25.1"]
 build-backend = "hatchling.build"
 
 [project]
 name = "verileak"
-dynamic = ["version"]
+dynamic = ["version", "readme"]
 description = "Find what redaction missed: fail-closed verification that sensitive values are really gone from files."
-readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "LICENSES/Unicode-3.0.txt"]
 requires-python = ">=3.11"
@@ -61,6 +60,22 @@ docs = [
 
 [tool.hatch.version]
 path = "src/verileak/_version.py"
+
+# PyPI shows the README without the repository around it: relative links and
+# images are rewritten to absolute GitHub URLs when the package is built.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(src|srcset)="(?!https?://)([^"]+)"'
+replacement = '\1="https://raw.githubusercontent.com/HamzaAliCoder/verileak/main/\2"'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|#)([^)]+)\)'
+replacement = '](https://github.com/HamzaAliCoder/verileak/blob/main/\1)'
 
 [tool.hatch.build.targets.sdist]
 include = ["src/verileak", "tests", "LICENSE", "NOTICE", "README.md", "CHANGELOG.md", "pyproject.toml"]
