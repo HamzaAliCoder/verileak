@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-import docx_fixtures as dx
 from verileak import CoverageState, Limits, Policy, Report, Status, scan
 
 import canaries
+import docx_fixtures as dx
 import pdf_fixtures as fx
 
 NAME = canaries.NAME

@@ -16,3 +16,4 @@ benchmarks/results/tmp/
 benchmarks/.venvs/
 *.env
 .env*
+benchmarks/holdout/.corpus/
