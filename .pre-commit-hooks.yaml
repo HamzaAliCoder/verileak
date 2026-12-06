@@ -1,0 +1,15 @@
+# pre-commit hooks (https://pre-commit.com). See docs/integrations.md.
+- id: verileak-verify
+  name: VeriLeak verify (expected values must be absent)
+  description: Fail when a listed value is found, or a file cannot be fully inspected.
+  entry: verileak verify --require-ignored --format text
+  language: python
+  files: (?i)\.(pdf|docx)$
+  require_serial: true
+- id: verileak-scan
+  name: VeriLeak scan (built-in detectors)
+  description: Fail when a built-in detector finds a secret or identifier, or a file cannot be fully inspected.
+  entry: verileak scan --format text
+  language: python
+  files: (?i)\.(pdf|docx)$
+  require_serial: true
