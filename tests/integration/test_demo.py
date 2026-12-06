@@ -44,3 +44,22 @@ def test_demo_cli_prints_the_next_command_but_not_the_name(
     assert "verileak verify" in out
     assert "--expected-file" in out
     assert demo.DEMO_NAME not in out
+
+
+def test_closed_pipe_exits_quietly() -> None:
+    # `verileak version | head -1`: the reader closes the pipe early.
+    import subprocess
+    import sys
+
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "verileak", "version"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    assert proc.stdout is not None
+    assert proc.stderr is not None
+    proc.stdout.close()
+    err = proc.stderr.read()
+    proc.wait(timeout=60)
+    proc.stderr.close()
+    assert b"Traceback" not in err

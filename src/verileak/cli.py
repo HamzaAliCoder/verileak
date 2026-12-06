@@ -10,6 +10,7 @@ unsupported, 3 error, 64 usage error.
 
 from __future__ import annotations
 
+import errno
 import json
 import os
 import sys
@@ -296,7 +297,35 @@ def version_cmd() -> None:
             click.echo(f"  {dist} not installed")
 
 
+def _stdout_closed(exc: OSError) -> bool:
+    """True if ``exc`` means the reader of stdout has gone (``verileak ... | head``)."""
+    if isinstance(exc, BrokenPipeError):
+        return True
+    # Windows reports a closed pipe as EINVAL on write or flush.
+    return exc.errno == errno.EINVAL and os.name == "nt"
+
+
+def _silence_stdout() -> None:
+    # Point stdout at the null device so the interpreter's final flush does
+    # not raise again (see the Python documentation on SIGPIPE).
+    try:
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(devnull, sys.stdout.fileno())
+    except (OSError, ValueError):  # pragma: no cover - stdout without a file descriptor
+        pass
+
+
 def main(argv: Sequence[str] | None = None) -> int:
+    try:
+        return _main(argv)
+    except OSError as exc:
+        if not _stdout_closed(exc):
+            raise
+        _silence_stdout()
+        return 1
+
+
+def _main(argv: Sequence[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     if any(a == opt or a.startswith(opt + "=") for a in args for opt in _INLINE_VALUE_OPTIONS):
         click.echo(f"error: {_INLINE_MESSAGE}", err=True)

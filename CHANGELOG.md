@@ -6,6 +6,10 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- A closed output pipe (`verileak version | head -1`) no longer prints a
+  traceback; the command exits with status 1.
+
 ## [0.1.0rc1] - 2026-12-06
 
 First release candidate. Built and verified locally; not published.
