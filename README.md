@@ -115,11 +115,17 @@ report.write_json("verileak-report.json")  # never overwrites an existing file
 
 ## Comparison
 
-[`benchmarks/`](benchmarks/README.md) holds a 32-case synthetic comparison
-with naive text search, x-ray and pdf-redaction-leak-checker. It includes
-per-case results and the conditions under which they were measured. These
-cases were written by the same author as VeriLeak, so read the
-limitations section there before drawing conclusions.
+Two **internal** synthetic benchmarks compare VeriLeak with naive text
+search, raw byte search, pdftotext, x-ray and pdf-redaction-leak-checker,
+each scored only within its own scope:
+
+- a 32-case baseline ([benchmarks/README.md](benchmarks/README.md));
+- a 355-case holdout made by a separate generator
+  ([results and how to read them](benchmarks/holdout/RESULTS.md)).
+
+Both were written by VeriLeak's author and use no real documents, so they are
+not evidence of real-world reliability. Read the notes before drawing
+conclusions.
 
 ## Documentation
 
