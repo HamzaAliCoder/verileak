@@ -58,7 +58,11 @@ the result `INCOMPLETE` or `UNSUPPORTED`.
   Unicode mapping may be extracted incorrectly by P1. P2 sees raw string
   bytes, which may not match either.
 - **Length and position side channels.** The length of a black box, or the
-  layout around it, can reveal information. VeriLeak does not analyse this.
+  layout around it, can reveal information. Bland, Iyer and Levchenko showed
+  that the positions of the remaining glyphs can be enough to recover redacted
+  names ("Story Beyond the Eye: Glyph Positions Break PDF Text Redaction",
+  PoPETs 2023, <https://arxiv.org/abs/2206.02285>). VeriLeak does not analyse
+  this.
 
 ## DOCX
 

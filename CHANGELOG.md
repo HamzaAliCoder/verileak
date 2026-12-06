@@ -27,6 +27,10 @@ All notable changes are recorded here. The format follows
 - Package metadata now lists project URLs (documentation, repository,
   issues, changelog), so the PyPI page links back to the project.
 
+### Changed
+- docs/limitations.md cites the glyph-position redaction attack
+  (Bland, Iyer and Levchenko, PoPETs 2023) under side channels.
+
 ## [0.1.0] - 2026-12-06
 
 First public release: 0.1.0rc1 plus the changes below. Published to PyPI
