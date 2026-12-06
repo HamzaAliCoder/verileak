@@ -133,6 +133,9 @@ repos:
 
 Outputs: `exit-code`, `report-file`.
 
+- **Pass `expected-values` from a secret.** GitHub prints the `with:`
+  inputs of every step in the job log and masks only secrets; a literal value
+  in a workflow file would appear in the log.
 - Values are written to a file readable only by the runner user and passed
   with `--expected-file`; they never appear on a command line, and inputs
   reach the shell only through environment variables (no `${{ }}` inside
