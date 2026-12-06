@@ -148,7 +148,15 @@ National Insurance numbers and Pakistani CNICs have no public checksum.
 
 ## Evidence
 
-The only comparison so far is a 32-case synthetic set. Its cases, its
-generators and VeriLeak were written by the same author, so it is not
-evidence of real-world reliability. See
-[`benchmarks/README.md`](../benchmarks/README.md).
+There are two synthetic benchmarks, both **internal**:
+
+- a 32-case baseline that shares generators with the test suite
+  (`benchmarks/README.md`);
+- a 355-case holdout made by a separate generator with its own value pool
+  (`benchmarks/holdout/SPEC.md`). VeriLeak detected every positive case and
+  reported no false positives on it, but the holdout was still written by
+  VeriLeak's author, who knows which channels VeriLeak reads.
+
+Neither is evidence of real-world reliability. Real documents from word
+processors, scanners and redaction tools have not been tested, and no
+independent evaluation has taken place.
