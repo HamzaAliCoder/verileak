@@ -187,8 +187,8 @@ def _warn_if_committable(label: str, path: str, *, require_ignored: bool = False
     from verileak.repocheck import exposure, warning_for
 
     if require_ignored and exposure(path) not in ("outside", "ignored"):
-        message = warning_for(label, path) or f"expected-values file {label} could not be checked"
-        raise ConfigError(message.removeprefix("warning: ") + " (--require-ignored)")
+        refusal = warning_for(label, path) or f"expected-values file {label} could not be checked"
+        raise ConfigError(refusal.removeprefix("warning: ") + " (--require-ignored)")
     message = warning_for(label, path)
     if message:
         click.echo(message, err=True)
