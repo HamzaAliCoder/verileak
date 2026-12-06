@@ -13,6 +13,7 @@ can change after review or user feedback.
 - [x] `verileak selftest`
 - [x] DOCX with tracked changes, comments, notes, properties, relationships and embedded documents
 - [x] Internal holdout benchmark with a separate generator ([SPEC](benchmarks/holdout/SPEC.md))
+- [x] Kit for independent evaluation on a sealed corpus ([benchmarks/sealed](benchmarks/sealed/README.md))
 - [ ] Independent evaluation of the benchmark by someone other than the author
 - [x] Fuzzing of the PDF and DOCX adapters (structure-aware, Hypothesis)
 - [x] macOS worker memory limit: polled footprint watchdog (kernel enforcement is not available)
@@ -23,7 +24,7 @@ can change after review or user feedback.
 - [x] pytest plugin: assert that generated files do not contain given values
 - [ ] pre-commit hook
 - [x] Confusable characters (Unicode UTS #39), single characters
-- [ ] Warning when an expected-value file is inside a repository and not ignored
+- [x] Warning when an expected-value file is inside a repository and not ignored
 - [ ] Documentation website
 
 ## Later
