@@ -28,6 +28,8 @@ uv run verileak demo /tmp/verileak-demo      # six synthetic documents, one fict
 uv run verileak verify /tmp/verileak-demo/documents     --expected-file /tmp/verileak-demo/expected.txt
 ```
 
+<img src="docs/assets/demo.svg" alt="Output of verileak demo and verileak verify: five synthetic documents reported as LEAK_DETECTED with their channels, one as NO_FINDINGS_WITHIN_SCOPE" width="100%">
+
 The demo folder holds five documents where redaction went wrong (an
 incrementally saved PDF, a PDF object no page uses, a tracked deletion in
 Word, a forgotten comment, JSON unicode escapes) and one that was rewritten

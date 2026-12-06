@@ -63,3 +63,21 @@ def test_closed_pipe_exits_quietly() -> None:
     proc.wait(timeout=60)
     proc.stderr.close()
     assert b"Traceback" not in err
+
+
+def test_readme_demo_image_is_real_current_output() -> None:
+    import importlib.util
+
+    root = Path(__file__).resolve().parents[2]
+    spec = importlib.util.spec_from_file_location(
+        "render_demo", root / "scripts/render_demo_svg.py"
+    )
+    assert spec is not None
+    assert spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    svg = module.render(module.capture())
+    assert (root / "docs/assets/demo.svg").read_text(encoding="utf-8") == svg, (
+        "run: uv run python scripts/render_demo_svg.py"
+    )
+    assert demo.DEMO_NAME not in svg
