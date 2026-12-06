@@ -2,8 +2,14 @@
 
 ## Supported versions
 
-VeriLeak is pre-alpha and has no release yet. Security fixes go to the
-`main` branch.
+| Version | Supported |
+|---|---|
+| latest 0.1.x release (including release candidates) | yes |
+| `main` branch | yes |
+| anything older | no |
+
+VeriLeak is alpha software. Security fixes are released as new patch
+versions; there are no backports.
 
 ## Reporting a vulnerability
 

@@ -5,6 +5,10 @@
 
 # VeriLeak
 
+[![CI](https://github.com/HamzaAliCoder/verileak/actions/workflows/ci.yml/badge.svg)](https://github.com/HamzaAliCoder/verileak/actions/workflows/ci.yml)
+[![Python 3.11–3.14](https://img.shields.io/badge/python-3.11%E2%80%933.14-3776ab)](pyproject.toml)
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-0b7285)](LICENSE)
+
 **Find what redaction missed.**
 
 VeriLeak checks whether sensitive values you meant to remove are really gone
