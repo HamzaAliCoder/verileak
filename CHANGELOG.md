@@ -16,6 +16,9 @@ All notable changes are recorded here. The format follows
   small files).
 
 ### Added
+- Fuzz tests for the text, Markdown, JSON and CSV adapters, including
+  detection of values written with JSON unicode escapes and inside quoted
+  CSV fields.
 - GitHub Action (`action.yml`, composite): checks paths against expected
   values from a secret (written to a private file, never on a command line)
   or runs the built-in detectors; writes SARIF, JSON or text; outputs the
