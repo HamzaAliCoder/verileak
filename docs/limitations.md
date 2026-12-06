@@ -95,11 +95,17 @@ the result `INCOMPLETE` or `UNSUPPORTED`.
 
 ## Matching
 
-- **Confusable characters are not matched.** These are letters from other
-  scripts that look identical, such as Cyrillic "а" in place of Latin "a"
-  (Unicode UTS #39).
-- **Dotless i.** Case folding is not reversible for U+0131. An expected value
-  written in one case form may not match the other.
+- **Confusable characters: single characters only.** View V4 maps letters
+  that look alike (Cyrillic "а" for Latin "a", Greek "Ι" for "I") to a common
+  form, using Unicode's `confusables.txt` 16.0.0 (UTS #39). Not covered:
+  - look-alikes made of several characters ("rn" for "m");
+  - ASCII punctuation used as a letter ("|" for "l");
+  - characters added to Unicode after 16.0.0.
+  V4 merges "i", "l" and "1", and "o" and "0", so a V4 finding
+  (`KNOWN_CONFUSABLE`, severity medium) can be a coincidence; it is
+  labelled as such.
+- **Dotless i.** Case folding is not reversible for U+0131. Views V1 to V3
+  may miss the other case form; V4 matches both.
 - **Split values.**
   - A value split across JSON fields is not reassembled.
   - A value split across CSV cells is found only when the cells are in the

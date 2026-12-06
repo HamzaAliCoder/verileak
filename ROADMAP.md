@@ -21,7 +21,7 @@ can change after review or user feedback.
 - [ ] SARIF output for code-scanning tools
 - [ ] pytest plugin: assert that generated files do not contain given values
 - [ ] pre-commit hook
-- [ ] Confusable characters (Unicode UTS #39)
+- [x] Confusable characters (Unicode UTS #39), single characters
 - [ ] Warning when an expected-value file is inside a repository and not ignored
 - [ ] Documentation website
 

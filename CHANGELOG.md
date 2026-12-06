@@ -7,6 +7,9 @@ All notable changes are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- View V4: look-alike characters from other scripts (Unicode confusables,
+  UTS #39, data file 16.0.0) are matched. Such findings have the new
+  evidence class `KNOWN_CONFUSABLE` and severity medium.
 - Verification engine.
   - Statuses in precedence order: `LEAK_DETECTED`, `ERROR`, `INCOMPLETE`,
     `UNSUPPORTED`, `NO_FINDINGS_WITHIN_SCOPE`. There is no "clean" state.

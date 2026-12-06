@@ -31,6 +31,7 @@ class Detector(Protocol):
 SEVERITY: dict[EvidenceClass, Severity] = {
     EvidenceClass.KNOWN_EXACT: "high",
     EvidenceClass.KNOWN_NORMALIZED: "high",
+    EvidenceClass.KNOWN_CONFUSABLE: "medium",
     EvidenceClass.DETECTED_VALIDATED: "high",
     EvidenceClass.DETECTED_FORMAT: "medium",
     EvidenceClass.DETECTED_CONTEXT: "low",

@@ -97,8 +97,9 @@ report. Errors can never be accepted.
 | All | the file name |
 
 Matching runs on several normalised forms of the text. They handle Unicode
-compatibility forms, case, zero-width characters, whitespace variants and
-digits from other scripts. Findings say which form matched.
+compatibility forms, case, zero-width characters, whitespace variants,
+digits from other scripts and look-alike letters from other scripts
+(Cyrillic "а" for Latin "a"). Findings say which form matched.
 
 See [docs/limitations.md](docs/limitations.md) for what is **not** checked and
 [docs/formats.md](docs/formats.md) for every channel ID.

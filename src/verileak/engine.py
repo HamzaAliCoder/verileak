@@ -47,7 +47,7 @@ from verileak.normalize import build_views, normalize
 from verileak.policy import Policy
 from verileak.status import ERROR_PREFIX, apply_acceptance, resolve
 
-#: Minimum skeleton length for V3 (digit-skeleton) matching of expected values.
+#: Minimum skeleton length for V3/V4 (skeleton) matching of expected values.
 MIN_SKELETON_LEN = 6
 
 
@@ -100,7 +100,7 @@ class Scanner:
             by_pattern: dict[str, list[int]] = {}
             for idx, ev in enumerate(self._values):
                 pattern = normalize(ev.value, view)
-                if not pattern or (view is View.V3 and len(pattern) < MIN_SKELETON_LEN):
+                if not pattern or (view.rank >= 3 and len(pattern) < MIN_SKELETON_LEN):
                     continue
                 by_pattern.setdefault(pattern, []).append(idx)
             if by_pattern:
@@ -141,6 +141,8 @@ class Scanner:
                             "known-value",
                             EvidenceClass.KNOWN_EXACT
                             if view is View.V0
+                            else EvidenceClass.KNOWN_CONFUSABLE
+                            if view is View.V4
                             else EvidenceClass.KNOWN_NORMALIZED,
                             view,
                             ev.ref,

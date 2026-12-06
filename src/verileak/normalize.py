@@ -2,8 +2,9 @@
 
 A sensitive value can survive redaction in a disguised form: fullwidth letters,
 a zero-width space inside a name, a no-break space instead of a space, or
-digits written in another script. VeriLeak therefore matches in four views of
-the same text:
+digits written in another script, or letters from another script that look
+the same (Cyrillic "а" for Latin "a"). VeriLeak therefore matches in five
+views of the same text:
 
 =====  =================================================================
 View   Transformation
@@ -12,6 +13,8 @@ V0     raw text
 V1     NFKC + case folding (per base-character segment)
 V2     V1, default-ignorable characters removed, whitespace runs -> " "
 V3     V2, decimal digits of any script -> ASCII, only letters and digits
+V4     like V3, but each character is first replaced by its Unicode
+       confusable prototype (UTS #39 ``confusables.txt``, single characters)
 =====  =================================================================
 
 Every view keeps two offset arrays mapping each view character back to the
@@ -28,6 +31,7 @@ import re
 import unicodedata
 from array import array
 from dataclasses import dataclass
+from functools import cache
 
 from verileak.model import View
 
@@ -148,8 +152,119 @@ def _v3(v2: ViewText) -> ViewText:
     return ViewText(View.V3, "".join(out), starts, ends)
 
 
+def _skeleton_chars(text: str) -> str:
+    """The V3 treatment of an arbitrary string: fold, ASCII digits, letters only."""
+    out = []
+    for ch in _fold(text):
+        digit = unicodedata.decimal(ch, None)
+        if digit is not None:
+            out.append(str(digit))
+        elif unicodedata.category(ch).startswith("L"):
+            out.append(ch)
+    return "".join(out)
+
+
+@cache
+def _raw_confusables() -> dict[str, str]:
+    """Single-character UTS #39 mappings, as published (no folding)."""
+    from verileak._confusables import DATA
+
+    table: dict[str, str] = {}
+    for entry in DATA.split(";"):
+        if entry:
+            source_hex, target_hex = entry.split(":")
+            table[chr(int(source_hex, 16))] = "".join(chr(int(t, 16)) for t in target_hex.split())
+    return table
+
+
+#: In V4, ASCII letters are only lower-cased, except for the two groups that
+#: are confusable *and* case-ambiguous: "I" looks like "l" but folds to "i".
+#: Collapsing {i, l, 1} and {o, 0} keeps V4 case-insensitive. Other ASCII
+#: mappings in confusables.txt are not used ("m" -> "rn" would need
+#: multi-character sources).
+_ASCII_V4 = {"i": "l", "1": "l", "0": "o"}
+_ASCII_V4_TABLE = str.maketrans(
+    {**{c: c.lower() for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"}, "I": "l", "i": "l", "1": "l", "0": "o"}
+)
+_ASCII_ALNUM_RUN = re.compile(r"[A-Za-z0-9]+")
+_ASCII_OTHER_RUN = re.compile(r"[\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f]+")
+
+
+def _v4_step(text: str) -> str:
+    raw = _raw_confusables()
+    out = []
+    for ch in text:
+        if ch.isascii():
+            low = ch.lower()
+            if low.isalnum():
+                out.append(_ASCII_V4.get(low, low))
+        else:
+            out.append(_skeleton_chars(raw.get(ch, ch)))
+    return "".join(out)
+
+
+@cache
+def v4_char(ch: str) -> str:
+    """The V4 form of one (NFKC-composed) character.
+
+    The confusable mapping is applied to the character **before** case
+    folding, because some characters are only confusable in one case
+    (Cyrillic "В" looks like Latin "B", but "в" does not look like "b").
+    The result is then treated like V3 text, and the mapping is repeated
+    until nothing changes, so that the view is idempotent.
+    """
+    if is_default_ignorable(ch):
+        return ""
+    out = _v4_step(ch)
+    for _ in range(8):
+        again = _v4_step(out)
+        if again == out:
+            return out
+        out = again
+    raise RuntimeError("confusable mappings do not converge")  # pragma: no cover
+
+
+def _v4(source: str) -> ViewText:
+    """V4 is built from the source, segment by segment (base + combining marks)."""
+    out: list[str] = []
+    starts = array("I")
+    ends = array("I")
+    pos = 0
+    n = len(source)
+    while pos < n:
+        m = _ASCII_ALNUM_RUN.match(source, pos)
+        if m:
+            # Fast path: ASCII letters and digits map one-to-one. A following
+            # combining mark belongs to the last character (slow path).
+            end = m.end()
+            if end < n and unicodedata.combining(source[end]):
+                end -= 1
+            if end > pos:
+                out.append(source[pos:end].translate(_ASCII_V4_TABLE))
+                starts.extend(range(pos, end))
+                ends.extend(range(pos + 1, end + 1))
+                pos = end
+                continue
+        m = _ASCII_OTHER_RUN.match(source, pos)
+        if m and not (m.end() < n and unicodedata.combining(source[m.end()])):
+            pos = m.end()  # ASCII punctuation and spaces are dropped
+            continue
+        seg_end = pos + 1
+        while seg_end < n and unicodedata.combining(source[seg_end]):
+            seg_end += 1
+        segment = source[pos:seg_end]
+        if not segment.isascii():
+            segment = unicodedata.normalize("NFKC", segment)
+        mapped = "".join(v4_char(ch) for ch in segment)
+        out.append(mapped)
+        starts.extend([pos] * len(mapped))
+        ends.extend([seg_end] * len(mapped))
+        pos = seg_end
+    return ViewText(View.V4, "".join(out), starts, ends)
+
+
 def build_views(source: str, views: frozenset[View] | None = None) -> dict[View, ViewText]:
-    """Build the requested views (all four by default) of ``source``."""
+    """Build the requested views (all five by default) of ``source``."""
     wanted = views if views is not None else frozenset(View)
     result: dict[View, ViewText] = {}
     if View.V0 in wanted:
@@ -164,6 +279,8 @@ def build_views(source: str, views: frozenset[View] | None = None) -> dict[View,
                 result[View.V2] = v2
             if View.V3 in wanted:
                 result[View.V3] = _v3(v2)
+    if View.V4 in wanted:
+        result[View.V4] = _v4(source)
     return result
 
 

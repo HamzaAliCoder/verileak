@@ -69,6 +69,8 @@ def combine(statuses: list[Status] | tuple[Status, ...]) -> Status:
 class EvidenceClass(StrEnum):
     KNOWN_EXACT = "KNOWN_EXACT"
     KNOWN_NORMALIZED = "KNOWN_NORMALIZED"
+    #: Found only after mapping look-alike characters (view V4).
+    KNOWN_CONFUSABLE = "KNOWN_CONFUSABLE"
     DETECTED_VALIDATED = "DETECTED_VALIDATED"
     DETECTED_FORMAT = "DETECTED_FORMAT"
     DETECTED_CONTEXT = "DETECTED_CONTEXT"
@@ -89,12 +91,13 @@ class CoverageState(StrEnum):
 
 
 class View(StrEnum):
-    """Normalisation views, from strictest (V0) to most permissive (V3)."""
+    """Normalisation views, from strictest (V0) to most permissive (V4)."""
 
     V0 = "V0"  # raw
     V1 = "V1"  # NFKC + casefold
     V2 = "V2"  # V1 + default-ignorables removed + whitespace collapsed
     V3 = "V3"  # V2 + digits of any script to ASCII + separators dropped
+    V4 = "V4"  # V3 + Unicode confusables mapped to their prototype (UTS #39)
 
     @property
     def rank(self) -> int:

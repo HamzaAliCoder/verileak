@@ -65,7 +65,7 @@ Residual risk: **L** low, **M** medium, **H** high.
 | T-11 | Encrypted documents | Empty user password tried; otherwise `NOT_INSPECTED_ENCRYPTED`. Encrypted zip entries and encrypted Office files are never success | `test_pdf.py`, `test_docx.py` | L |
 | T-12 | Old PDF revisions and objects no revision references | Every revision is scanned. Objects that no revision references are found by scanning the file body (including inside object streams) and inspected; what cannot be decoded is declared | `test_pdf_unreferenced.py` | L–M: an object hidden in a way the body scan does not recognise |
 | T-13 | Hidden text, metadata, embedded files, Office side parts | Channels are listed in [formats.md](formats.md). In DOCX every zip entry is enumerated, including parts no relationship points to; unknown XML parts are scanned generically; embedded documents become child targets | `test_docx.py`, `test_pdf.py` | M: the formats are large; anything not read is listed in coverage |
-| T-15 | Unicode tricks (zero-width characters, NBSP, fullwidth letters, split runs) | Several normalised views; DOCX runs and PDF `TJ` arrays joined | property tests | M: **confusable characters** (e.g. Cyrillic letters that look Latin) are not handled |
+| T-15 | Unicode tricks (zero-width characters, NBSP, fullwidth letters, look-alike letters from other scripts, split runs) | Five normalised views; V4 maps single-character confusables (UTS #39, `confusables.txt` 16.0.0); DOCX runs and PDF `TJ` arrays joined | `tests/unit/test_confusables.py`, property tests | L–M: multi-character look-alikes ("rn" for "m") are not handled |
 | T-16 | Parser disagreement (two readers see different content) | Two independent PDF text paths; duplicate zip entries and duplicate JSON keys all scanned; both accepted and original tracked-change views of DOCX | `test_pdf.py`, `test_docx.py` | M |
 | T-17 | Content that cannot be decoded (images, unknown filters, binary attachments) | Declared `NOT_INSPECTED_UNSUPPORTED`, so the overall status cannot be success unless the operator explicitly accepts it | `test_pdf.py`, `test_docx.py` | L |
 | T-18 | Bugs in VeriLeak causing a false "no findings" | Two extraction paths for PDF; `verileak selftest` plants a random value in built-in files and checks it is found; internal holdout benchmark | `tests/integration/test_selftest.py`, `benchmarks/holdout/SPEC.md` | M: no mutation testing |
@@ -104,7 +104,7 @@ Residual risk: **L** low, **M** medium, **H** high.
 
 These are open and visible in reports where they apply:
 
-- confusable characters (T-15);
+- multi-character look-alikes (T-15);
 - text in images (no OCR), EXIF and other image metadata;
 - length and position side channels (a black box the exact width of a name);
 - XLSX, PPTX, ODT and legacy `.doc` (reported `UNSUPPORTED`);
