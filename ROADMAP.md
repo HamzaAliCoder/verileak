@@ -1,6 +1,6 @@
 # Roadmap
 
-VeriLeak is a release candidate (`0.1.0rc1`). Nothing has been published to PyPI yet. This
+VeriLeak 0.1.0 is the first public release (alpha). This
 roadmap lists intended work in priority order; it carries no dates, and items
 can change after review or user feedback.
 
@@ -30,7 +30,7 @@ can change after review or user feedback.
 ## Later
 
 - [ ] XLSX and PPTX
-- [x] GitHub Action (in this repository; not yet on the Marketplace)
+- [x] GitHub Action
 - [ ] GitLab CI template: designed, not built; see [integrations](docs/integrations.md)
 - [ ] Verification of documents before they enter AI or RAG pipelines
 - [ ] OCR for text in images (optional extra)

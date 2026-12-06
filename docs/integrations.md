@@ -2,8 +2,7 @@
 
 > **Partly built.** Built: the CLI, JSON and SARIF output, the pytest plugin,
 > the Python API, the pre-commit hooks and the GitHub Action (tested in this
-> repository's CI). GitLab CI and the RAG checks are designs. Nothing has been
-> published to PyPI or the GitHub Marketplace yet. Interfaces may change
+> repository's CI). GitLab CI and the RAG checks are designs. Interfaces may change
 > before 1.0.
 
 The aim is to run VeriLeak where documents are **produced**: in tests, in

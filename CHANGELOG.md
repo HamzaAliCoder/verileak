@@ -2,9 +2,23 @@
 
 All notable changes are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
-[Semantic Versioning](https://semver.org/). Nothing has been released yet.
+[Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-06
+
+First public release: 0.1.0rc1 plus the changes below. Published to PyPI
+with trusted publishing, a build provenance attestation and a CycloneDX
+SBOM.
+
+### Added
+- Release workflow (PyPI trusted publishing, provenance, SBOM) and GitHub
+  Pages deployment for the documentation.
+- The PyPI project page shows the README with working links and images
+  (relative links are rewritten to GitHub URLs when the package is built).
+- Supported-versions table in SECURITY.md, README badges and a social
+  preview card.
 
 ### Fixed
 - A closed output pipe (`verileak version | head -1`) no longer prints a

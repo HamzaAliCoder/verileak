@@ -20,16 +20,14 @@ It never prints the values it finds. It also never declares a file "clean".
 The best possible result is *no findings within the inspected scope*,
 together with a record of what was and was not inspected.
 
-> **Status: release candidate (0.1.0rc1), not yet on PyPI.** Install from
-> source. Interfaces may change before 1.0. VeriLeak is a working name.
+> **Status: alpha (0.1.0).** Interfaces may change before 1.0.
 
 ## Try it in one minute
 
 ```sh
-git clone https://github.com/HamzaAliCoder/verileak && cd verileak
-uv sync
-uv run verileak demo /tmp/verileak-demo      # six synthetic documents, one fictional name
-uv run verileak verify /tmp/verileak-demo/documents \
+pipx install verileak          # or: uv tool install verileak, or: pip install verileak
+verileak demo /tmp/verileak-demo      # six synthetic documents, one fictional name
+verileak verify /tmp/verileak-demo/documents \
     --expected-file /tmp/verileak-demo/expected.txt
 ```
 
@@ -62,13 +60,12 @@ Redaction often fails in ways that are invisible on screen:
 Searching the visible text misses all of these. VeriLeak verifies the file
 itself.
 
-## Quick start (from source)
+## Quick start
 
 ```sh
-uv sync
 # values to look for, one per line (never on the command line)
 printf 'Zara Testperson\n' > expected.txt
-uv run verileak verify redacted.pdf --expected-file expected.txt
+verileak verify redacted.pdf --expected-file expected.txt
 ```
 
 Keep real expected-values files outside your repository, or ignored by git.
@@ -93,7 +90,7 @@ To look for common identifiers without a list of values, use the built-in
 detectors:
 
 ```sh
-uv run verileak scan exports/
+verileak scan exports/
 ```
 
 The output shows a reference (`expected:file1:1`) instead of the value.
@@ -107,7 +104,7 @@ and its output contains no values or paths, so you can attach it to a bug
 report:
 
 ```sh
-uv run verileak selftest
+verileak selftest
 ```
 
 For code-scanning tools, `--format sarif -o report.sarif` writes SARIF
