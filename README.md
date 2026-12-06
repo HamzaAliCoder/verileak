@@ -29,7 +29,8 @@ together with a record of what was and was not inspected.
 git clone https://github.com/HamzaAliCoder/verileak && cd verileak
 uv sync
 uv run verileak demo /tmp/verileak-demo      # six synthetic documents, one fictional name
-uv run verileak verify /tmp/verileak-demo/documents     --expected-file /tmp/verileak-demo/expected.txt
+uv run verileak verify /tmp/verileak-demo/documents \
+    --expected-file /tmp/verileak-demo/expected.txt
 ```
 
 <img src="docs/assets/demo.svg" alt="Output of verileak demo and verileak verify: five synthetic documents reported as LEAK_DETECTED with their channels, one as NO_FINDINGS_WITHIN_SCOPE" width="100%">
