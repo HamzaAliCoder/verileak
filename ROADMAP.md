@@ -22,7 +22,7 @@ can change after review or user feedback.
 
 - [x] SARIF output for code-scanning tools
 - [x] pytest plugin: assert that generated files do not contain given values
-- [ ] pre-commit hook
+- [x] pre-commit hooks
 - [x] Confusable characters (Unicode UTS #39), single characters
 - [x] Warning when an expected-value file is inside a repository and not ignored
 - [ ] Documentation website
@@ -30,7 +30,8 @@ can change after review or user feedback.
 ## Later
 
 - [ ] XLSX and PPTX
-- [ ] CI integrations (GitHub Actions, GitLab CI): designed, not built; see [integrations](docs/integrations.md)
+- [x] GitHub Action (in this repository; not yet on the Marketplace)
+- [ ] GitLab CI template: designed, not built; see [integrations](docs/integrations.md)
 - [ ] Verification of documents before they enter AI or RAG pipelines
 - [ ] OCR for text in images (optional extra)
 

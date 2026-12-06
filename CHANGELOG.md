@@ -16,6 +16,13 @@ All notable changes are recorded here. The format follows
   small files).
 
 ### Added
+- GitHub Action (`action.yml`, composite): checks paths against expected
+  values from a secret (written to a private file, never on a command line)
+  or runs the built-in detectors; writes SARIF, JSON or text; outputs the
+  exit code. Tested in CI on Linux, Windows and macOS.
+- pre-commit hooks `verileak-verify` and `verileak-scan` for PDF and DOCX.
+- `verify --require-ignored`: exit 64 before scanning when an
+  expected-values file could be committed (used by the pre-commit hook).
 - Sealed corpus kit (`benchmarks/sealed`): someone other than the author
   scores VeriLeak on their own labelled files with `run.py`; `--check`
   validates the manifest and hashes; result files carry no values and are

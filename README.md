@@ -82,6 +82,16 @@ For code-scanning tools, `--format sarif -o report.sarif` writes SARIF
 2.1.0. Coverage gaps appear as tool notifications, so a partly inspected file
 is never shown as clean.
 
+In CI, use the GitHub Action, and before commits, the pre-commit hooks
+([details](docs/integrations.md)):
+
+```yaml
+- uses: HamzaAliCoder/verileak@<tag>
+  with:
+    paths: exports/
+    expected-values: ${{ secrets.VERILEAK_EXPECTED }}
+```
+
 In a test suite, enable the plugin (`pytest_plugins = ["verileak.pytest_plugin"]`)
 and assert that generated files do not contain your fixture data:
 
