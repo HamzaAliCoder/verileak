@@ -12,6 +12,7 @@ import pytest
 
 _SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "check_commit_identity.py"
 _OTHER = "".join(["someone", "@", "example.org"])
+_GITHUB = "".join(["noreply", "@", "github.com"])
 
 
 @pytest.fixture(scope="module")
@@ -65,7 +66,7 @@ def test_maintainer_name_with_other_address_fails_without_printing_it(
 def test_web_merge_committer_with_maintainer_author_is_checked(
     ident: ModuleType, repo: Path
 ) -> None:
-    _commit(repo, "Hamza Ali", _OTHER, committer=("GitHub", "noreply@github.com"))
+    _commit(repo, "Hamza Ali", _OTHER, committer=("GitHub", _GITHUB))
     assert [p.split(": ")[1].split(" ")[0] for p in ident.problems_in("HEAD")] == ["author"]
 
 
