@@ -70,10 +70,9 @@ def test_relative_links_resolve(name: str) -> None:
         assert (path.parent / target).exists(), f"{name}: broken link {target}"
 
 
-def test_mkdocs_navigation_lists_existing_pages() -> None:
-    nav = re.findall(
-        r"^  - [^:]+: (\S+\.md)$", (ROOT / "mkdocs.yml").read_text(encoding="utf-8"), re.M
-    )
-    assert nav, "no navigation entries found"
-    assert all((ROOT / "docs" / page).exists() for page in nav)
-    assert set(nav) == {p.name for p in (ROOT / "docs").glob("*.md")}
+def test_sphinx_toctree_lists_every_page() -> None:
+    index = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
+    block = index.split("```{toctree}", 1)[1].split("```", 1)[0]
+    entries = {line.strip() for line in block.splitlines() if line.strip() and ":" not in line}
+    pages = {p.stem for p in (ROOT / "docs").glob("*.md")} - {"index"}
+    assert entries == pages
