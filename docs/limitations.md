@@ -2,7 +2,7 @@
 
 VeriLeak reports *no findings within the inspected scope*. It never says a
 file is clean. This page lists what is outside that scope, or only partly
-inside it, in version 0.1.0rc1. Every gap that VeriLeak can detect in a
+inside it, in version 0.1.0. Every gap that VeriLeak can detect in a
 specific file also appears in that file's coverage record and usually makes
 the result `INCOMPLETE` or `UNSUPPORTED`.
 

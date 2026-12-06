@@ -5,15 +5,12 @@ has three runtime dependencies (pypdf, click, defusedxml).
 
 ## Install
 
-VeriLeak is not on PyPI yet. Install it from a clone with
-[uv](https://docs.astral.sh/uv/) or pip:
-
 ```sh
-git clone https://github.com/HamzaAliCoder/verileak
-cd verileak
-uv sync            # or: python -m pip install .
-uv run verileak selftest
+pipx install verileak        # or: uv tool install verileak, or: pip install verileak
+verileak selftest
 ```
+
+To try it without installing: `uvx verileak demo ./verileak-demo`.
 
 `selftest` checks the installation on synthetic files and prints no values
 or paths. Optional: `pip install ".[fast]"` adds pyahocorasick for faster
@@ -22,8 +19,8 @@ matching of long value lists.
 ## See it work first
 
 ```sh
-uv run verileak demo ./verileak-demo
-uv run verileak verify ./verileak-demo/documents --expected-file ./verileak-demo/expected.txt
+verileak demo ./verileak-demo
+verileak verify ./verileak-demo/documents --expected-file ./verileak-demo/expected.txt
 ```
 
 `demo` writes six synthetic documents with one fictional name into a new
@@ -43,7 +40,7 @@ does not show it.
 2. Run:
 
    ```sh
-   uv run verileak verify redacted.pdf --expected-file ~/private/expected.txt
+   verileak verify redacted.pdf --expected-file ~/private/expected.txt
    ```
 
 3. Read the status:
@@ -61,7 +58,7 @@ Values are never printed. Findings refer to them as `expected:file1:2`
 ## Without a list of values
 
 ```sh
-uv run verileak scan exports/
+verileak scan exports/
 ```
 
 runs the built-in detectors for common identifiers and secrets.

@@ -9,8 +9,8 @@ It never reports a file as clean or safe. The best result is
 `NO_FINDINGS_WITHIN_SCOPE`: nothing was found in everything that could be
 inspected, and anything that could not be inspected is listed.
 
-> Pre-release. Not on PyPI yet: install from source
-> ([getting started](getting-started.md)).
+> Alpha (0.1.0): interfaces may change before 1.0.
+> Install: `pipx install verileak` ([getting started](getting-started.md)).
 
 ## Pages
 
