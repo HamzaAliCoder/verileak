@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Find what redaction missed: fail-closed verification that sensitive values are really gone from files."
 readme = "README.md"
 license = "Apache-2.0"
-license-files = ["LICENSE", "NOTICE"]
+license-files = ["LICENSE", "NOTICE", "LICENSES/Unicode-3.0.txt"]
 requires-python = ">=3.11"
 authors = [{ name = "Hamza Ali" }]
 keywords = ["privacy", "redaction", "pii", "verification", "pdf", "data-leak", "security"]
@@ -75,6 +75,7 @@ known-local-folder = ["canaries", "canary_plugin", "docx_fixtures", "pdf_fixture
 "tests/**" = ["S101", "S105", "S106", "S311"]
 "benchmarks/**" = ["S101", "S311", "T20", "S603", "S607"]
 "benchmarks/cases.py" = ["E501", "S106"]  # one case per line; synthetic fixture password
+"src/verileak/_confusables.py" = ["E501"]  # generated Unicode data
 "benchmarks/holdout/generate.py" = ["E501", "S106"]  # OOXML templates; synthetic fixture password
 "benchmarks/holdout/run.py" = ["E501"]  # report table rows
 "benchmarks/holdout/compare.py" = ["E501", "S603", "S607"]  # report rows; runs the comparator tools
