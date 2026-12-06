@@ -73,7 +73,7 @@ runs:
       run: |
         set -euo pipefail
         venv="$RUNNER_TEMP/verileak-venv"
-        uv venv --quiet --python "$PY" "$venv"
+        uv venv --quiet --allow-existing --python "$PY" "$venv"
         uv pip install --quiet --python "$venv" "${PACKAGE:-$ACTION_PATH}"
         if [ -x "$venv/bin/verileak" ]; then bin="$venv/bin"; else bin="$venv/Scripts"; fi
         # A step output, not GITHUB_ENV: later steps of the caller's job are
