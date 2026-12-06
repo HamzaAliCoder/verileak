@@ -52,6 +52,10 @@ DOC_FILES = [
     "ROADMAP.md",
     "SECURITY.md",
     "CONTRIBUTING.md",
+    "GOVERNANCE.md",
+    "TRADEMARK.md",
+    "COPYRIGHT.md",
+    "AUTHORS.md",
     *(str(p.relative_to(ROOT)) for p in sorted((ROOT / "docs").glob("*.md"))),
     *(
         str(p.relative_to(ROOT))

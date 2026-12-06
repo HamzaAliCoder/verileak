@@ -204,6 +204,22 @@ conclusions.
 See [SECURITY.md](SECURITY.md). VeriLeak reads files and never modifies,
 executes or uploads them.
 
+## Official sources
+
+VeriLeak is founded and maintained by Hamza Ali
+([@HamzaAliCoder](https://github.com/HamzaAliCoder)). The only official
+sources are:
+
+- code and releases: https://github.com/HamzaAliCoder/verileak
+- package: https://pypi.org/project/verileak/ (`pip install verileak`)
+- documentation: https://hamzaalicoder.github.io/verileak/
+
+Forks and modified versions are welcome under the licence but are not
+official releases; see [GOVERNANCE.md](GOVERNANCE.md) and
+[TRADEMARK.md](TRADEMARK.md).
+
 ## Licence
 
-Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache-2.0. See [LICENSE](LICENSE), [NOTICE](NOTICE) and
+[COPYRIGHT.md](COPYRIGHT.md). The name and logo are covered by
+[TRADEMARK.md](TRADEMARK.md).

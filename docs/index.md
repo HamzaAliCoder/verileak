@@ -25,6 +25,12 @@ inspected, and anything that could not be inspected is listed.
 | [Integrations](integrations.md) | pytest plugin, SARIF, pre-commit hooks, GitHub Action |
 | [Benchmarks](benchmarks.md) | what is measured, how independent it is, how to reproduce it |
 
+Official sources: [repository](https://github.com/HamzaAliCoder/verileak),
+[PyPI package](https://pypi.org/project/verileak/) and this site. VeriLeak is
+founded and maintained by Hamza Ali; see the
+[governance](https://github.com/HamzaAliCoder/verileak/blob/main/GOVERNANCE.md) and
+[name and logo policy](https://github.com/HamzaAliCoder/verileak/blob/main/TRADEMARK.md).
+
 ```{toctree}
 :hidden:
 

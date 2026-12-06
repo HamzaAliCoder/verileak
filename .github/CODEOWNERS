@@ -1,1 +1,12 @@
+# All changes are reviewed by the lead maintainer (see GOVERNANCE.md).
 * @HamzaAliCoder
+
+# Ownership, licensing, release and security files
+/LICENSE @HamzaAliCoder
+/NOTICE @HamzaAliCoder
+/COPYRIGHT.md @HamzaAliCoder
+/TRADEMARK.md @HamzaAliCoder
+/GOVERNANCE.md @HamzaAliCoder
+/SECURITY.md @HamzaAliCoder
+/.github/ @HamzaAliCoder
+/action.yml @HamzaAliCoder

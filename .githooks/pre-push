@@ -1,0 +1,3 @@
+#!/bin/sh
+# Maintainer pre-push hook: enable with  git config core.hooksPath .githooks
+exec python scripts/check_commit_identity.py --pre-push

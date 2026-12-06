@@ -5,10 +5,13 @@ type: software
 authors:
   - family-names: Ali
     given-names: Hamza
+    alias: HamzaAliCoder
 version: 0.1.0
 date-released: "2026-12-06"
 license: Apache-2.0
 repository-code: "https://github.com/HamzaAliCoder/verileak"
+repository-artifact: "https://pypi.org/project/verileak/"
+url: "https://hamzaalicoder.github.io/verileak/"
 abstract: >-
   VeriLeak checks whether values that should have been removed from a
   document (for example by redaction) are still present in any channel of
