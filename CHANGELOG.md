@@ -16,6 +16,9 @@ All notable changes are recorded here. The format follows
   small files).
 
 ### Added
+- `verify` warns on stderr when an expected-values file is tracked by git or
+  sits in a work tree without being ignored (threat T-27). The warning names
+  the file by its label (`file1`), never its path or values.
 - `--jobs N` / `scan(jobs=N)`: up to N isolated workers at the same time,
   each file still in its own fresh process; target order is unchanged.
 - Structure-aware fuzz tests for the PDF and DOCX adapters (`tests/fuzz`):

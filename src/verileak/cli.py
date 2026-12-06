@@ -181,6 +181,15 @@ def scan_cmd(**kwargs: object) -> None:
     _run(expected=None, **kwargs)  # type: ignore[arg-type]
 
 
+def _warn_if_committable(label: str, path: str) -> None:
+    # Advisory only (T-27). The label is printed, not the path or any value.
+    from verileak.repocheck import warning_for
+
+    message = warning_for(label, path)
+    if message:
+        click.echo(message, err=True)
+
+
 @cli.command("verify")
 @click.option(
     "--expected-file",
@@ -199,11 +208,13 @@ def verify_cmd(
     sources: list[ExpectedValues] = []
     for i, path in enumerate(expected_files, 1):
         sources.append(ExpectedValues.from_file(path, source=f"file{i}", allow_short=allow_short))
+        _warn_if_committable(f"file{i}", path)
     if expected_stdin:
         lines = sys.stdin.read().splitlines()
         sources.append(ExpectedValues.from_lines(lines, source="stdin", allow_short=allow_short))
     if not sources and os.environ.get(ENV_VAR):
         sources.append(ExpectedValues.from_env(allow_short=allow_short))
+        _warn_if_committable("env1", os.environ[ENV_VAR])
     if not sources:
         raise ConfigError(f"verify needs --expected-file, --expected-stdin or {ENV_VAR}")
     merged = ExpectedValues(

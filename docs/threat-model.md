@@ -81,7 +81,7 @@ Residual risk: **L** low, **M** medium, **H** high.
 | T-23 | Exception messages quoting file content | Only the exception **type** is reported; messages are discarded; worker stderr is discarded | `test_failure_paths.py`, `test_worker.py` | L |
 | T-24 | Values in command lines, shell history, process lists | No option takes a value; values come from a file or stdin; value-like options are refused without echoing. Workers receive values through a pipe, never argv or environment | CLI tests, `test_worker.py` | L |
 | T-26 | Temporary files | None are created | design | L |
-| T-27 | Expected-value files committed or world-readable | Not handled; documented | — | M |
+| T-27 | Expected-value files committed or world-readable | `verify` warns on stderr when an expected-values file is tracked by git, or inside a work tree and not ignored (advisory; result unchanged). `git check-ignore` runs with hooks and fsmonitor disabled. File permissions are not checked | `tests/security/test_repocheck.py` | M: warning only; world-readable files are not detected |
 | T-28 | Values in memory, swap or core dumps | Python strings cannot be wiped. Workers disable core dumps on POSIX | `test_worker.py` | M (accepted) |
 | T-36 | Third-party libraries logging content | pypdf logging and warnings are captured during a scan and only counted | `test_pdf.py` | L |
 
@@ -110,6 +110,6 @@ These are open and visible in reports where they apply:
 - XLSX, PPTX, ODT and legacy `.doc` (reported `UNSUPPORTED`);
 - macOS worker memory limit is polled, not enforced (T-07);
 - no mutation testing; fuzzing is time-limited (see T-05);
-- no warning for expected-value files inside a repository (T-27).
+- no check of expected-values file permissions (T-27).
 
 See [limitations.md](limitations.md) for the user-facing list.

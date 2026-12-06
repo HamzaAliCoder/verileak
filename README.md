@@ -34,6 +34,9 @@ printf 'Zara Testperson\n' > expected.txt
 uv run verileak verify redacted.pdf --expected-file expected.txt
 ```
 
+Keep real expected-values files outside your repository, or ignored by git.
+`verify` warns if one could be committed.
+
 Real output for a synthetic PDF whose name was "redacted" by an incremental
 save:
 
