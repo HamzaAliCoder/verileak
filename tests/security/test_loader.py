@@ -93,3 +93,34 @@ def test_read_bounded_rejects_directory(tmp_path: Path) -> None:
 )
 def test_sniff(data: bytes, name: str, fmt: str | None) -> None:
     assert sniff(data, name) == fmt
+
+
+def test_small_file_does_not_allocate_the_whole_limit(tmp_path: Path) -> None:
+    # Regression: read(max_bytes + 1) allocated 100 MiB for every file.
+    import tracemalloc
+
+    from verileak.loader import read_bounded
+
+    path = tmp_path / "a.txt"
+    path.write_bytes(b"hello world")
+    tracemalloc.start()
+    try:
+        assert read_bounded(str(path), 100 * 1024 * 1024) == b"hello world"
+        peak = tracemalloc.get_traced_memory()[1]
+    finally:
+        tracemalloc.stop()
+    assert peak < 4 * 1024 * 1024
+
+
+@pytest.mark.parametrize(("size", "ok"), [(4096, True), (4097, False), (3 * 1024 * 1024, False)])
+def test_read_limit_boundary(tmp_path: Path, size: int, ok: bool) -> None:
+    from verileak.errors import LimitExceeded
+    from verileak.loader import read_bounded
+
+    path = tmp_path / "b.bin"
+    path.write_bytes(b"x" * size)
+    if ok:
+        assert len(read_bounded(str(path), 4096)) == size
+    else:
+        with pytest.raises(LimitExceeded):
+            read_bounded(str(path), 4096)

@@ -79,13 +79,19 @@ def read_bounded(path: str, max_bytes: int) -> bytes:
     try:
         if not stat.S_ISREG(os.fstat(fd).st_mode):
             raise LimitExceeded("not_a_regular_file")
+        # read(n) can allocate n bytes up front (100 MiB by default), even for a
+        # tiny file; read in chunks and stop just past the limit instead.
+        chunks: list[bytes] = []
+        total = 0
         with os.fdopen(fd, "rb", closefd=False) as fh:
-            data = fh.read(max_bytes + 1)
+            while total <= max_bytes and (chunk := fh.read(min(1 << 20, max_bytes + 1 - total))):
+                chunks.append(chunk)
+                total += len(chunk)
     finally:
         os.close(fd)
-    if len(data) > max_bytes:
+    if total > max_bytes:
         raise LimitExceeded("file_bytes")
-    return data
+    return b"".join(chunks)
 
 
 _EXTENSIONS = {
