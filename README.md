@@ -73,6 +73,14 @@ For code-scanning tools, `--format sarif -o report.sarif` writes SARIF
 2.1.0. Coverage gaps appear as tool notifications, so a partly inspected file
 is never shown as clean.
 
+In a test suite, enable the plugin (`pytest_plugins = ["verileak.pytest_plugin"]`)
+and assert that generated files do not contain your fixture data:
+
+```python
+def test_export(tmp_path, verileak):
+    verileak.assert_absent(make_export(tmp_path), values=["Zara Testperson"])
+```
+
 ## Results and exit codes
 
 | Status | Exit code | Meaning |
@@ -137,7 +145,7 @@ conclusions.
 - [Formats and channels](docs/formats.md), [limitations](docs/limitations.md),
   [worker isolation](docs/isolation.md)
 - [Architecture](docs/architecture.md), [threat model](docs/threat-model.md)
-- [Integration design](docs/integrations.md) (SARIF built; pytest, pre-commit and CI designed)
+- [Integration design](docs/integrations.md) (SARIF and pytest plugin built; pre-commit and CI designed)
 - [Roadmap](ROADMAP.md), [changelog](CHANGELOG.md), [citation](CITATION.cff)
 
 ## Security

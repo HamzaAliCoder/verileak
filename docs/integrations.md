@@ -1,7 +1,7 @@
 # Integration design
 
-> **Mostly design.** Built so far: the CLI, JSON and SARIF output and the
-> Python API. Everything else below is a design. Nothing has been published
+> **Partly built.** Built so far: the CLI, JSON and SARIF output, the pytest
+> plugin and the Python API. Everything else below is a design. Nothing has been published
 > as a separate package, GitHub Action or plugin. Interfaces may change.
 
 The aim is to run VeriLeak where documents are **produced**: in tests, in
@@ -33,21 +33,31 @@ command-line argument. Every integration must keep that rule.
 | 5 | **Document publishing check** | A step before a document is released (court filing, FOI response, data-room upload) | medium |
 | 6 | **AI / RAG ingestion check** | Verify that documents entering a retrieval index do not contain listed values | medium |
 
-## 1. pytest plugin (proposed)
+## 1. pytest plugin (built)
 
 ```python
+# conftest.py — the plugin is opt-in, never loaded automatically
+pytest_plugins = ["verileak.pytest_plugin"]
+
+# test_export.py
 def test_invoice_has_no_customer_data(tmp_path, verileak):
     pdf = render_invoice(customer=FAKE_CUSTOMER, redact=True, out=tmp_path)
     verileak.assert_absent(pdf, values=[FAKE_CUSTOMER.name, FAKE_CUSTOMER.iban])
 ```
 
-- A fixture `verileak` wrapping `scan()` with `detectors="none"`.
-- `assert_absent` fails on `LEAK_DETECTED` **and** on any incomplete,
-  unsupported or error status, unless the test explicitly accepts it.
-- The failure message lists channel IDs and value references, never values,
-  so CI logs stay clean.
-- Shipped as an entry point inside the main package (`pytest11`), enabled
-  only when pytest loads it; no extra dependency.
+- `verileak.assert_absent(paths, values, accept_incomplete=(), detectors="none")`
+  fails unless the status is `NO_FINDINGS_WITHIN_SCOPE`: a leak fails, and so
+  does anything not fully inspected, unless the test accepts those channels.
+- `verileak.scan(...)` returns the report without asserting.
+- The failure message lists the status, channel IDs and value references,
+  never values. It is raised without a traceback, so `pytest -l` cannot print
+  the values from local variables either, and it is checked with the output
+  guard before it is shown.
+- `verileak_isolation = process` in the pytest configuration runs each file in
+  a bounded worker (default `none`, for speed).
+- **Opt-in, not an entry point.** An automatic `pytest11` entry point would
+  import VeriLeak in every test run of every project that has it installed.
+  Explicit enablement follows the project's rule for plugins.
 
 ## 2. SARIF output (built)
 

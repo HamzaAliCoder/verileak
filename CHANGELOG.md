@@ -7,6 +7,9 @@ All notable changes are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- Opt-in pytest plugin `verileak.pytest_plugin` with a `verileak` fixture:
+  `assert_absent()` fails on leaks and on anything not fully inspected;
+  failure messages contain no values.
 - `--format sarif` and `Report.to_sarif()`: SARIF 2.1.0 output. Coverage
   gaps and errors are tool notifications; allowlisted findings are
   suppressions; the output guard also checks percent-decoded text.
