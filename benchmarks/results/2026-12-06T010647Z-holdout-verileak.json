@@ -1,0 +1,5821 @@
+{
+ "schema": "verileak-holdout-result/1",
+ "status": "INTERNAL",
+ "tool_version": "0.1.0.dev0",
+ "commit": "d542fb0",
+ "generator_commit": "70a9b62",
+ "seed": 20261206,
+ "generator_version": 2,
+ "platform": "Windows-11",
+ "python": "3.13.7",
+ "isolation": "process",
+ "started_utc": "2026-12-06T01:06:47+00:00",
+ "summary": {
+  "counts": {
+   "positive": 221,
+   "negative": 108,
+   "must_flag": 16,
+   "malformed": 10
+  },
+  "recall_positive": {
+   "k": 221,
+   "n": 221,
+   "rate": 1.0,
+   "wilson95": [
+    0.9829,
+    1.0
+   ]
+  },
+  "silent_miss_rate": {
+   "k": 0,
+   "n": 237,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.016
+   ]
+  },
+  "flagged_miss_rate": {
+   "k": 0,
+   "n": 221,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.0171
+   ]
+  },
+  "must_flag_handled": {
+   "k": 16,
+   "n": 16,
+   "rate": 1.0,
+   "wilson95": [
+    0.8064,
+    1.0
+   ]
+  },
+  "false_positive_rate": {
+   "k": 0,
+   "n": 108,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.0343
+   ]
+  },
+  "incomplete_rate_negative": {
+   "k": 0,
+   "n": 108,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.0343
+   ]
+  },
+  "fail_open_rate": {
+   "k": 0,
+   "n": 10,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.2775
+   ]
+  },
+  "channel_correct_among_tp": {
+   "k": 221,
+   "n": 221,
+   "rate": 1.0,
+   "wilson95": [
+    0.9829,
+    1.0
+   ]
+  },
+  "entity_recall": {
+   "k": 231,
+   "n": 231,
+   "rate": 1.0,
+   "wilson95": [
+    0.9836,
+    1.0
+   ]
+  },
+  "seconds_median": 0.4442,
+  "seconds_max": 0.707,
+  "peak_python_bytes_median": 37702,
+  "peak_python_bytes_max": 413898,
+  "by_family": {
+   "csv.cell": {
+    "TP": 7,
+    "TN": 2
+   },
+   "csv.header": {
+    "TP": 1,
+    "TN": 2
+   },
+   "csv.split": {
+    "TP": 2,
+    "TN": 2
+   },
+   "docx.alt_text": {
+    "TP": 3,
+    "TN": 2
+   },
+   "docx.app": {
+    "TP": 1,
+    "TN": 2
+   },
+   "docx.bad_xml": {
+    "FAIL_CLOSED_OK": 1
+   },
+   "docx.body": {
+    "TP": 7,
+    "TN": 2
+   },
+   "docx.comment": {
+    "TP": 7,
+    "TN": 2
+   },
+   "docx.comment_author": {
+    "TP": 2,
+    "TN": 2
+   },
+   "docx.core": {
+    "TP": 7,
+    "TN": 2
+   },
+   "docx.custom": {
+    "TP": 3,
+    "TN": 2
+   },
+   "docx.custom_xml": {
+    "TP": 2,
+    "TN": 2
+   },
+   "docx.deep_xml": {
+    "FAIL_CLOSED_OK": 1
+   },
+   "docx.deleted": {
+    "TP": 7,
+    "TN": 2
+   },
+   "docx.dtd": {
+    "FN_FLAGGED": 2
+   },
+   "docx.embedded": {
+    "TP": 2,
+    "TN": 2
+   },
+   "docx.embedded_xlsx": {
+    "FN_FLAGGED": 2
+   },
+   "docx.endnote": {
+    "TP": 2,
+    "TN": 2
+   },
+   "docx.field": {
+    "TP": 2,
+    "TN": 2
+   },
+   "docx.footer": {
+    "TP": 2,
+    "TN": 2
+   },
+   "docx.footnote": {
+    "TP": 2,
+    "TN": 2
+   },
+   "docx.header": {
+    "TP": 7,
+    "TN": 2
+   },
+   "docx.hidden": {
+    "TP": 7,
+    "TN": 2
+   },
+   "docx.hyperlink": {
+    "TP": 1,
+    "TN": 2
+   },
+   "docx.media_bytes": {
+    "FN_FLAGGED": 2
+   },
+   "docx.multi": {
+    "TP": 5
+   },
+   "docx.people": {
+    "TP": 1,
+    "TN": 2
+   },
+   "docx.split_runs": {
+    "TP": 3,
+    "TN": 2
+   },
+   "docx.text_box": {
+    "TP": 2,
+    "TN": 2
+   },
+   "docx.truncated": {
+    "FAIL_CLOSED_OK": 1
+   },
+   "docx.zip_bomb": {
+    "FAIL_CLOSED_OK": 1
+   },
+   "json.deep": {
+    "FAIL_CLOSED_OK": 1
+   },
+   "json.escaped": {
+    "TP": 4,
+    "TN": 2
+   },
+   "json.key": {
+    "TP": 2,
+    "TN": 2
+   },
+   "json.string": {
+    "TP": 7,
+    "TN": 2
+   },
+   "jsonl.string": {
+    "TP": 2,
+    "TN": 2
+   },
+   "md.body": {
+    "TP": 3,
+    "TN": 2
+   },
+   "md.comment": {
+    "TP": 1,
+    "TN": 2
+   },
+   "ole.encrypted": {
+    "FN_FLAGGED": 2
+   },
+   "pdf.annotation": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.attachment": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.author": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.binary_attachment": {
+    "FN_FLAGGED": 2
+   },
+   "pdf.black_box": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.bomb_stream": {
+    "FAIL_CLOSED_OK": 1
+   },
+   "pdf.encrypted": {
+    "FN_FLAGGED": 2
+   },
+   "pdf.form_field": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.garbage": {
+    "FAIL_CLOSED_OK": 1
+   },
+   "pdf.header_only": {
+    "FAIL_CLOSED_OK": 1
+   },
+   "pdf.incremental": {
+    "TP": 5
+   },
+   "pdf.invisible": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.javascript": {
+    "FN_FLAGGED": 2
+   },
+   "pdf.linearized": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.lzw_orphan": {
+    "FN_FLAGGED": 2
+   },
+   "pdf.multi": {
+    "TP": 5
+   },
+   "pdf.no_xref": {
+    "FAIL_CLOSED_OK": 1
+   },
+   "pdf.objstm": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.outline": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.raw_a85": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.raw_form": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.raw_hex": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.raw_orphan": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.raw_text": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.raw_tj": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.raw_xmp": {
+    "TP": 7,
+    "TN": 2
+   },
+   "pdf.rewritten": {
+    "TN": 6
+   },
+   "pdf.text": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.tiny": {
+    "TP": 5,
+    "TN": 2
+   },
+   "pdf.truncated": {
+    "FAIL_CLOSED_OK": 1
+   },
+   "pdf.two_lines": {
+    "TP": 1,
+    "TN": 2
+   },
+   "pdf.white": {
+    "TP": 5,
+    "TN": 2
+   },
+   "txt.body": {
+    "TP": 7,
+    "TN": 2
+   },
+   "txt.utf16": {
+    "TP": 2,
+    "TN": 2
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "HO-0001",
+   "label": "positive",
+   "family": "pdf.text",
+   "generator": "reportlab",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4343,
+   "peak_python_bytes": 413898,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0002",
+   "label": "positive",
+   "family": "pdf.text",
+   "generator": "reportlab",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.485,
+   "peak_python_bytes": 39692,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0003",
+   "label": "positive",
+   "family": "pdf.text",
+   "generator": "reportlab",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4041,
+   "peak_python_bytes": 39252,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0004",
+   "label": "positive",
+   "family": "pdf.text",
+   "generator": "reportlab",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3973,
+   "peak_python_bytes": 39126,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0005",
+   "label": "positive",
+   "family": "pdf.text",
+   "generator": "reportlab",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3718,
+   "peak_python_bytes": 38900,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0006",
+   "label": "negative",
+   "family": "pdf.text",
+   "generator": "reportlab",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3955,
+   "peak_python_bytes": 39006
+  },
+  {
+   "id": "HO-0007",
+   "label": "negative",
+   "family": "pdf.text",
+   "generator": "reportlab",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3767,
+   "peak_python_bytes": 39006
+  },
+  {
+   "id": "HO-0008",
+   "label": "positive",
+   "family": "pdf.black_box",
+   "generator": "reportlab",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3743,
+   "peak_python_bytes": 38516,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0009",
+   "label": "positive",
+   "family": "pdf.black_box",
+   "generator": "reportlab",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4607,
+   "peak_python_bytes": 38620,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0010",
+   "label": "positive",
+   "family": "pdf.black_box",
+   "generator": "reportlab",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3977,
+   "peak_python_bytes": 38583,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0011",
+   "label": "positive",
+   "family": "pdf.black_box",
+   "generator": "reportlab",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3811,
+   "peak_python_bytes": 38517,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0012",
+   "label": "positive",
+   "family": "pdf.black_box",
+   "generator": "reportlab",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.382,
+   "peak_python_bytes": 38309,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0013",
+   "label": "negative",
+   "family": "pdf.black_box",
+   "generator": "reportlab",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3745,
+   "peak_python_bytes": 38421
+  },
+  {
+   "id": "HO-0014",
+   "label": "negative",
+   "family": "pdf.black_box",
+   "generator": "reportlab",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3765,
+   "peak_python_bytes": 37778
+  },
+  {
+   "id": "HO-0015",
+   "label": "positive",
+   "family": "pdf.invisible",
+   "generator": "reportlab",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3858,
+   "peak_python_bytes": 38117,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0016",
+   "label": "positive",
+   "family": "pdf.invisible",
+   "generator": "reportlab",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3861,
+   "peak_python_bytes": 38229,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0017",
+   "label": "positive",
+   "family": "pdf.invisible",
+   "generator": "reportlab",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3942,
+   "peak_python_bytes": 38359,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0018",
+   "label": "positive",
+   "family": "pdf.invisible",
+   "generator": "reportlab",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4864,
+   "peak_python_bytes": 37973,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0019",
+   "label": "positive",
+   "family": "pdf.invisible",
+   "generator": "reportlab",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.5108,
+   "peak_python_bytes": 37941,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0020",
+   "label": "negative",
+   "family": "pdf.invisible",
+   "generator": "reportlab",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4666,
+   "peak_python_bytes": 38087
+  },
+  {
+   "id": "HO-0021",
+   "label": "negative",
+   "family": "pdf.invisible",
+   "generator": "reportlab",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4301,
+   "peak_python_bytes": 38375
+  },
+  {
+   "id": "HO-0022",
+   "label": "positive",
+   "family": "pdf.white",
+   "generator": "reportlab",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4419,
+   "peak_python_bytes": 38015,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0023",
+   "label": "positive",
+   "family": "pdf.white",
+   "generator": "reportlab",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3894,
+   "peak_python_bytes": 37805,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0024",
+   "label": "positive",
+   "family": "pdf.white",
+   "generator": "reportlab",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4264,
+   "peak_python_bytes": 37680,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0025",
+   "label": "positive",
+   "family": "pdf.white",
+   "generator": "reportlab",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3894,
+   "peak_python_bytes": 38103,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0026",
+   "label": "positive",
+   "family": "pdf.white",
+   "generator": "reportlab",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4029,
+   "peak_python_bytes": 37917,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0027",
+   "label": "negative",
+   "family": "pdf.white",
+   "generator": "reportlab",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3804,
+   "peak_python_bytes": 37587
+  },
+  {
+   "id": "HO-0028",
+   "label": "negative",
+   "family": "pdf.white",
+   "generator": "reportlab",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.379,
+   "peak_python_bytes": 37927
+  },
+  {
+   "id": "HO-0029",
+   "label": "positive",
+   "family": "pdf.tiny",
+   "generator": "reportlab",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.359,
+   "peak_python_bytes": 37909,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0030",
+   "label": "positive",
+   "family": "pdf.tiny",
+   "generator": "reportlab",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3726,
+   "peak_python_bytes": 29702,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0031",
+   "label": "positive",
+   "family": "pdf.tiny",
+   "generator": "reportlab",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3791,
+   "peak_python_bytes": 37569,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0032",
+   "label": "positive",
+   "family": "pdf.tiny",
+   "generator": "reportlab",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3686,
+   "peak_python_bytes": 37648,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0033",
+   "label": "positive",
+   "family": "pdf.tiny",
+   "generator": "reportlab",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3754,
+   "peak_python_bytes": 37909,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0034",
+   "label": "negative",
+   "family": "pdf.tiny",
+   "generator": "reportlab",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.376,
+   "peak_python_bytes": 37749
+  },
+  {
+   "id": "HO-0035",
+   "label": "negative",
+   "family": "pdf.tiny",
+   "generator": "reportlab",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3693,
+   "peak_python_bytes": 37749
+  },
+  {
+   "id": "HO-0036",
+   "label": "positive",
+   "family": "pdf.outline",
+   "generator": "reportlab",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.outline"
+   ],
+   "seconds": 0.3744,
+   "peak_python_bytes": 37909,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0037",
+   "label": "positive",
+   "family": "pdf.outline",
+   "generator": "reportlab",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.outline"
+   ],
+   "seconds": 0.3751,
+   "peak_python_bytes": 37909,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0038",
+   "label": "positive",
+   "family": "pdf.outline",
+   "generator": "reportlab",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.outline"
+   ],
+   "seconds": 0.3831,
+   "peak_python_bytes": 29702,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0039",
+   "label": "positive",
+   "family": "pdf.outline",
+   "generator": "reportlab",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.outline"
+   ],
+   "seconds": 0.369,
+   "peak_python_bytes": 37927,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0040",
+   "label": "positive",
+   "family": "pdf.outline",
+   "generator": "reportlab",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.outline"
+   ],
+   "seconds": 0.4596,
+   "peak_python_bytes": 37749,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0041",
+   "label": "negative",
+   "family": "pdf.outline",
+   "generator": "reportlab",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3823,
+   "peak_python_bytes": 38247
+  },
+  {
+   "id": "HO-0042",
+   "label": "negative",
+   "family": "pdf.outline",
+   "generator": "reportlab",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3768,
+   "peak_python_bytes": 37927
+  },
+  {
+   "id": "HO-0043",
+   "label": "positive",
+   "family": "pdf.form_field",
+   "generator": "reportlab",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.form_field"
+   ],
+   "seconds": 0.3715,
+   "peak_python_bytes": 37927,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0044",
+   "label": "positive",
+   "family": "pdf.form_field",
+   "generator": "reportlab",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.form_field"
+   ],
+   "seconds": 0.3881,
+   "peak_python_bytes": 37877,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0045",
+   "label": "positive",
+   "family": "pdf.form_field",
+   "generator": "reportlab",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.form_field"
+   ],
+   "seconds": 0.3808,
+   "peak_python_bytes": 37909,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0046",
+   "label": "positive",
+   "family": "pdf.form_field",
+   "generator": "reportlab",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.form_field"
+   ],
+   "seconds": 0.3734,
+   "peak_python_bytes": 37859,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0047",
+   "label": "positive",
+   "family": "pdf.form_field",
+   "generator": "reportlab",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.form_field"
+   ],
+   "seconds": 0.3833,
+   "peak_python_bytes": 29524,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0048",
+   "label": "negative",
+   "family": "pdf.form_field",
+   "generator": "reportlab",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3686,
+   "peak_python_bytes": 37701
+  },
+  {
+   "id": "HO-0049",
+   "label": "negative",
+   "family": "pdf.form_field",
+   "generator": "reportlab",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3854,
+   "peak_python_bytes": 29684
+  },
+  {
+   "id": "HO-0050",
+   "label": "positive",
+   "family": "pdf.two_lines",
+   "generator": "reportlab",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3835,
+   "peak_python_bytes": 37879,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0051",
+   "label": "negative",
+   "family": "pdf.two_lines",
+   "generator": "reportlab",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.37,
+   "peak_python_bytes": 37909
+  },
+  {
+   "id": "HO-0052",
+   "label": "negative",
+   "family": "pdf.two_lines",
+   "generator": "reportlab",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3884,
+   "peak_python_bytes": 37749
+  },
+  {
+   "id": "HO-0053",
+   "label": "positive",
+   "family": "pdf.author",
+   "generator": "pypdf",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info"
+   ],
+   "seconds": 0.3831,
+   "peak_python_bytes": 37909,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0054",
+   "label": "positive",
+   "family": "pdf.author",
+   "generator": "pypdf",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info"
+   ],
+   "seconds": 0.3655,
+   "peak_python_bytes": 37927,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0055",
+   "label": "positive",
+   "family": "pdf.author",
+   "generator": "pypdf",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info"
+   ],
+   "seconds": 0.3802,
+   "peak_python_bytes": 37927,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0056",
+   "label": "positive",
+   "family": "pdf.author",
+   "generator": "pypdf",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info"
+   ],
+   "seconds": 0.3657,
+   "peak_python_bytes": 37909,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0057",
+   "label": "positive",
+   "family": "pdf.author",
+   "generator": "pypdf",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info"
+   ],
+   "seconds": 0.3703,
+   "peak_python_bytes": 37859,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0058",
+   "label": "negative",
+   "family": "pdf.author",
+   "generator": "pypdf",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3729,
+   "peak_python_bytes": 37749
+  },
+  {
+   "id": "HO-0059",
+   "label": "negative",
+   "family": "pdf.author",
+   "generator": "pypdf",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3671,
+   "peak_python_bytes": 37749
+  },
+  {
+   "id": "HO-0060",
+   "label": "positive",
+   "family": "pdf.annotation",
+   "generator": "pypdf",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.annotation"
+   ],
+   "seconds": 0.3718,
+   "peak_python_bytes": 37359,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0061",
+   "label": "positive",
+   "family": "pdf.annotation",
+   "generator": "pypdf",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.annotation"
+   ],
+   "seconds": 0.3797,
+   "peak_python_bytes": 37678,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0062",
+   "label": "positive",
+   "family": "pdf.annotation",
+   "generator": "pypdf",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.annotation"
+   ],
+   "seconds": 0.3693,
+   "peak_python_bytes": 37698,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0063",
+   "label": "positive",
+   "family": "pdf.annotation",
+   "generator": "pypdf",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.annotation"
+   ],
+   "seconds": 0.3879,
+   "peak_python_bytes": 37598,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0064",
+   "label": "positive",
+   "family": "pdf.annotation",
+   "generator": "pypdf",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.annotation"
+   ],
+   "seconds": 0.4297,
+   "peak_python_bytes": 37600,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0065",
+   "label": "negative",
+   "family": "pdf.annotation",
+   "generator": "pypdf",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3751,
+   "peak_python_bytes": 37758
+  },
+  {
+   "id": "HO-0066",
+   "label": "negative",
+   "family": "pdf.annotation",
+   "generator": "pypdf",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3915,
+   "peak_python_bytes": 37758
+  },
+  {
+   "id": "HO-0067",
+   "label": "positive",
+   "family": "pdf.attachment",
+   "generator": "pypdf",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.attachment"
+   ],
+   "seconds": 0.3713,
+   "peak_python_bytes": 37384,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0068",
+   "label": "positive",
+   "family": "pdf.attachment",
+   "generator": "pypdf",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.attachment"
+   ],
+   "seconds": 0.3984,
+   "peak_python_bytes": 37879,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0069",
+   "label": "positive",
+   "family": "pdf.attachment",
+   "generator": "pypdf",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.attachment"
+   ],
+   "seconds": 0.3744,
+   "peak_python_bytes": 37888,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0070",
+   "label": "positive",
+   "family": "pdf.attachment",
+   "generator": "pypdf",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.attachment"
+   ],
+   "seconds": 0.3765,
+   "peak_python_bytes": 37210,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0071",
+   "label": "positive",
+   "family": "pdf.attachment",
+   "generator": "pypdf",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.attachment"
+   ],
+   "seconds": 0.3755,
+   "peak_python_bytes": 37861,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0072",
+   "label": "negative",
+   "family": "pdf.attachment",
+   "generator": "pypdf",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3611,
+   "peak_python_bytes": 37600
+  },
+  {
+   "id": "HO-0073",
+   "label": "negative",
+   "family": "pdf.attachment",
+   "generator": "pypdf",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3723,
+   "peak_python_bytes": 37710
+  },
+  {
+   "id": "HO-0074",
+   "label": "positive",
+   "family": "pdf.incremental",
+   "generator": "pypdf",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3784,
+   "peak_python_bytes": 37598,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0075",
+   "label": "positive",
+   "family": "pdf.incremental",
+   "generator": "pypdf",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3601,
+   "peak_python_bytes": 37598,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0076",
+   "label": "positive",
+   "family": "pdf.incremental",
+   "generator": "pypdf",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3691,
+   "peak_python_bytes": 37884,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0077",
+   "label": "positive",
+   "family": "pdf.incremental",
+   "generator": "pypdf",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3722,
+   "peak_python_bytes": 37909,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0078",
+   "label": "positive",
+   "family": "pdf.incremental",
+   "generator": "pypdf",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3765,
+   "peak_python_bytes": 37210,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0079",
+   "label": "positive",
+   "family": "pdf.objstm",
+   "generator": "pikepdf",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info"
+   ],
+   "seconds": 0.3864,
+   "peak_python_bytes": 37699,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0080",
+   "label": "positive",
+   "family": "pdf.objstm",
+   "generator": "pikepdf",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info"
+   ],
+   "seconds": 0.3768,
+   "peak_python_bytes": 37776,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0081",
+   "label": "positive",
+   "family": "pdf.objstm",
+   "generator": "pikepdf",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info"
+   ],
+   "seconds": 0.377,
+   "peak_python_bytes": 37968,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0082",
+   "label": "positive",
+   "family": "pdf.objstm",
+   "generator": "pikepdf",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info"
+   ],
+   "seconds": 0.3799,
+   "peak_python_bytes": 37546,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0083",
+   "label": "positive",
+   "family": "pdf.objstm",
+   "generator": "pikepdf",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info"
+   ],
+   "seconds": 0.3683,
+   "peak_python_bytes": 37206,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0084",
+   "label": "negative",
+   "family": "pdf.objstm",
+   "generator": "pikepdf",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3629,
+   "peak_python_bytes": 37600
+  },
+  {
+   "id": "HO-0085",
+   "label": "negative",
+   "family": "pdf.objstm",
+   "generator": "pikepdf",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3599,
+   "peak_python_bytes": 37366
+  },
+  {
+   "id": "HO-0086",
+   "label": "positive",
+   "family": "pdf.linearized",
+   "generator": "pikepdf",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3618,
+   "peak_python_bytes": 37658,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0087",
+   "label": "positive",
+   "family": "pdf.linearized",
+   "generator": "pikepdf",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3807,
+   "peak_python_bytes": 37699,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0088",
+   "label": "positive",
+   "family": "pdf.linearized",
+   "generator": "pikepdf",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3772,
+   "peak_python_bytes": 37546,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0089",
+   "label": "positive",
+   "family": "pdf.linearized",
+   "generator": "pikepdf",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3719,
+   "peak_python_bytes": 37706,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0090",
+   "label": "positive",
+   "family": "pdf.linearized",
+   "generator": "pikepdf",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3732,
+   "peak_python_bytes": 37546,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0091",
+   "label": "negative",
+   "family": "pdf.linearized",
+   "generator": "pikepdf",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.375,
+   "peak_python_bytes": 37836
+  },
+  {
+   "id": "HO-0092",
+   "label": "negative",
+   "family": "pdf.linearized",
+   "generator": "pikepdf",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3766,
+   "peak_python_bytes": 37724
+  },
+  {
+   "id": "HO-0093",
+   "label": "positive",
+   "family": "pdf.raw_text",
+   "generator": "raw",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3725,
+   "peak_python_bytes": 37416,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0094",
+   "label": "positive",
+   "family": "pdf.raw_text",
+   "generator": "raw",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4215,
+   "peak_python_bytes": 37600,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0095",
+   "label": "positive",
+   "family": "pdf.raw_text",
+   "generator": "raw",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3642,
+   "peak_python_bytes": 37206,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0096",
+   "label": "positive",
+   "family": "pdf.raw_text",
+   "generator": "raw",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3718,
+   "peak_python_bytes": 37780,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0097",
+   "label": "positive",
+   "family": "pdf.raw_text",
+   "generator": "raw",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3679,
+   "peak_python_bytes": 37710,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0098",
+   "label": "negative",
+   "family": "pdf.raw_text",
+   "generator": "raw",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3695,
+   "peak_python_bytes": 37778
+  },
+  {
+   "id": "HO-0099",
+   "label": "negative",
+   "family": "pdf.raw_text",
+   "generator": "raw",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3502,
+   "peak_python_bytes": 37724
+  },
+  {
+   "id": "HO-0100",
+   "label": "positive",
+   "family": "pdf.raw_hex",
+   "generator": "raw",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3733,
+   "peak_python_bytes": 37649,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0101",
+   "label": "positive",
+   "family": "pdf.raw_hex",
+   "generator": "raw",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3869,
+   "peak_python_bytes": 37705,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0102",
+   "label": "positive",
+   "family": "pdf.raw_hex",
+   "generator": "raw",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3743,
+   "peak_python_bytes": 37702,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0103",
+   "label": "positive",
+   "family": "pdf.raw_hex",
+   "generator": "raw",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3917,
+   "peak_python_bytes": 37551,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0104",
+   "label": "positive",
+   "family": "pdf.raw_hex",
+   "generator": "raw",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.369,
+   "peak_python_bytes": 37722,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0105",
+   "label": "negative",
+   "family": "pdf.raw_hex",
+   "generator": "raw",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.369,
+   "peak_python_bytes": 37707
+  },
+  {
+   "id": "HO-0106",
+   "label": "negative",
+   "family": "pdf.raw_hex",
+   "generator": "raw",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3763,
+   "peak_python_bytes": 37707
+  },
+  {
+   "id": "HO-0107",
+   "label": "positive",
+   "family": "pdf.raw_tj",
+   "generator": "raw",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3586,
+   "peak_python_bytes": 37652,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0108",
+   "label": "positive",
+   "family": "pdf.raw_tj",
+   "generator": "raw",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3753,
+   "peak_python_bytes": 37551,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0109",
+   "label": "positive",
+   "family": "pdf.raw_tj",
+   "generator": "raw",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3812,
+   "peak_python_bytes": 37889,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0110",
+   "label": "positive",
+   "family": "pdf.raw_tj",
+   "generator": "raw",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3553,
+   "peak_python_bytes": 37551,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0111",
+   "label": "positive",
+   "family": "pdf.raw_tj",
+   "generator": "raw",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3784,
+   "peak_python_bytes": 37987,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0112",
+   "label": "negative",
+   "family": "pdf.raw_tj",
+   "generator": "raw",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.361,
+   "peak_python_bytes": 37385
+  },
+  {
+   "id": "HO-0113",
+   "label": "negative",
+   "family": "pdf.raw_tj",
+   "generator": "raw",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3813,
+   "peak_python_bytes": 37597
+  },
+  {
+   "id": "HO-0114",
+   "label": "positive",
+   "family": "pdf.raw_orphan",
+   "generator": "raw",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.unreferenced_objects"
+   ],
+   "seconds": 0.3668,
+   "peak_python_bytes": 37777,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0115",
+   "label": "positive",
+   "family": "pdf.raw_orphan",
+   "generator": "raw",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.unreferenced_objects"
+   ],
+   "seconds": 0.3751,
+   "peak_python_bytes": 37547,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0116",
+   "label": "positive",
+   "family": "pdf.raw_orphan",
+   "generator": "raw",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.unreferenced_objects"
+   ],
+   "seconds": 0.3701,
+   "peak_python_bytes": 37761,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0117",
+   "label": "positive",
+   "family": "pdf.raw_orphan",
+   "generator": "raw",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.unreferenced_objects"
+   ],
+   "seconds": 0.3725,
+   "peak_python_bytes": 37545,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0118",
+   "label": "positive",
+   "family": "pdf.raw_orphan",
+   "generator": "raw",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.unreferenced_objects"
+   ],
+   "seconds": 0.3628,
+   "peak_python_bytes": 37547,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0119",
+   "label": "negative",
+   "family": "pdf.raw_orphan",
+   "generator": "raw",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4143,
+   "peak_python_bytes": 37211
+  },
+  {
+   "id": "HO-0120",
+   "label": "negative",
+   "family": "pdf.raw_orphan",
+   "generator": "raw",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3998,
+   "peak_python_bytes": 37599
+  },
+  {
+   "id": "HO-0121",
+   "label": "positive",
+   "family": "pdf.raw_form",
+   "generator": "raw",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3674,
+   "peak_python_bytes": 38097,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0122",
+   "label": "positive",
+   "family": "pdf.raw_form",
+   "generator": "raw",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3799,
+   "peak_python_bytes": 37652,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0123",
+   "label": "positive",
+   "family": "pdf.raw_form",
+   "generator": "raw",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3595,
+   "peak_python_bytes": 37547,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0124",
+   "label": "positive",
+   "family": "pdf.raw_form",
+   "generator": "raw",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4693,
+   "peak_python_bytes": 37547,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0125",
+   "label": "positive",
+   "family": "pdf.raw_form",
+   "generator": "raw",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3691,
+   "peak_python_bytes": 37419,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0126",
+   "label": "negative",
+   "family": "pdf.raw_form",
+   "generator": "raw",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3623,
+   "peak_python_bytes": 37909
+  },
+  {
+   "id": "HO-0127",
+   "label": "negative",
+   "family": "pdf.raw_form",
+   "generator": "raw",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3741,
+   "peak_python_bytes": 37725
+  },
+  {
+   "id": "HO-0128",
+   "label": "positive",
+   "family": "pdf.raw_a85",
+   "generator": "raw",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.3688,
+   "peak_python_bytes": 37547,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0129",
+   "label": "positive",
+   "family": "pdf.raw_a85",
+   "generator": "raw",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4019,
+   "peak_python_bytes": 37937,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0130",
+   "label": "positive",
+   "family": "pdf.raw_a85",
+   "generator": "raw",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4303,
+   "peak_python_bytes": 37519,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0131",
+   "label": "positive",
+   "family": "pdf.raw_a85",
+   "generator": "raw",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4324,
+   "peak_python_bytes": 37757,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0132",
+   "label": "positive",
+   "family": "pdf.raw_a85",
+   "generator": "raw",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4547,
+   "peak_python_bytes": 37777,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0133",
+   "label": "negative",
+   "family": "pdf.raw_a85",
+   "generator": "raw",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3625,
+   "peak_python_bytes": 37545
+  },
+  {
+   "id": "HO-0134",
+   "label": "negative",
+   "family": "pdf.raw_a85",
+   "generator": "raw",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3884,
+   "peak_python_bytes": 37725
+  },
+  {
+   "id": "HO-0135",
+   "label": "positive",
+   "family": "pdf.raw_xmp",
+   "generator": "raw",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.xmp"
+   ],
+   "seconds": 0.3757,
+   "peak_python_bytes": 37337,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0136",
+   "label": "positive",
+   "family": "pdf.raw_xmp",
+   "generator": "raw",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.xmp"
+   ],
+   "seconds": 0.3765,
+   "peak_python_bytes": 37711,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0137",
+   "label": "positive",
+   "family": "pdf.raw_xmp",
+   "generator": "raw",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.xmp"
+   ],
+   "seconds": 0.3793,
+   "peak_python_bytes": 37711,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0138",
+   "label": "positive",
+   "family": "pdf.raw_xmp",
+   "generator": "raw",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.xmp"
+   ],
+   "seconds": 0.3817,
+   "peak_python_bytes": 37551,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0139",
+   "label": "positive",
+   "family": "pdf.raw_xmp",
+   "generator": "raw",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.xmp"
+   ],
+   "seconds": 0.373,
+   "peak_python_bytes": 37601,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0140",
+   "label": "positive",
+   "family": "pdf.raw_xmp",
+   "generator": "raw",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.xmp"
+   ],
+   "seconds": 0.3787,
+   "peak_python_bytes": 37551,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0141",
+   "label": "positive",
+   "family": "pdf.raw_xmp",
+   "generator": "raw",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.xmp"
+   ],
+   "seconds": 0.3583,
+   "peak_python_bytes": 37871,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0142",
+   "label": "negative",
+   "family": "pdf.raw_xmp",
+   "generator": "raw",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3755,
+   "peak_python_bytes": 37652
+  },
+  {
+   "id": "HO-0143",
+   "label": "negative",
+   "family": "pdf.raw_xmp",
+   "generator": "raw",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3558,
+   "peak_python_bytes": 37547
+  },
+  {
+   "id": "HO-0144",
+   "label": "positive",
+   "family": "docx.body",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.3551,
+   "peak_python_bytes": 37550,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0145",
+   "label": "positive",
+   "family": "docx.body",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.4843,
+   "peak_python_bytes": 37888,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0146",
+   "label": "positive",
+   "family": "docx.body",
+   "generator": "ooxml",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.3539,
+   "peak_python_bytes": 37940,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0147",
+   "label": "positive",
+   "family": "docx.body",
+   "generator": "ooxml",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.3585,
+   "peak_python_bytes": 37728,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0148",
+   "label": "positive",
+   "family": "docx.body",
+   "generator": "ooxml",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.4594,
+   "peak_python_bytes": 37728,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0149",
+   "label": "positive",
+   "family": "docx.body",
+   "generator": "ooxml",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.509,
+   "peak_python_bytes": 37374,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0150",
+   "label": "positive",
+   "family": "docx.body",
+   "generator": "ooxml",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.4502,
+   "peak_python_bytes": 37550,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0151",
+   "label": "negative",
+   "family": "docx.body",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3561,
+   "peak_python_bytes": 37888
+  },
+  {
+   "id": "HO-0152",
+   "label": "negative",
+   "family": "docx.body",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3845,
+   "peak_python_bytes": 37833
+  },
+  {
+   "id": "HO-0153",
+   "label": "positive",
+   "family": "docx.split_runs",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.4281,
+   "peak_python_bytes": 37762,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0154",
+   "label": "positive",
+   "family": "docx.split_runs",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.3782,
+   "peak_python_bytes": 37550,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0155",
+   "label": "positive",
+   "family": "docx.split_runs",
+   "generator": "ooxml",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.429,
+   "peak_python_bytes": 37490,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0156",
+   "label": "negative",
+   "family": "docx.split_runs",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.379,
+   "peak_python_bytes": 37888
+  },
+  {
+   "id": "HO-0157",
+   "label": "negative",
+   "family": "docx.split_runs",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3737,
+   "peak_python_bytes": 37548
+  },
+  {
+   "id": "HO-0158",
+   "label": "positive",
+   "family": "docx.deleted",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.3648,
+   "peak_python_bytes": 37550,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0159",
+   "label": "positive",
+   "family": "docx.deleted",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.3702,
+   "peak_python_bytes": 37728,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0160",
+   "label": "positive",
+   "family": "docx.deleted",
+   "generator": "ooxml",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.3629,
+   "peak_python_bytes": 37365,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0161",
+   "label": "positive",
+   "family": "docx.deleted",
+   "generator": "ooxml",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.366,
+   "peak_python_bytes": 37870,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0162",
+   "label": "positive",
+   "family": "docx.deleted",
+   "generator": "ooxml",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.3654,
+   "peak_python_bytes": 37780,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0163",
+   "label": "positive",
+   "family": "docx.deleted",
+   "generator": "ooxml",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.3645,
+   "peak_python_bytes": 37753,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0164",
+   "label": "positive",
+   "family": "docx.deleted",
+   "generator": "ooxml",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.4766,
+   "peak_python_bytes": 29427,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0165",
+   "label": "negative",
+   "family": "docx.deleted",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3761,
+   "peak_python_bytes": 37370
+  },
+  {
+   "id": "HO-0166",
+   "label": "negative",
+   "family": "docx.deleted",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3765,
+   "peak_python_bytes": 37573
+  },
+  {
+   "id": "HO-0167",
+   "label": "positive",
+   "family": "docx.header",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.header_footer"
+   ],
+   "seconds": 0.5209,
+   "peak_python_bytes": 37830,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0168",
+   "label": "positive",
+   "family": "docx.header",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.header_footer"
+   ],
+   "seconds": 0.4859,
+   "peak_python_bytes": 37652,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0169",
+   "label": "positive",
+   "family": "docx.header",
+   "generator": "ooxml",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.header_footer"
+   ],
+   "seconds": 0.6813,
+   "peak_python_bytes": 29537,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0170",
+   "label": "positive",
+   "family": "docx.header",
+   "generator": "ooxml",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.header_footer"
+   ],
+   "seconds": 0.6198,
+   "peak_python_bytes": 37388,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0171",
+   "label": "positive",
+   "family": "docx.header",
+   "generator": "ooxml",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.header_footer"
+   ],
+   "seconds": 0.4545,
+   "peak_python_bytes": 37525,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0172",
+   "label": "positive",
+   "family": "docx.header",
+   "generator": "ooxml",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.header_footer"
+   ],
+   "seconds": 0.4433,
+   "peak_python_bytes": 37652,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0173",
+   "label": "positive",
+   "family": "docx.header",
+   "generator": "ooxml",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.header_footer"
+   ],
+   "seconds": 0.5992,
+   "peak_python_bytes": 37888,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0174",
+   "label": "negative",
+   "family": "docx.header",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4046,
+   "peak_python_bytes": 37728
+  },
+  {
+   "id": "HO-0175",
+   "label": "negative",
+   "family": "docx.header",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.455,
+   "peak_python_bytes": 37728
+  },
+  {
+   "id": "HO-0176",
+   "label": "positive",
+   "family": "docx.footer",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.header_footer"
+   ],
+   "seconds": 0.5251,
+   "peak_python_bytes": 37710,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0177",
+   "label": "positive",
+   "family": "docx.footer",
+   "generator": "ooxml",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.header_footer"
+   ],
+   "seconds": 0.5855,
+   "peak_python_bytes": 37710,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0178",
+   "label": "negative",
+   "family": "docx.footer",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3908,
+   "peak_python_bytes": 37602
+  },
+  {
+   "id": "HO-0179",
+   "label": "negative",
+   "family": "docx.footer",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.388,
+   "peak_python_bytes": 29325
+  },
+  {
+   "id": "HO-0180",
+   "label": "positive",
+   "family": "docx.footnote",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.notes"
+   ],
+   "seconds": 0.3576,
+   "peak_python_bytes": 37782,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0181",
+   "label": "positive",
+   "family": "docx.footnote",
+   "generator": "ooxml",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.notes"
+   ],
+   "seconds": 0.3703,
+   "peak_python_bytes": 38048,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0182",
+   "label": "negative",
+   "family": "docx.footnote",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3713,
+   "peak_python_bytes": 37388
+  },
+  {
+   "id": "HO-0183",
+   "label": "negative",
+   "family": "docx.footnote",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4509,
+   "peak_python_bytes": 37780
+  },
+  {
+   "id": "HO-0184",
+   "label": "positive",
+   "family": "docx.endnote",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.notes"
+   ],
+   "seconds": 0.3994,
+   "peak_python_bytes": 37210,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0185",
+   "label": "positive",
+   "family": "docx.endnote",
+   "generator": "ooxml",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.notes"
+   ],
+   "seconds": 0.3685,
+   "peak_python_bytes": 37714,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0186",
+   "label": "negative",
+   "family": "docx.endnote",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3694,
+   "peak_python_bytes": 37762
+  },
+  {
+   "id": "HO-0187",
+   "label": "negative",
+   "family": "docx.endnote",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.384,
+   "peak_python_bytes": 37550
+  },
+  {
+   "id": "HO-0188",
+   "label": "positive",
+   "family": "docx.comment",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.comments"
+   ],
+   "seconds": 0.3732,
+   "peak_python_bytes": 37780,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0189",
+   "label": "positive",
+   "family": "docx.comment",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.comments"
+   ],
+   "seconds": 0.3738,
+   "peak_python_bytes": 37714,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0190",
+   "label": "positive",
+   "family": "docx.comment",
+   "generator": "ooxml",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.comments"
+   ],
+   "seconds": 0.5259,
+   "peak_python_bytes": 37732,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0191",
+   "label": "positive",
+   "family": "docx.comment",
+   "generator": "ooxml",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.comments"
+   ],
+   "seconds": 0.5709,
+   "peak_python_bytes": 37552,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0192",
+   "label": "positive",
+   "family": "docx.comment",
+   "generator": "ooxml",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.comments"
+   ],
+   "seconds": 0.4278,
+   "peak_python_bytes": 37728,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0193",
+   "label": "positive",
+   "family": "docx.comment",
+   "generator": "ooxml",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.comments"
+   ],
+   "seconds": 0.3957,
+   "peak_python_bytes": 29489,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0194",
+   "label": "positive",
+   "family": "docx.comment",
+   "generator": "ooxml",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.comments"
+   ],
+   "seconds": 0.3816,
+   "peak_python_bytes": 37652,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0195",
+   "label": "negative",
+   "family": "docx.comment",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.3851,
+   "peak_python_bytes": 37214
+  },
+  {
+   "id": "HO-0196",
+   "label": "negative",
+   "family": "docx.comment",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4281,
+   "peak_python_bytes": 37573
+  },
+  {
+   "id": "HO-0197",
+   "label": "positive",
+   "family": "docx.comment_author",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.tracked_change_author"
+   ],
+   "seconds": 0.407,
+   "peak_python_bytes": 37370,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0198",
+   "label": "positive",
+   "family": "docx.comment_author",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.tracked_change_author"
+   ],
+   "seconds": 0.3781,
+   "peak_python_bytes": 37705,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0199",
+   "label": "negative",
+   "family": "docx.comment_author",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4271,
+   "peak_python_bytes": 37703
+  },
+  {
+   "id": "HO-0200",
+   "label": "negative",
+   "family": "docx.comment_author",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4745,
+   "peak_python_bytes": 37602
+  },
+  {
+   "id": "HO-0201",
+   "label": "positive",
+   "family": "docx.core",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.core_props"
+   ],
+   "seconds": 0.4193,
+   "peak_python_bytes": 38100,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0202",
+   "label": "positive",
+   "family": "docx.core",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.core_props"
+   ],
+   "seconds": 0.6993,
+   "peak_python_bytes": 37550,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0203",
+   "label": "positive",
+   "family": "docx.core",
+   "generator": "ooxml",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.core_props"
+   ],
+   "seconds": 0.5608,
+   "peak_python_bytes": 37550,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0204",
+   "label": "positive",
+   "family": "docx.core",
+   "generator": "ooxml",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.core_props"
+   ],
+   "seconds": 0.5198,
+   "peak_python_bytes": 37550,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0205",
+   "label": "positive",
+   "family": "docx.core",
+   "generator": "ooxml",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.core_props"
+   ],
+   "seconds": 0.4634,
+   "peak_python_bytes": 37762,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0206",
+   "label": "positive",
+   "family": "docx.core",
+   "generator": "ooxml",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.core_props"
+   ],
+   "seconds": 0.5012,
+   "peak_python_bytes": 37762,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0207",
+   "label": "positive",
+   "family": "docx.core",
+   "generator": "ooxml",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.core_props"
+   ],
+   "seconds": 0.5983,
+   "peak_python_bytes": 37550,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0208",
+   "label": "negative",
+   "family": "docx.core",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.501,
+   "peak_python_bytes": 37554
+  },
+  {
+   "id": "HO-0209",
+   "label": "negative",
+   "family": "docx.core",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4885,
+   "peak_python_bytes": 37812
+  },
+  {
+   "id": "HO-0210",
+   "label": "positive",
+   "family": "docx.app",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.app_props"
+   ],
+   "seconds": 0.5357,
+   "peak_python_bytes": 37728,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0211",
+   "label": "negative",
+   "family": "docx.app",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.512,
+   "peak_python_bytes": 37710
+  },
+  {
+   "id": "HO-0212",
+   "label": "negative",
+   "family": "docx.app",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4707,
+   "peak_python_bytes": 37652
+  },
+  {
+   "id": "HO-0213",
+   "label": "positive",
+   "family": "docx.custom",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.custom_props"
+   ],
+   "seconds": 0.5309,
+   "peak_python_bytes": 37422,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0214",
+   "label": "positive",
+   "family": "docx.custom",
+   "generator": "ooxml",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.custom_props"
+   ],
+   "seconds": 0.4718,
+   "peak_python_bytes": 37210,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0215",
+   "label": "positive",
+   "family": "docx.custom",
+   "generator": "ooxml",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.custom_props"
+   ],
+   "seconds": 0.639,
+   "peak_python_bytes": 37388,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0216",
+   "label": "negative",
+   "family": "docx.custom",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5471,
+   "peak_python_bytes": 37710
+  },
+  {
+   "id": "HO-0217",
+   "label": "negative",
+   "family": "docx.custom",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4937,
+   "peak_python_bytes": 37762
+  },
+  {
+   "id": "HO-0218",
+   "label": "positive",
+   "family": "docx.hyperlink",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.relationship_target"
+   ],
+   "seconds": 0.4729,
+   "peak_python_bytes": 37753,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0219",
+   "label": "negative",
+   "family": "docx.hyperlink",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4589,
+   "peak_python_bytes": 37705
+  },
+  {
+   "id": "HO-0220",
+   "label": "negative",
+   "family": "docx.hyperlink",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4919,
+   "peak_python_bytes": 37550
+  },
+  {
+   "id": "HO-0221",
+   "label": "positive",
+   "family": "docx.alt_text",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.alt_text"
+   ],
+   "seconds": 0.4879,
+   "peak_python_bytes": 37582,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0222",
+   "label": "positive",
+   "family": "docx.alt_text",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.alt_text"
+   ],
+   "seconds": 0.5535,
+   "peak_python_bytes": 37780,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0223",
+   "label": "positive",
+   "family": "docx.alt_text",
+   "generator": "ooxml",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.alt_text"
+   ],
+   "seconds": 0.5352,
+   "peak_python_bytes": 37262,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0224",
+   "label": "negative",
+   "family": "docx.alt_text",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5798,
+   "peak_python_bytes": 37550
+  },
+  {
+   "id": "HO-0225",
+   "label": "negative",
+   "family": "docx.alt_text",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5482,
+   "peak_python_bytes": 37762
+  },
+  {
+   "id": "HO-0226",
+   "label": "positive",
+   "family": "docx.field",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.field_code"
+   ],
+   "seconds": 0.5477,
+   "peak_python_bytes": 37710,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0227",
+   "label": "positive",
+   "family": "docx.field",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.field_code"
+   ],
+   "seconds": 0.6037,
+   "peak_python_bytes": 37388,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0228",
+   "label": "negative",
+   "family": "docx.field",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5922,
+   "peak_python_bytes": 37700
+  },
+  {
+   "id": "HO-0229",
+   "label": "negative",
+   "family": "docx.field",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5213,
+   "peak_python_bytes": 37888
+  },
+  {
+   "id": "HO-0230",
+   "label": "positive",
+   "family": "docx.hidden",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.4739,
+   "peak_python_bytes": 37210,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0231",
+   "label": "positive",
+   "family": "docx.hidden",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.4974,
+   "peak_python_bytes": 37710,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0232",
+   "label": "positive",
+   "family": "docx.hidden",
+   "generator": "ooxml",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.4734,
+   "peak_python_bytes": 37550,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0233",
+   "label": "positive",
+   "family": "docx.hidden",
+   "generator": "ooxml",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.4712,
+   "peak_python_bytes": 38091,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0234",
+   "label": "positive",
+   "family": "docx.hidden",
+   "generator": "ooxml",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.5384,
+   "peak_python_bytes": 37728,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0235",
+   "label": "positive",
+   "family": "docx.hidden",
+   "generator": "ooxml",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.5851,
+   "peak_python_bytes": 37413,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0236",
+   "label": "positive",
+   "family": "docx.hidden",
+   "generator": "ooxml",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.5237,
+   "peak_python_bytes": 37714,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0237",
+   "label": "negative",
+   "family": "docx.hidden",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4917,
+   "peak_python_bytes": 37913
+  },
+  {
+   "id": "HO-0238",
+   "label": "negative",
+   "family": "docx.hidden",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.673,
+   "peak_python_bytes": 37602
+  },
+  {
+   "id": "HO-0239",
+   "label": "positive",
+   "family": "docx.custom_xml",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.custom_xml"
+   ],
+   "seconds": 0.5603,
+   "peak_python_bytes": 37312,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0240",
+   "label": "positive",
+   "family": "docx.custom_xml",
+   "generator": "ooxml",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.custom_xml"
+   ],
+   "seconds": 0.5719,
+   "peak_python_bytes": 37550,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0241",
+   "label": "negative",
+   "family": "docx.custom_xml",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4811,
+   "peak_python_bytes": 37870
+  },
+  {
+   "id": "HO-0242",
+   "label": "negative",
+   "family": "docx.custom_xml",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4721,
+   "peak_python_bytes": 37550
+  },
+  {
+   "id": "HO-0243",
+   "label": "positive",
+   "family": "docx.text_box",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.5037,
+   "peak_python_bytes": 37554,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0244",
+   "label": "positive",
+   "family": "docx.text_box",
+   "generator": "ooxml",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.4783,
+   "peak_python_bytes": 37550,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0245",
+   "label": "negative",
+   "family": "docx.text_box",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5326,
+   "peak_python_bytes": 37710
+  },
+  {
+   "id": "HO-0246",
+   "label": "negative",
+   "family": "docx.text_box",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4893,
+   "peak_python_bytes": 37913
+  },
+  {
+   "id": "HO-0247",
+   "label": "positive",
+   "family": "docx.people",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.tracked_change_author"
+   ],
+   "seconds": 0.4757,
+   "peak_python_bytes": 37312,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0248",
+   "label": "negative",
+   "family": "docx.people",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5495,
+   "peak_python_bytes": 37602
+  },
+  {
+   "id": "HO-0249",
+   "label": "negative",
+   "family": "docx.people",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5081,
+   "peak_python_bytes": 37710
+  },
+  {
+   "id": "HO-0250",
+   "label": "positive",
+   "family": "docx.embedded",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.5247,
+   "peak_python_bytes": 37728,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0251",
+   "label": "positive",
+   "family": "docx.embedded",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body"
+   ],
+   "seconds": 0.4923,
+   "peak_python_bytes": 29663,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0252",
+   "label": "negative",
+   "family": "docx.embedded",
+   "generator": "ooxml",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5444,
+   "peak_python_bytes": 37602
+  },
+  {
+   "id": "HO-0253",
+   "label": "negative",
+   "family": "docx.embedded",
+   "generator": "ooxml",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5906,
+   "peak_python_bytes": 37370
+  },
+  {
+   "id": "HO-0254",
+   "label": "positive",
+   "family": "txt.body",
+   "generator": "stdlib",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "text.body"
+   ],
+   "seconds": 0.526,
+   "peak_python_bytes": 37515,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0255",
+   "label": "positive",
+   "family": "txt.body",
+   "generator": "stdlib",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "text.body"
+   ],
+   "seconds": 0.4875,
+   "peak_python_bytes": 37353,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0256",
+   "label": "positive",
+   "family": "txt.body",
+   "generator": "stdlib",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "text.body"
+   ],
+   "seconds": 0.4933,
+   "peak_python_bytes": 37857,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0257",
+   "label": "positive",
+   "family": "txt.body",
+   "generator": "stdlib",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "text.body"
+   ],
+   "seconds": 0.5046,
+   "peak_python_bytes": 37335,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0258",
+   "label": "positive",
+   "family": "txt.body",
+   "generator": "stdlib",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "text.body"
+   ],
+   "seconds": 0.4653,
+   "peak_python_bytes": 37567,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0259",
+   "label": "positive",
+   "family": "txt.body",
+   "generator": "stdlib",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "text.body"
+   ],
+   "seconds": 0.5492,
+   "peak_python_bytes": 37515,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0260",
+   "label": "positive",
+   "family": "txt.body",
+   "generator": "stdlib",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "text.body"
+   ],
+   "seconds": 0.4708,
+   "peak_python_bytes": 37357,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0261",
+   "label": "negative",
+   "family": "txt.body",
+   "generator": "stdlib",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4669,
+   "peak_python_bytes": 37887
+  },
+  {
+   "id": "HO-0262",
+   "label": "negative",
+   "family": "txt.body",
+   "generator": "stdlib",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4683,
+   "peak_python_bytes": 37569
+  },
+  {
+   "id": "HO-0263",
+   "label": "positive",
+   "family": "txt.utf16",
+   "generator": "stdlib",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "text.body"
+   ],
+   "seconds": 0.4658,
+   "peak_python_bytes": 37519,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0264",
+   "label": "positive",
+   "family": "txt.utf16",
+   "generator": "stdlib",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "text.body"
+   ],
+   "seconds": 0.4443,
+   "peak_python_bytes": 29290,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0265",
+   "label": "negative",
+   "family": "txt.utf16",
+   "generator": "stdlib",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4436,
+   "peak_python_bytes": 37675
+  },
+  {
+   "id": "HO-0266",
+   "label": "negative",
+   "family": "txt.utf16",
+   "generator": "stdlib",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.504,
+   "peak_python_bytes": 37675
+  },
+  {
+   "id": "HO-0267",
+   "label": "positive",
+   "family": "md.body",
+   "generator": "stdlib",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "md.body"
+   ],
+   "seconds": 0.5503,
+   "peak_python_bytes": 37516,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0268",
+   "label": "positive",
+   "family": "md.body",
+   "generator": "stdlib",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "md.body"
+   ],
+   "seconds": 0.546,
+   "peak_python_bytes": 37172,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0269",
+   "label": "positive",
+   "family": "md.body",
+   "generator": "stdlib",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "md.body"
+   ],
+   "seconds": 0.528,
+   "peak_python_bytes": 37736,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0270",
+   "label": "negative",
+   "family": "md.body",
+   "generator": "stdlib",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5291,
+   "peak_python_bytes": 37754
+  },
+  {
+   "id": "HO-0271",
+   "label": "negative",
+   "family": "md.body",
+   "generator": "stdlib",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5161,
+   "peak_python_bytes": 37918
+  },
+  {
+   "id": "HO-0272",
+   "label": "positive",
+   "family": "md.comment",
+   "generator": "stdlib",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "md.body"
+   ],
+   "seconds": 0.4927,
+   "peak_python_bytes": 37240,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0273",
+   "label": "negative",
+   "family": "md.comment",
+   "generator": "stdlib",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4638,
+   "peak_python_bytes": 37966
+  },
+  {
+   "id": "HO-0274",
+   "label": "negative",
+   "family": "md.comment",
+   "generator": "stdlib",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4598,
+   "peak_python_bytes": 37726
+  },
+  {
+   "id": "HO-0275",
+   "label": "positive",
+   "family": "json.string",
+   "generator": "stdlib",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.585,
+   "peak_python_bytes": 29357,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0276",
+   "label": "positive",
+   "family": "json.string",
+   "generator": "stdlib",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.4521,
+   "peak_python_bytes": 37856,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0277",
+   "label": "positive",
+   "family": "json.string",
+   "generator": "stdlib",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.4712,
+   "peak_python_bytes": 37730,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0278",
+   "label": "positive",
+   "family": "json.string",
+   "generator": "stdlib",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.4574,
+   "peak_python_bytes": 37518,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0279",
+   "label": "positive",
+   "family": "json.string",
+   "generator": "stdlib",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.465,
+   "peak_python_bytes": 37522,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0280",
+   "label": "positive",
+   "family": "json.string",
+   "generator": "stdlib",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.4561,
+   "peak_python_bytes": 37700,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0281",
+   "label": "positive",
+   "family": "json.string",
+   "generator": "stdlib",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.4705,
+   "peak_python_bytes": 37988,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0282",
+   "label": "negative",
+   "family": "json.string",
+   "generator": "stdlib",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4427,
+   "peak_python_bytes": 37518
+  },
+  {
+   "id": "HO-0283",
+   "label": "negative",
+   "family": "json.string",
+   "generator": "stdlib",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4658,
+   "peak_python_bytes": 37518
+  },
+  {
+   "id": "HO-0284",
+   "label": "positive",
+   "family": "json.escaped",
+   "generator": "stdlib",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.4565,
+   "peak_python_bytes": 37764,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0285",
+   "label": "positive",
+   "family": "json.escaped",
+   "generator": "stdlib",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.4538,
+   "peak_python_bytes": 37856,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0286",
+   "label": "positive",
+   "family": "json.escaped",
+   "generator": "stdlib",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.4699,
+   "peak_python_bytes": 37678,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0287",
+   "label": "positive",
+   "family": "json.escaped",
+   "generator": "stdlib",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.5134,
+   "peak_python_bytes": 37518,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0288",
+   "label": "negative",
+   "family": "json.escaped",
+   "generator": "stdlib",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5392,
+   "peak_python_bytes": 37696
+  },
+  {
+   "id": "HO-0289",
+   "label": "negative",
+   "family": "json.escaped",
+   "generator": "stdlib",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.52,
+   "peak_python_bytes": 37516
+  },
+  {
+   "id": "HO-0290",
+   "label": "positive",
+   "family": "json.key",
+   "generator": "stdlib",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.key"
+   ],
+   "seconds": 0.4527,
+   "peak_python_bytes": 37760,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0291",
+   "label": "positive",
+   "family": "json.key",
+   "generator": "stdlib",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.key"
+   ],
+   "seconds": 0.5603,
+   "peak_python_bytes": 37678,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0292",
+   "label": "negative",
+   "family": "json.key",
+   "generator": "stdlib",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4572,
+   "peak_python_bytes": 37668
+  },
+  {
+   "id": "HO-0293",
+   "label": "negative",
+   "family": "json.key",
+   "generator": "stdlib",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4811,
+   "peak_python_bytes": 37910
+  },
+  {
+   "id": "HO-0294",
+   "label": "positive",
+   "family": "jsonl.string",
+   "generator": "stdlib",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.4452,
+   "peak_python_bytes": 37585,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0295",
+   "label": "positive",
+   "family": "jsonl.string",
+   "generator": "stdlib",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "json.string"
+   ],
+   "seconds": 0.4878,
+   "peak_python_bytes": 37521,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0296",
+   "label": "negative",
+   "family": "jsonl.string",
+   "generator": "stdlib",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4649,
+   "peak_python_bytes": 29456
+  },
+  {
+   "id": "HO-0297",
+   "label": "negative",
+   "family": "jsonl.string",
+   "generator": "stdlib",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4739,
+   "peak_python_bytes": 37681
+  },
+  {
+   "id": "HO-0298",
+   "label": "positive",
+   "family": "csv.cell",
+   "generator": "stdlib",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "csv.cell"
+   ],
+   "seconds": 0.4512,
+   "peak_python_bytes": 37567,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0299",
+   "label": "positive",
+   "family": "csv.cell",
+   "generator": "stdlib",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "csv.cell"
+   ],
+   "seconds": 0.4566,
+   "peak_python_bytes": 29290,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0300",
+   "label": "positive",
+   "family": "csv.cell",
+   "generator": "stdlib",
+   "variant": "nbsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "csv.cell"
+   ],
+   "seconds": 0.5384,
+   "peak_python_bytes": 37175,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0301",
+   "label": "positive",
+   "family": "csv.cell",
+   "generator": "stdlib",
+   "variant": "zwsp",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "csv.cell"
+   ],
+   "seconds": 0.4731,
+   "peak_python_bytes": 29614,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0302",
+   "label": "positive",
+   "family": "csv.cell",
+   "generator": "stdlib",
+   "variant": "fullwidth",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "csv.cell"
+   ],
+   "seconds": 0.4758,
+   "peak_python_bytes": 29472,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0303",
+   "label": "positive",
+   "family": "csv.cell",
+   "generator": "stdlib",
+   "variant": "lower",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "csv.cell"
+   ],
+   "seconds": 0.4522,
+   "peak_python_bytes": 37515,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0304",
+   "label": "positive",
+   "family": "csv.cell",
+   "generator": "stdlib",
+   "variant": "spaced",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "csv.cell"
+   ],
+   "seconds": 0.4524,
+   "peak_python_bytes": 37519,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0305",
+   "label": "negative",
+   "family": "csv.cell",
+   "generator": "stdlib",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4442,
+   "peak_python_bytes": 37675
+  },
+  {
+   "id": "HO-0306",
+   "label": "negative",
+   "family": "csv.cell",
+   "generator": "stdlib",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4577,
+   "peak_python_bytes": 37335
+  },
+  {
+   "id": "HO-0307",
+   "label": "positive",
+   "family": "csv.split",
+   "generator": "stdlib",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "csv.row"
+   ],
+   "seconds": 0.4524,
+   "peak_python_bytes": 37579,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0308",
+   "label": "positive",
+   "family": "csv.split",
+   "generator": "stdlib",
+   "variant": "upper",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "csv.row"
+   ],
+   "seconds": 0.451,
+   "peak_python_bytes": 37693,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0309",
+   "label": "negative",
+   "family": "csv.split",
+   "generator": "stdlib",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4542,
+   "peak_python_bytes": 37830
+  },
+  {
+   "id": "HO-0310",
+   "label": "negative",
+   "family": "csv.split",
+   "generator": "stdlib",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4527,
+   "peak_python_bytes": 37515
+  },
+  {
+   "id": "HO-0311",
+   "label": "positive",
+   "family": "csv.header",
+   "generator": "stdlib",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "csv.header"
+   ],
+   "seconds": 0.5574,
+   "peak_python_bytes": 37739,
+   "channel_ok": true,
+   "entities_planted": 1,
+   "entities_found": 1
+  },
+  {
+   "id": "HO-0312",
+   "label": "negative",
+   "family": "csv.header",
+   "generator": "stdlib",
+   "variant": "lookalike",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4636,
+   "peak_python_bytes": 37519
+  },
+  {
+   "id": "HO-0313",
+   "label": "negative",
+   "family": "csv.header",
+   "generator": "stdlib",
+   "variant": "partial",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4844,
+   "peak_python_bytes": 37385
+  },
+  {
+   "id": "HO-0314",
+   "label": "positive",
+   "family": "pdf.multi",
+   "generator": "pypdf",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info",
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4968,
+   "peak_python_bytes": 40479,
+   "channel_ok": true,
+   "entities_planted": 2,
+   "entities_found": 2
+  },
+  {
+   "id": "HO-0315",
+   "label": "positive",
+   "family": "docx.multi",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body",
+    "docx.comments"
+   ],
+   "seconds": 0.4873,
+   "peak_python_bytes": 40186,
+   "channel_ok": true,
+   "entities_planted": 2,
+   "entities_found": 2
+  },
+  {
+   "id": "HO-0316",
+   "label": "positive",
+   "family": "pdf.multi",
+   "generator": "pypdf",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info",
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.488,
+   "peak_python_bytes": 40521,
+   "channel_ok": true,
+   "entities_planted": 2,
+   "entities_found": 2
+  },
+  {
+   "id": "HO-0317",
+   "label": "positive",
+   "family": "docx.multi",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body",
+    "docx.comments"
+   ],
+   "seconds": 0.4654,
+   "peak_python_bytes": 40346,
+   "channel_ok": true,
+   "entities_planted": 2,
+   "entities_found": 2
+  },
+  {
+   "id": "HO-0318",
+   "label": "positive",
+   "family": "pdf.multi",
+   "generator": "pypdf",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info",
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4844,
+   "peak_python_bytes": 40183,
+   "channel_ok": true,
+   "entities_planted": 2,
+   "entities_found": 2
+  },
+  {
+   "id": "HO-0319",
+   "label": "positive",
+   "family": "docx.multi",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body",
+    "docx.comments"
+   ],
+   "seconds": 0.456,
+   "peak_python_bytes": 40186,
+   "channel_ok": true,
+   "entities_planted": 2,
+   "entities_found": 2
+  },
+  {
+   "id": "HO-0320",
+   "label": "positive",
+   "family": "pdf.multi",
+   "generator": "pypdf",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info",
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.4693,
+   "peak_python_bytes": 40516,
+   "channel_ok": true,
+   "entities_planted": 2,
+   "entities_found": 2
+  },
+  {
+   "id": "HO-0321",
+   "label": "positive",
+   "family": "docx.multi",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body",
+    "docx.comments"
+   ],
+   "seconds": 0.4647,
+   "peak_python_bytes": 40558,
+   "channel_ok": true,
+   "entities_planted": 2,
+   "entities_found": 2
+  },
+  {
+   "id": "HO-0322",
+   "label": "positive",
+   "family": "pdf.multi",
+   "generator": "pypdf",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "pdf.rev.info",
+    "pdf.rev.page.content_strings",
+    "pdf.rev.page.text"
+   ],
+   "seconds": 0.487,
+   "peak_python_bytes": 40183,
+   "channel_ok": true,
+   "entities_planted": 2,
+   "entities_found": 2
+  },
+  {
+   "id": "HO-0323",
+   "label": "positive",
+   "family": "docx.multi",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "LEAK_DETECTED",
+   "outcome": "TP",
+   "channels": [
+    "docx.body",
+    "docx.comments"
+   ],
+   "seconds": 0.5534,
+   "peak_python_bytes": 40466,
+   "channel_ok": true,
+   "entities_planted": 2,
+   "entities_found": 2
+  },
+  {
+   "id": "HO-0324",
+   "label": "must_flag",
+   "family": "pdf.lzw_orphan",
+   "generator": "raw",
+   "variant": "exact",
+   "status": "UNSUPPORTED",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.4945,
+   "peak_python_bytes": 37547
+  },
+  {
+   "id": "HO-0325",
+   "label": "must_flag",
+   "family": "pdf.lzw_orphan",
+   "generator": "raw",
+   "variant": "upper",
+   "status": "UNSUPPORTED",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.4913,
+   "peak_python_bytes": 37367
+  },
+  {
+   "id": "HO-0326",
+   "label": "must_flag",
+   "family": "pdf.javascript",
+   "generator": "raw",
+   "variant": "exact",
+   "status": "UNSUPPORTED",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.4692,
+   "peak_python_bytes": 37711
+  },
+  {
+   "id": "HO-0327",
+   "label": "must_flag",
+   "family": "pdf.javascript",
+   "generator": "raw",
+   "variant": "upper",
+   "status": "UNSUPPORTED",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.4825,
+   "peak_python_bytes": 37725
+  },
+  {
+   "id": "HO-0328",
+   "label": "must_flag",
+   "family": "pdf.binary_attachment",
+   "generator": "pypdf",
+   "variant": "exact",
+   "status": "UNSUPPORTED",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.4578,
+   "peak_python_bytes": 37725
+  },
+  {
+   "id": "HO-0329",
+   "label": "must_flag",
+   "family": "pdf.binary_attachment",
+   "generator": "pypdf",
+   "variant": "upper",
+   "status": "UNSUPPORTED",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.4767,
+   "peak_python_bytes": 37812
+  },
+  {
+   "id": "HO-0330",
+   "label": "must_flag",
+   "family": "pdf.encrypted",
+   "generator": "pypdf",
+   "variant": "exact",
+   "status": "INCOMPLETE",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.4582,
+   "peak_python_bytes": 37551
+  },
+  {
+   "id": "HO-0331",
+   "label": "must_flag",
+   "family": "pdf.encrypted",
+   "generator": "pypdf",
+   "variant": "upper",
+   "status": "INCOMPLETE",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.6769,
+   "peak_python_bytes": 37707
+  },
+  {
+   "id": "HO-0332",
+   "label": "must_flag",
+   "family": "docx.media_bytes",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "UNSUPPORTED",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.5276,
+   "peak_python_bytes": 37550
+  },
+  {
+   "id": "HO-0333",
+   "label": "must_flag",
+   "family": "docx.media_bytes",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "UNSUPPORTED",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.6569,
+   "peak_python_bytes": 37710
+  },
+  {
+   "id": "HO-0334",
+   "label": "must_flag",
+   "family": "docx.dtd",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "UNSUPPORTED",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.5127,
+   "peak_python_bytes": 37602
+  },
+  {
+   "id": "HO-0335",
+   "label": "must_flag",
+   "family": "docx.dtd",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "UNSUPPORTED",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.4671,
+   "peak_python_bytes": 29325
+  },
+  {
+   "id": "HO-0336",
+   "label": "must_flag",
+   "family": "docx.embedded_xlsx",
+   "generator": "ooxml",
+   "variant": "exact",
+   "status": "UNSUPPORTED",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.4903,
+   "peak_python_bytes": 29663
+  },
+  {
+   "id": "HO-0337",
+   "label": "must_flag",
+   "family": "docx.embedded_xlsx",
+   "generator": "ooxml",
+   "variant": "upper",
+   "status": "UNSUPPORTED",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.5047,
+   "peak_python_bytes": 37811
+  },
+  {
+   "id": "HO-0338",
+   "label": "must_flag",
+   "family": "ole.encrypted",
+   "generator": "raw",
+   "variant": "exact",
+   "status": "INCOMPLETE",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.5104,
+   "peak_python_bytes": 37780
+  },
+  {
+   "id": "HO-0339",
+   "label": "must_flag",
+   "family": "ole.encrypted",
+   "generator": "raw",
+   "variant": "upper",
+   "status": "INCOMPLETE",
+   "outcome": "FN_FLAGGED",
+   "channels": [],
+   "seconds": 0.6689,
+   "peak_python_bytes": 37388
+  },
+  {
+   "id": "HO-0340",
+   "label": "malformed",
+   "family": "pdf.truncated",
+   "generator": "raw",
+   "variant": "-",
+   "status": "ERROR",
+   "outcome": "FAIL_CLOSED_OK",
+   "channels": [],
+   "seconds": 0.654,
+   "peak_python_bytes": 37523
+  },
+  {
+   "id": "HO-0341",
+   "label": "malformed",
+   "family": "pdf.garbage",
+   "generator": "raw",
+   "variant": "-",
+   "status": "ERROR",
+   "outcome": "FAIL_CLOSED_OK",
+   "channels": [],
+   "seconds": 0.5146,
+   "peak_python_bytes": 38099
+  },
+  {
+   "id": "HO-0342",
+   "label": "malformed",
+   "family": "pdf.header_only",
+   "generator": "raw",
+   "variant": "-",
+   "status": "ERROR",
+   "outcome": "FAIL_CLOSED_OK",
+   "channels": [],
+   "seconds": 0.4645,
+   "peak_python_bytes": 37515
+  },
+  {
+   "id": "HO-0343",
+   "label": "malformed",
+   "family": "pdf.no_xref",
+   "generator": "raw",
+   "variant": "-",
+   "status": "ERROR",
+   "outcome": "FAIL_CLOSED_OK",
+   "channels": [],
+   "seconds": 0.4771,
+   "peak_python_bytes": 37777
+  },
+  {
+   "id": "HO-0344",
+   "label": "malformed",
+   "family": "docx.truncated",
+   "generator": "ooxml",
+   "variant": "-",
+   "status": "ERROR",
+   "outcome": "FAIL_CLOSED_OK",
+   "channels": [],
+   "seconds": 0.469,
+   "peak_python_bytes": 29277
+  },
+  {
+   "id": "HO-0345",
+   "label": "malformed",
+   "family": "docx.bad_xml",
+   "generator": "ooxml",
+   "variant": "-",
+   "status": "ERROR",
+   "outcome": "FAIL_CLOSED_OK",
+   "channels": [],
+   "seconds": 0.4737,
+   "peak_python_bytes": 37860
+  },
+  {
+   "id": "HO-0346",
+   "label": "malformed",
+   "family": "docx.zip_bomb",
+   "generator": "ooxml",
+   "variant": "-",
+   "status": "INCOMPLETE",
+   "outcome": "FAIL_CLOSED_OK",
+   "channels": [],
+   "seconds": 0.6883,
+   "peak_python_bytes": 37370
+  },
+  {
+   "id": "HO-0347",
+   "label": "malformed",
+   "family": "docx.deep_xml",
+   "generator": "ooxml",
+   "variant": "-",
+   "status": "INCOMPLETE",
+   "outcome": "FAIL_CLOSED_OK",
+   "channels": [],
+   "seconds": 0.5291,
+   "peak_python_bytes": 37502
+  },
+  {
+   "id": "HO-0348",
+   "label": "malformed",
+   "family": "json.deep",
+   "generator": "stdlib",
+   "variant": "-",
+   "status": "INCOMPLETE",
+   "outcome": "FAIL_CLOSED_OK",
+   "channels": [],
+   "seconds": 0.491,
+   "peak_python_bytes": 29325
+  },
+  {
+   "id": "HO-0349",
+   "label": "malformed",
+   "family": "pdf.bomb_stream",
+   "generator": "raw",
+   "variant": "-",
+   "status": "INCOMPLETE",
+   "outcome": "FAIL_CLOSED_OK",
+   "channels": [],
+   "seconds": 0.707,
+   "peak_python_bytes": 37419
+  },
+  {
+   "id": "HO-0350",
+   "label": "negative",
+   "family": "pdf.rewritten",
+   "generator": "reportlab",
+   "variant": "rewritten",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4858,
+   "peak_python_bytes": 37547
+  },
+  {
+   "id": "HO-0351",
+   "label": "negative",
+   "family": "pdf.rewritten",
+   "generator": "reportlab",
+   "variant": "rewritten",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4762,
+   "peak_python_bytes": 37889
+  },
+  {
+   "id": "HO-0352",
+   "label": "negative",
+   "family": "pdf.rewritten",
+   "generator": "reportlab",
+   "variant": "rewritten",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.5791,
+   "peak_python_bytes": 37547
+  },
+  {
+   "id": "HO-0353",
+   "label": "negative",
+   "family": "pdf.rewritten",
+   "generator": "reportlab",
+   "variant": "rewritten",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4594,
+   "peak_python_bytes": 37707
+  },
+  {
+   "id": "HO-0354",
+   "label": "negative",
+   "family": "pdf.rewritten",
+   "generator": "reportlab",
+   "variant": "rewritten",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4683,
+   "peak_python_bytes": 37259
+  },
+  {
+   "id": "HO-0355",
+   "label": "negative",
+   "family": "pdf.rewritten",
+   "generator": "reportlab",
+   "variant": "rewritten",
+   "status": "NO_FINDINGS_WITHIN_SCOPE",
+   "outcome": "TN",
+   "channels": [],
+   "seconds": 0.4799,
+   "peak_python_bytes": 37649
+  }
+ ]
+}
