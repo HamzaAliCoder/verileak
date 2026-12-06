@@ -95,7 +95,11 @@ runs:
       run: |
         # GitHub starts bash with -e; VeriLeak's exit code is handled below.
         set +e -uo pipefail
-        mapfile -t paths < <(printf '%s\n' "$VL_PATHS" | sed '/^[[:space:]]*$/d')
+        # A read loop, not mapfile: macOS runners have bash 3.2.
+        paths=()
+        while IFS= read -r line; do
+          case "$line" in *[![:space:]]*) paths+=("$line") ;; esac
+        done < <(printf '%s\n' "$VL_PATHS")
         if [ "${#paths[@]}" -eq 0 ]; then echo "::error::paths is empty"; exit 64; fi
         args=(--format "$VL_FORMAT" --output "$VL_REPORT" --path-style "$VL_PATH_STYLE")
         while IFS= read -r glob; do
