@@ -117,3 +117,47 @@ def test_cli_is_quiet_for_ignored_files(repo: Path, capsys: pytest.CaptureFixtur
     doc.write_text("nothing here", encoding="utf-8")
     main(["verify", str(doc), "--expected-file", str(f)])
     assert "warning" not in capsys.readouterr().err
+
+
+@needs_git
+def test_require_ignored_stops_before_scanning(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    f = _values(repo / "expected.txt")
+    doc = repo / "out.txt"
+    doc.write_text(f"leak {NAME}", encoding="utf-8")
+    code = main(["verify", str(doc), "--expected-file", str(f), "--require-ignored"])
+    captured = capsys.readouterr()
+    assert code == 64
+    assert "file1 is inside a git work tree and not ignored" in captured.err
+    assert "(--require-ignored)" in captured.err
+    assert captured.out == ""  # no scan ran
+    assert "expected.txt" not in captured.err
+    assert NAME not in captured.err
+
+
+@needs_git
+def test_require_ignored_accepts_ignored_files(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    f = _values(repo / "secret" / "expected.txt")
+    doc = repo / "out.txt"
+    doc.write_text(f"leak {NAME}", encoding="utf-8")
+    code = main(
+        ["verify", str(doc), "--expected-file", str(f), "--require-ignored", "--format", "json"]
+    )
+    assert code == 1  # the scan ran and found the leak
+    assert NAME not in capsys.readouterr().out
+
+
+def test_require_ignored_accepts_files_outside_a_work_tree(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    f = _values(tmp_path / "plain" / "expected.txt")
+    if repocheck._work_tree(f.resolve()) is not None:
+        pytest.skip("temporary directory is inside a git work tree")
+    doc = tmp_path / "out.txt"
+    doc.write_text("nothing here", encoding="utf-8")
+    code = main(["verify", str(doc), "--expected-file", str(f), "--require-ignored"])
+    assert code == 0
+    capsys.readouterr()

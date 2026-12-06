@@ -181,10 +181,14 @@ def scan_cmd(**kwargs: object) -> None:
     _run(expected=None, **kwargs)  # type: ignore[arg-type]
 
 
-def _warn_if_committable(label: str, path: str) -> None:
-    # Advisory only (T-27). The label is printed, not the path or any value.
-    from verileak.repocheck import warning_for
+def _warn_if_committable(label: str, path: str, *, require_ignored: bool = False) -> None:
+    # Advisory by default (T-27); with --require-ignored the run stops instead.
+    # The label is printed, not the path or any value.
+    from verileak.repocheck import exposure, warning_for
 
+    if require_ignored and exposure(path) not in ("outside", "ignored"):
+        message = warning_for(label, path) or f"expected-values file {label} could not be checked"
+        raise ConfigError(message.removeprefix("warning: ") + " (--require-ignored)")
     message = warning_for(label, path)
     if message:
         click.echo(message, err=True)
@@ -200,21 +204,31 @@ def _warn_if_committable(label: str, path: str) -> None:
 )
 @click.option("--expected-stdin", is_flag=True, help="Read expected values from stdin.")
 @click.option("--allow-short", is_flag=True, help="Accept short or low-entropy values.")
+@click.option(
+    "--require-ignored",
+    is_flag=True,
+    help="Stop (exit 64) unless every expected-values file is outside a git work tree "
+    "or ignored by git. Used by the pre-commit hook.",
+)
 @_common
 def verify_cmd(
-    expected_files: tuple[str, ...], expected_stdin: bool, allow_short: bool, **kwargs: object
+    expected_files: tuple[str, ...],
+    expected_stdin: bool,
+    allow_short: bool,
+    require_ignored: bool,
+    **kwargs: object,
 ) -> None:
     """Check that the expected values do not appear anywhere in the files."""
     sources: list[ExpectedValues] = []
     for i, path in enumerate(expected_files, 1):
         sources.append(ExpectedValues.from_file(path, source=f"file{i}", allow_short=allow_short))
-        _warn_if_committable(f"file{i}", path)
+        _warn_if_committable(f"file{i}", path, require_ignored=require_ignored)
     if expected_stdin:
         lines = sys.stdin.read().splitlines()
         sources.append(ExpectedValues.from_lines(lines, source="stdin", allow_short=allow_short))
     if not sources and os.environ.get(ENV_VAR):
         sources.append(ExpectedValues.from_env(allow_short=allow_short))
-        _warn_if_committable("env1", os.environ[ENV_VAR])
+        _warn_if_committable("env1", os.environ[ENV_VAR], require_ignored=require_ignored)
     if not sources:
         raise ConfigError(f"verify needs --expected-file, --expected-stdin or {ENV_VAR}")
     merged = ExpectedValues(
