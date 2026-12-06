@@ -30,3 +30,7 @@ Rules that keep the project trustworthy:
   a bug, not a benchmark case ID.
 - **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/).
   The message describes what was tested and what was not.
+
+## Code of conduct
+
+This project follows the [Contributor Covenant 2.1](CODE_OF_CONDUCT.md).
