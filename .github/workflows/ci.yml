@@ -57,6 +57,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: uv sync
       - run: uv run pytest --cov --cov-report=term --cov-fail-under=90
+      - name: Built-in self-test (synthetic files, worker isolation)
+        run: uv run verileak selftest
       - name: Pure-Python backend only (no pyahocorasick)
         run: |
           uv pip uninstall pyahocorasick
@@ -77,6 +79,7 @@ jobs:
           uv pip install --python /tmp/clean dist/*.whl
           /tmp/clean/bin/python -c "import verileak; print(verileak.__version__)"
           /tmp/clean/bin/python scripts/check_licenses.py
+          /tmp/clean/bin/verileak selftest
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist

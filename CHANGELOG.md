@@ -30,6 +30,11 @@ All notable changes are recorded here. The format follows
   memory limit (Job Object on Windows, `RLIMIT_AS` on Linux; reported as
   unenforced on macOS), JSON results validated field by field, no values on
   the command line.
+- `verileak selftest`: twelve checks on synthetic files (leaks in text,
+  JSON, CSV, PDF page text, metadata, superseded revisions and unreferenced
+  objects; clean controls; fail-closed cases) and an environment summary
+  without values, paths or user names. Run in CI on every platform and
+  against the installed wheel.
 - Eight built-in detectors with evidence classes (validated, format,
   context).
 - Command line: `verileak scan`, `verileak verify`, `verileak version`.

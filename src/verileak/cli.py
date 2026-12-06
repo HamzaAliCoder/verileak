@@ -10,6 +10,7 @@ unsupported, 3 error, 64 usage error.
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 from collections.abc import Sequence
@@ -193,6 +194,34 @@ def verify_cmd(
         [v for s in sources for v in s], source="+".join(s.source for s in sources)
     )
     _run(expected=merged, **kwargs)  # type: ignore[arg-type]
+
+
+@cli.command("selftest")
+@click.option("--format", "fmt", type=click.Choice(["text", "json"]), default="text")
+@click.option("--isolation", type=click.Choice(["process", "none"]), default="process")
+def selftest_cmd(fmt: str, isolation: str) -> None:
+    """Check that VeriLeak works on this machine (synthetic files only).
+
+    The output holds check names, statuses and versions, never values, paths
+    or user names, so it can be attached to a bug report.
+    """
+    from verileak import selftest
+
+    result = selftest.main("none" if isolation == "none" else "process")
+    if fmt == "json":
+        click.echo(json.dumps(result, indent=2))
+    else:
+        for check in result["checks"]:
+            mark = "ok  " if check["passed"] else "FAIL"
+            click.echo(
+                f"{mark}  {check['name']:<30} expected {check['expected']}, got {check['actual']}"
+            )
+        click.echo("environment:")
+        for key, val in result["environment"].items():
+            click.echo(f"  {key}: {val}")
+        verdict = "all checks passed" if result["passed"] else "SOME CHECKS FAILED"
+        click.echo(f"{verdict} ({result['duration_s']} s)")
+    sys.exit(0 if result["passed"] else 3)
 
 
 @cli.command("version")

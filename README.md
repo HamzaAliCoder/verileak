@@ -42,7 +42,7 @@ redacted.pdf  [pdf]  LEAK_DETECTED
   high    KNOWN_EXACT         known-value     pdf.rev.page.content_strings  rev0/page1  expected:file1:1  (rev=0; only in superseded revisions; seen_by=P2)
   high    KNOWN_EXACT         known-value     pdf.rev.page.text  rev0/page1  expected:file1:1  (rev=0; only in superseded revisions; seen_by=P1)
   note    pdf.superseded_revision
-  coverage: 11 channel instance(s) inspected, 0 other
+  coverage: 12 channel instance(s) inspected, 0 other
 
 Targets: 1 (1 LEAK_DETECTED)
 Status: LEAK_DETECTED (exit 1)
@@ -58,6 +58,16 @@ uv run verileak scan exports/
 
 The output shows a reference (`expected:file1:1`) instead of the value.
 Matching file and folder names are shown as `<segment#n>`.
+
+Each file is inspected in a separate worker process with a hard timeout and
+a memory limit ([details](docs/isolation.md)). To check that VeriLeak works
+on your machine, run the built-in self-test. It uses synthetic files only,
+and its output contains no values or paths, so you can attach it to a bug
+report:
+
+```sh
+uv run verileak selftest
+```
 
 ## Results and exit codes
 
@@ -82,7 +92,7 @@ report. Errors can never be accepted.
 | Text, Markdown | body (UTF-8, UTF-16; other encodings marked partial), HTML comments noted |
 | JSON, JSON Lines | keys, strings (escapes decoded), number literals, every duplicate key |
 | CSV, TSV | header, cells, and values split across neighbouring cells |
-| PDF (spike) | page text by two independent paths, every incremental revision, document info, XMP, form fields, annotations, outlines, attachments |
+| PDF (spike) | page text by two independent paths (the second also reads Form XObjects), every incremental revision, objects that no revision references, document info, XMP, form fields, annotations, outlines, attachments |
 | All | the file name |
 
 Matching runs on several normalised forms of the text. They handle Unicode
