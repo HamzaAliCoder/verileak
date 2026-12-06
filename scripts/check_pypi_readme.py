@@ -1,4 +1,4 @@
-"""Check that a built wheel's long description has no relative links or images.
+"""Check a built wheel's PyPI page: no relative links or images, project URLs present.
 
     python scripts/check_pypi_readme.py dist/*.whl
 
@@ -25,6 +25,9 @@ def check(wheel: str) -> list[str]:
     problems += [f"relative image {m}" for m in RELATIVE_IMAGE.findall(body)]
     if "Description-Content-Type: text/markdown" not in metadata:
         problems.append("long description is not text/markdown")
+    for label in ("Repository", "Documentation", "Issues"):
+        if f"Project-URL: {label}," not in metadata:
+            problems.append(f"project URL {label} is missing")
     if len(body) < 1000:
         problems.append("long description is missing or too short")
     return problems

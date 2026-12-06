@@ -30,6 +30,13 @@ dependencies = [
     "defusedxml>=0.7.1",
 ]
 
+[project.urls]
+Homepage = "https://hamzaalicoder.github.io/verileak/"
+Documentation = "https://hamzaalicoder.github.io/verileak/"
+Repository = "https://github.com/HamzaAliCoder/verileak"
+Issues = "https://github.com/HamzaAliCoder/verileak/issues"
+Changelog = "https://github.com/HamzaAliCoder/verileak/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 fast = ["pyahocorasick>=2.1"]
 

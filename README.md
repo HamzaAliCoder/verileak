@@ -5,7 +5,9 @@
 
 # VeriLeak
 
+[![PyPI](https://img.shields.io/pypi/v/verileak)](https://pypi.org/project/verileak/)
 [![CI](https://github.com/HamzaAliCoder/verileak/actions/workflows/ci.yml/badge.svg)](https://github.com/HamzaAliCoder/verileak/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-hamzaalicoder.github.io-0b7285)](https://hamzaalicoder.github.io/verileak/)
 [![Python 3.11–3.14](https://img.shields.io/badge/python-3.11%E2%80%933.14-3776ab)](pyproject.toml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-0b7285)](LICENSE)
 

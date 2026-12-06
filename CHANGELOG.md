@@ -6,6 +6,10 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Package metadata now lists project URLs (documentation, repository,
+  issues, changelog), so the PyPI page links back to the project.
+
 ## [0.1.0] - 2026-12-06
 
 First public release: 0.1.0rc1 plus the changes below. Published to PyPI
