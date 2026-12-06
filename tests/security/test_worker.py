@@ -20,8 +20,18 @@ import pdf_fixtures as fx
 NAME = canaries.NAME
 
 
+UNENFORCED = "worker.memory_limit_unenforced"
+
+
 def _comparable(report: Any) -> list[dict[str, Any]]:
-    return [t.to_dict() for t in report.targets]
+    """Target dicts without the platform note that only isolated runs carry."""
+    out = []
+    for t in report.targets:
+        d = t.to_dict()
+        if sys.platform == "darwin":  # asserted separately below
+            d["observations"] = [o for o in d["observations"] if o["id"] != UNENFORCED]
+        out.append(d)
+    return out
 
 
 def _corpus(tmp_path: Path) -> Path:
