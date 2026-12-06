@@ -16,6 +16,10 @@ All notable changes are recorded here. The format follows
   small files).
 
 ### Added
+- Sealed corpus kit (`benchmarks/sealed`): someone other than the author
+  scores VeriLeak on their own labelled files with `run.py`; `--check`
+  validates the manifest and hashes; result files carry no values and are
+  checked for them before the run ends.
 - CI builds a CycloneDX 1.5 SBOM of the runtime dependencies
   (`dist/verileak.cdx.json`) next to the wheel.
 - `verify` warns on stderr when an expected-values file is tracked by git or

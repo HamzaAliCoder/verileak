@@ -109,8 +109,10 @@ directory is ignored by git.
 
 ## External validation proposal
 
-Not started. Nobody has been contacted. Proposed steps, for the owner to
-approve one by one:
+Not started. Nobody has been contacted. The tooling for step 2 exists:
+the [sealed corpus kit](../sealed/README.md) scores VeriLeak on someone
+else's files, and only value-free result files leave their machine.
+Proposed steps, for the owner to approve one by one:
 
 1. Ask an independent reviewer to read this specification and the generator,
    and to report cases that are easy for VeriLeak by construction.

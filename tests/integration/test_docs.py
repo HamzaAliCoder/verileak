@@ -53,6 +53,11 @@ DOC_FILES = [
     "SECURITY.md",
     "CONTRIBUTING.md",
     *(str(p.relative_to(ROOT)) for p in sorted((ROOT / "docs").glob("*.md"))),
+    *(
+        str(p.relative_to(ROOT))
+        for p in sorted((ROOT / "benchmarks").rglob("*.md"))
+        if "results" not in p.parts
+    ),
 ]
 
 
