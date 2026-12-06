@@ -11,8 +11,9 @@ inputs:
     required: true
   expected-values:
     description: >
-      Values that must not appear, one per line. Pass a secret
-      (for example `secrets.VERILEAK_EXPECTED`); it is written to a
+      Values that must not appear, one per line. Always pass a secret
+      (for example `secrets.VERILEAK_EXPECTED`): GitHub prints plain inputs in
+      the job log, and only secrets are masked. The values are written to a
       file readable only by the runner user and never placed on a command line.
       Leave empty to run the built-in detectors only (`verileak scan`).
     required: false
@@ -88,12 +89,13 @@ runs:
         VL_ACCEPT: ${{ inputs.accept-incomplete }}
         VL_FAIL: ${{ inputs.fail-on-findings }}
       run: |
-        set -uo pipefail
+        # GitHub starts bash with -e; VeriLeak's exit code is handled below.
+        set +e -uo pipefail
         mapfile -t paths < <(printf '%s\n' "$VL_PATHS" | sed '/^[[:space:]]*$/d')
         if [ "${#paths[@]}" -eq 0 ]; then echo "::error::paths is empty"; exit 64; fi
         args=(--format "$VL_FORMAT" --output "$VL_REPORT" --path-style "$VL_PATH_STYLE")
         while IFS= read -r glob; do
-          [ -n "$glob" ] && args+=(--accept-incomplete "$glob")
+          if [ -n "$glob" ]; then args+=(--accept-incomplete "$glob"); fi
         done < <(printf '%s\n' "$VL_ACCEPT")
         if [ -n "$VL_VALUES" ]; then
           values="$RUNNER_TEMP/verileak-expected-$$.txt"
