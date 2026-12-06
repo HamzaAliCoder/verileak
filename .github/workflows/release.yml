@@ -1,0 +1,111 @@
+name: Release
+
+# Runs only when the maintainer publishes a GitHub release (tag vX.Y.Z).
+# Publishing uses PyPI trusted publishing (OIDC): no token is stored.
+# Before the first run, register this workflow as a trusted publisher on
+# PyPI (project "verileak", workflow "release.yml", environment "pypi").
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  UV_LOCKED: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  build:
+    name: Build and check distributions
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Tag must match the package version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(uv run --no-project python -c "exec(open('src/verileak/_version.py').read()); print(__version__)")
+          test "$TAG" = "v$version" || { echo "::error::tag $TAG does not match version $version"; exit 1; }
+      - run: uv build
+      - run: uvx twine check --strict dist/*
+      - run: uv run --no-project python scripts/check_pypi_readme.py dist/*.whl
+      - name: Software bill of materials (CycloneDX)
+        run: |
+          mkdir -p sbom
+          uv export --frozen --no-dev --format cyclonedx1.5 --output-file sbom/verileak.cdx.json
+      - name: Smoke-test the wheel in a fresh environment
+        run: |
+          uv venv /tmp/clean
+          uv pip install --python /tmp/clean dist/*.whl
+          /tmp/clean/bin/verileak selftest
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: sbom/
+
+  attest:
+    name: Build provenance attestation
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # sign the attestation with the workflow's OIDC identity
+      attestations: write # store the attestation in the repository
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+
+  pypi:
+    name: Publish to PyPI (trusted publishing)
+    needs: [build, attest]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/verileak/
+    permissions:
+      id-token: write # PyPI trusted publishing exchanges this token; no stored secret
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  release-assets:
+    name: Attach distributions and SBOM to the GitHub release
+    needs: [build, pypi]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # upload assets to the release that triggered this run
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: assets/
+          merge-multiple: true
+      - name: Upload assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          (cd assets && sha256sum * > SHA256SUMS.txt)
+          gh release upload "$TAG" assets/* --repo "$REPO" --clobber
