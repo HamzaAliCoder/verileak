@@ -105,6 +105,15 @@ def _common(func: click.decorators.FC) -> click.decorators.FC:
             help="'process' inspects each file in a bounded worker process.",
         ),
         click.option(
+            "--jobs",
+            "-j",
+            type=click.IntRange(min=1, max=64),
+            default=1,
+            show_default=True,
+            help="Worker processes running at the same time (process isolation only). "
+            "Peak memory can reach JOBS x the worker memory limit.",
+        ),
+        click.option(
             "--max-memory",
             type=click.IntRange(min=1),
             metavar="BYTES",
@@ -134,6 +143,7 @@ def _run(
     path_style: str,
     follow_symlinks: bool,
     isolation: str,
+    jobs: int,
     max_memory: int | None,
     max_file_size: int | None,
     timeout: float | None,
@@ -152,6 +162,7 @@ def _run(
         follow_symlinks=follow_symlinks,
         fingerprint_key=key,
         isolation="none" if isolation == "none" else "process",
+        jobs=jobs,
     )
     _emit(report, fmt, output)
     sys.exit(report.exit_code())

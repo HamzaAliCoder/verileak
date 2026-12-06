@@ -9,6 +9,7 @@ can change after review or user feedback.
 - [x] Every incremental PDF revision, and objects no revision references
 - [x] PDF text through two independent paths, including Form XObjects
 - [x] Isolated worker processes with deadline and memory limit
+- [x] Parallel isolated workers (`--jobs N`) and lazy adapter imports
 - [x] `verileak selftest`
 - [x] DOCX with tracked changes, comments, notes, properties, relationships and embedded documents
 - [x] Internal holdout benchmark with a separate generator ([SPEC](benchmarks/holdout/SPEC.md))

@@ -59,11 +59,32 @@ Outcomes:
   the diagnostic `error.worker_exit` and the observation `worker.exit_code`.
   The result is `ERROR`.
 
-## Cost
+## Cost and parallel workers
 
-Each file starts one interpreter. On the development machine (Windows 11,
-Python 3.13) this added about 1 s per PDF. Isolation can be turned off for
-trusted input with `--isolation none`.
+Each file starts one interpreter. A worker imports only the adapter for its
+file's format, so a text or DOCX file does not load the PDF library.
+
+`--jobs N` (Python: `scan(..., jobs=N)`) runs up to N workers at the same
+time. Every file still gets its own fresh process with the same limits; the
+parent only waits for them. The report lists targets in the same order as
+with `--jobs 1`, so results are reproducible. Peak memory can reach N times
+the worker memory limit, so lower `--max-memory` when raising `--jobs`.
+
+Measured on the development machine (Windows 11, 8 logical CPUs,
+Python 3.13), 48 small PDF and DOCX files, median of 3 runs:
+
+| | wall time | speed-up |
+|---|---|---|
+| before lazy adapter imports, `--jobs 1` | 21.1 s | 1.0x |
+| `--jobs 1` | 14.3 s | 1.5x |
+| `--jobs 2` | 8.8 s | 2.4x |
+| `--jobs 4` | 6.5 s | 3.2x |
+| `--jobs 8` | 5.8 s | 3.6x |
+
+Most of the time per small file is interpreter start-up; large files gain
+less from imports and more from parallel workers. Numbers from one machine
+only. Isolation can be turned off for trusted input with `--isolation none`
+(`--jobs` then has no effect and is refused above 1).
 
 ## Limits of this design
 

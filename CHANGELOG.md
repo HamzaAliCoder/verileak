@@ -6,7 +6,14 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Worker start-up: adapters are imported on first use, so a worker loads
+  only the parser its file needs (about 32% less time on a mixed set of
+  small files).
+
 ### Added
+- `--jobs N` / `scan(jobs=N)`: up to N isolated workers at the same time,
+  each file still in its own fresh process; target order is unchanged.
 - Structure-aware fuzz tests for the PDF and DOCX adapters (`tests/fuzz`):
   every mutated file must produce a report, never print the planted value
   and never report success after a failed or partial parse; lossless

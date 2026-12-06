@@ -60,7 +60,8 @@ The output shows a reference (`expected:file1:1`) instead of the value.
 Matching file and folder names are shown as `<segment#n>`.
 
 Each file is inspected in a separate worker process with a hard timeout and
-a memory limit ([details](docs/isolation.md)). To check that VeriLeak works
+a memory limit ([details](docs/isolation.md)). Use `--jobs 4` to run
+several workers at once on large folders. To check that VeriLeak works
 on your machine, run the built-in self-test. It uses synthetic files only,
 and its output contains no values or paths, so you can attach it to a bug
 report:
