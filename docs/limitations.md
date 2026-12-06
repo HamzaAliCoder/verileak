@@ -93,9 +93,12 @@ National Insurance numbers and Pakistani CNICs have no public checksum.
 
 ## Resources
 
-- **Timeouts.** The deadline is checked between surfaces and between PDF
-  pages. One pathological page or parser loop can take longer than the
-  timeout. Isolated worker processes are planned.
+- **Timeouts and memory.** The deadline is checked between surfaces and
+  between PDF pages. The command line also runs each file in a worker
+  process with a hard timeout and a memory limit (see
+  [isolation](isolation.md)). The Python API does this only with
+  `isolation="process"`. On macOS the memory limit is not enforced, and this
+  is reported in the result.
 - **PDF object limit.** `max_pdf_objects` bounds the reference-graph walk
   used to find unreferenced objects. When it is reached,
   `pdf.unreferenced_objects` is declared `NOT_INSPECTED_LIMIT`.

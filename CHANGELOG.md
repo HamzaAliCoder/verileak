@@ -26,6 +26,10 @@ All notable changes are recorded here. The format follows
   - objects that no revision references, including members of object
     streams, with per-object coverage gaps for undecodable data and a
     `max_pdf_objects` bound on the reference walk.
+- Worker-process isolation (default on the command line): hard timeout,
+  memory limit (Job Object on Windows, `RLIMIT_AS` on Linux; reported as
+  unenforced on macOS), JSON results validated field by field, no values on
+  the command line.
 - Eight built-in detectors with evidence classes (validated, format,
   context).
 - Command line: `verileak scan`, `verileak verify`, `verileak version`.

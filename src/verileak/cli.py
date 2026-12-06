@@ -35,12 +35,14 @@ _INLINE_MESSAGE = (
 )
 
 
-def _limits(max_file_size: int | None, timeout: float | None) -> Limits:
+def _limits(max_file_size: int | None, timeout: float | None, max_memory: int | None) -> Limits:
     kwargs: dict[str, float] = {}
     if max_file_size is not None:
         kwargs["max_file_bytes"] = max_file_size
     if timeout is not None:
         kwargs["timeout_seconds_per_target"] = timeout
+    if max_memory is not None:
+        kwargs["max_worker_memory_bytes"] = max_memory
     return Limits(**kwargs)  # type: ignore[arg-type]
 
 
@@ -89,6 +91,19 @@ def _common(func: click.decorators.FC) -> click.decorators.FC:
             help="'hashed' replaces paths with keyed identifiers (for public CI logs).",
         ),
         click.option("--follow-symlinks", is_flag=True, help="Follow symbolic links."),
+        click.option(
+            "--isolation",
+            type=click.Choice(["process", "none"]),
+            default="process",
+            show_default=True,
+            help="'process' inspects each file in a bounded worker process.",
+        ),
+        click.option(
+            "--max-memory",
+            type=click.IntRange(min=1),
+            metavar="BYTES",
+            help="Memory limit of each worker process.",
+        ),
         click.option("--max-file-size", type=click.IntRange(min=1), metavar="BYTES"),
         click.option("--timeout", type=click.FloatRange(min=0.001), metavar="SECONDS"),
         click.option(
@@ -112,6 +127,8 @@ def _run(
     accept_incomplete: Sequence[str],
     path_style: str,
     follow_symlinks: bool,
+    isolation: str,
+    max_memory: int | None,
     max_file_size: int | None,
     timeout: float | None,
     fingerprint_key_file: str | None,
@@ -124,10 +141,11 @@ def _run(
             accept_incomplete=tuple(accept_incomplete),
             path_style="hashed" if path_style == "hashed" else "relative",
         ),
-        limits=_limits(max_file_size, timeout),
+        limits=_limits(max_file_size, timeout, max_memory),
         detectors="none" if detectors == "none" else "default",
         follow_symlinks=follow_symlinks,
         fingerprint_key=key,
+        isolation="none" if isolation == "none" else "process",
     )
     _emit(report, fmt, output)
     sys.exit(report.exit_code())

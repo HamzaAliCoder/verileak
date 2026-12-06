@@ -17,8 +17,10 @@ from verileak.loader import discover, read_bounded, sniff
 from verileak.matching import Backend
 from verileak.model import CoverageState, Report, Status
 from verileak.policy import Policy
+from verileak.worker import inspect_isolated
 
 DetectorSpec = Literal["default", "none"] | Sequence[Detector]
+Isolation = Literal["none", "process"]
 
 
 def _detectors(spec: DetectorSpec) -> list[Detector]:
@@ -97,8 +99,14 @@ def scan(
     detectors: DetectorSpec = "default",
     follow_symlinks: bool = False,
     fingerprint_key: FingerprintKey | None = None,
+    isolation: Isolation = "none",
 ) -> Report:
-    """Verify files and directories (recursively). Inputs are never modified."""
+    """Verify files and directories (recursively). Inputs are never modified.
+
+    ``isolation="process"`` inspects each file in a separate worker process
+    with a hard timeout and a memory limit (see docs/isolation.md). It needs
+    ``detectors`` to be ``"default"`` or ``"none"``.
+    """
     paths = (
         [os.fspath(targets)]
         if isinstance(targets, (str, os.PathLike))
@@ -106,6 +114,10 @@ def scan(
     )
     if not paths:
         raise ConfigError("no targets given")
+    if isolation not in ("none", "process"):
+        raise ConfigError("isolation must be 'none' or 'process'")
+    if isolation == "process" and detectors not in ("default", "none"):
+        raise ConfigError("isolation='process' supports only the built-in detector sets")
     run = make_run(
         expected=expected,
         policy=policy,
@@ -117,7 +129,10 @@ def scan(
         ctx = run.context(found.path)
         if found.kind == "file":
             try:
-                _inspect_file(run, ctx, found.path)
+                if isolation == "process":
+                    inspect_isolated(run, ctx, found.path, str(detectors))
+                else:
+                    _inspect_file(run, ctx, found.path)
             except Exception as exc:  # noqa: BLE001 - any failure must fail closed (FC-1)
                 # Keep findings made before the failure; the target cannot succeed.
                 ctx.diagnose("error.engine", exc=exc)

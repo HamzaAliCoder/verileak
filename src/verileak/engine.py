@@ -360,6 +360,18 @@ class TargetContext:
             evidence_class=hit.evidence_class if stricter else old.evidence_class,
         )
 
+    def absorb(self, result: TargetReport) -> None:
+        """Merge a worker's (already validated) result into this context."""
+        self.format = result.format
+        self._coverage.extend(
+            _Coverage(c.location, c.state, list(c.paths)) for c in result.coverage
+        )
+        for f in result.findings:
+            self._findings[(f.rule, f.ref, f.location.channel, f.location.instance)] = f
+        self._observations.extend(result.observations)
+        self._diagnostics.extend(result.diagnostics)
+        self.children.extend(result.children)
+
     def finish(self, policy: Policy) -> TargetReport:
         findings = []
         allow = policy.active_allowlist()
@@ -405,6 +417,7 @@ class Run:
         backend: Backend = "auto",
     ) -> None:
         self.policy = policy or Policy.strict()
+        self.expected = expected
         self.limits = limits or Limits()
         self.fp_key = fingerprint_key or FingerprintKey.random()
         self.guard = OutputGuard(ev.value for ev in expected or ())

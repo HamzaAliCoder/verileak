@@ -50,6 +50,10 @@ class FingerprintKey:
             raise ConfigError("cannot read fingerprint key file") from exc
         return cls(data, stable=True)
 
+    def material(self) -> bytes:
+        """The key bytes, for handing to an isolated worker over a pipe only."""
+        return self._key
+
     def fingerprint(self, value: str) -> str:
         """Return ``fp:<16 hex>`` for the V2-normalised form of ``value``."""
         canonical = normalize(value, View.V2).encode("utf-8")

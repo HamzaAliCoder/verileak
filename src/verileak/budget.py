@@ -26,6 +26,8 @@ class Limits:
     max_csv_field_chars: int = 16 * MiB
     max_expected_values: int = 1_000_000
     timeout_seconds_per_target: float = 60.0
+    #: Memory limit of an isolated worker process (enforced on Windows and Linux).
+    max_worker_memory_bytes: int = 2048 * MiB
 
     def __post_init__(self) -> None:
         for name, value in asdict(self).items():
