@@ -80,3 +80,10 @@ def test_sphinx_toctree_lists_every_page() -> None:
     entries = {line.strip() for line in block.splitlines() if line.strip() and ":" not in line}
     pages = {p.stem for p in (ROOT / "docs").glob("*.md")} - {"index"}
     assert entries == pages
+
+
+def test_search_console_verification_tag_is_kept() -> None:
+    # Removing this tag un-verifies the Google Search Console property for the docs site.
+    conf = (ROOT / "docs" / "conf.py").read_text(encoding="utf-8")
+    assert '<meta name="google-site-verification" ' in conf
+    assert 'content="RiqoXOhVNX-efPKQvbK2r2kjTKi9WVahrc5x122LwjM" />' in conf

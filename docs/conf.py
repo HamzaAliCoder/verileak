@@ -59,5 +59,11 @@ ogp_image_alt = "VeriLeak: find what redaction missed"
 ogp_description_length = 200
 ogp_social_cards = {"enable": False}  # the static card above is used instead
 ogp_enable_meta_description = True
-ogp_custom_meta_tags = ('<meta name="twitter:card" content="summary_large_image">',)
+ogp_custom_meta_tags = (
+    '<meta name="twitter:card" content="summary_large_image">',
+    # Google Search Console ownership (URL-prefix property). Keep permanently:
+    # removing it un-verifies the property.
+    '<meta name="google-site-verification" '
+    'content="RiqoXOhVNX-efPKQvbK2r2kjTKi9WVahrc5x122LwjM" />',
+)
 html_copy_source = False
