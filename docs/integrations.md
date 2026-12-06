@@ -39,6 +39,7 @@ command-line argument. Every integration must keep that rule.
 # conftest.py — the plugin is opt-in, never loaded automatically
 pytest_plugins = ["verileak.pytest_plugin"]
 
+
 # test_export.py
 def test_invoice_has_no_customer_data(tmp_path, verileak):
     pdf = render_invoice(customer=FAKE_CUSTOMER, redact=True, out=tmp_path)
