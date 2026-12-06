@@ -48,11 +48,17 @@ def test_flags_sensitive_content(guard: ModuleType, text: str, rule: str) -> Non
     [
         "contact: zara.testperson@example.com",
         "Hamza Ali <207353521+HamzaAliCoder@users.noreply.github.com>",
+        "committer: GitHub <noreply@github.com>",
         "ordinary prose without anything sensitive",
     ],
 )
 def test_allows_public_content(guard: ModuleType, text: str) -> None:
     assert guard.scan([("README.md", text.encode())]) == []
+
+
+def test_other_github_addresses_are_still_flagged(guard: ModuleType) -> None:
+    text = "".join(["someone", "@", "github.com"])
+    assert ("email_address", "README.md", 1) in guard.scan([("README.md", text.encode())])
 
 
 @pytest.mark.parametrize(

@@ -48,10 +48,11 @@ CONTENT_RULES: dict[str, re.Pattern[str]] = {
     "slack_token": re.compile(_J(["xo", r"x[abpr]-[0-9A-Za-z-]{10,}"])),
 }
 
-# Addresses that are public by design: RFC 2606 reserved domains and GitHub no-reply.
+# Addresses that are public by design: RFC 2606 reserved domains, GitHub user
+# no-reply addresses, and GitHub's own web-flow committer address.
 ALLOWED_EMAIL = re.compile(
-    r"@(example\.(com|org|net)|[\w-]+\.example|[\w.-]+\.(test|invalid|localhost)"
-    r"|users\.noreply\.github\.com)$",
+    r"(@(example\.(com|org|net)|[\w-]+\.example|[\w.-]+\.(test|invalid|localhost)"
+    r"|users\.noreply\.github\.com)|^noreply@github\.com)$",
     re.IGNORECASE,
 )
 
