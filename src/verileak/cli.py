@@ -49,7 +49,11 @@ def _limits(max_file_size: int | None, timeout: float | None, max_memory: int | 
 
 def _emit(report: Report, fmt: str | None, output: str | None) -> None:
     chosen = fmt or ("text" if sys.stdout.isatty() and not output else "json")
-    rendered = report.to_text() if chosen == "text" else report.to_json()
+    rendered = {
+        "text": report.to_text,
+        "json": report.to_json,
+        "sarif": report.to_sarif,
+    }[chosen]()
     if output:
         with open(output, "x", encoding="utf-8", newline="\n") as fh:
             fh.write(rendered)
@@ -63,8 +67,9 @@ def _common(func: click.decorators.FC) -> click.decorators.FC:
         click.option(
             "--format",
             "fmt",
-            type=click.Choice(["text", "json"]),
-            help="Output format (default: text on a terminal, JSON otherwise).",
+            type=click.Choice(["text", "json", "sarif"]),
+            help="Output format: text, json or sarif (SARIF 2.1.0). "
+            "Default: text on a terminal, JSON otherwise.",
         ),
         click.option(
             "-o",

@@ -1,8 +1,8 @@
 # Integration design
 
-> **Design only.** None of the integrations below exists yet, except the
-> existing CLI, JSON output and Python API. Nothing has been published as a
-> separate package, GitHub Action or plugin. Interfaces may change.
+> **Mostly design.** Built so far: the CLI, JSON and SARIF output and the
+> Python API. Everything else below is a design. Nothing has been published
+> as a separate package, GitHub Action or plugin. Interfaces may change.
 
 The aim is to run VeriLeak where documents are **produced**: in tests, in
 commits and in CI. One integration is built at a time, starting with the one
@@ -14,6 +14,7 @@ that gives developers repeated value.
 |---|---|
 | `verileak verify PATHS --expected-file FILE` | exit codes 0 / 1 / 2 / 3 for scripts and CI |
 | `--format json -o report.json` | machine-readable report (schema `verileak-report/1`) |
+| `--format sarif -o report.sarif` | SARIF 2.1.0 for code-scanning tools |
 | `--path-style hashed` | report without file names, for public logs |
 | `--isolation process` | each file in a bounded worker (default in the CLI) |
 | `verileak.scan()`, `scan_text()`, `raise_for_status()` | Python API |
@@ -48,13 +49,26 @@ def test_invoice_has_no_customer_data(tmp_path, verileak):
 - Shipped as an entry point inside the main package (`pytest11`), enabled
   only when pytest loads it; no extra dependency.
 
-## 2. SARIF output (proposed)
+## 2. SARIF output (built)
 
-- `--format sarif`: one result per finding (`ruleId` = channel ID, message
-  without values, location = file and channel path) and one notification per
-  coverage gap.
-- Paths hashed when `--path-style hashed` is used.
-- The output guard applies as for every format.
+`--format sarif` (or `Report.to_sarif()`) writes SARIF 2.1.0, checked
+against the official schema during development:
+
+- one `result` per finding: `ruleId` is the rule (`known-value` or a
+  detector), the level follows the severity, the message holds only the
+  reference (`expected:<list>:<line>`) and the channel; a stable
+  `partialFingerprints` entry lets code-scanning tools track it;
+- the location is the file (`artifactLocation`) plus a logical location
+  with the channel, its instance and, for embedded documents, the path inside
+  the container;
+- every channel that was not fully inspected, and every error, is a
+  `toolExecutionNotification` (accepted gaps as `note`), and
+  `executionSuccessful` is false when the status is `ERROR`, so a viewer
+  cannot show a partly read file as clean;
+- allowlisted findings carry a `suppression`;
+- `--path-style hashed` keeps file names out of the output;
+- the output guard also checks the percent-decoded text, because URIs encode
+  spaces and other characters.
 
 ## 3. pre-commit hook (proposed)
 

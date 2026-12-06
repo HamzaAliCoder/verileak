@@ -18,7 +18,7 @@ can change after review or user feedback.
 
 ## Next: first release candidate
 
-- [ ] SARIF output for code-scanning tools
+- [x] SARIF output for code-scanning tools
 - [ ] pytest plugin: assert that generated files do not contain given values
 - [ ] pre-commit hook
 - [x] Confusable characters (Unicode UTS #39), single characters

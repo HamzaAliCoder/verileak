@@ -266,6 +266,12 @@ class Report:
 
         return render_text(self, color=color)
 
+    def to_sarif(self) -> str:
+        """Serialise to SARIF 2.1.0 through the output guard."""
+        from verileak.sarif import render_sarif
+
+        return render_sarif(self)
+
     def write_json(self, path: str) -> None:
         """Write JSON to a new file. Nothing is written if the guard trips.
 

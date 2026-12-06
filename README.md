@@ -69,6 +69,10 @@ report:
 uv run verileak selftest
 ```
 
+For code-scanning tools, `--format sarif -o report.sarif` writes SARIF
+2.1.0. Coverage gaps appear as tool notifications, so a partly inspected file
+is never shown as clean.
+
 ## Results and exit codes
 
 | Status | Exit code | Meaning |
@@ -133,7 +137,7 @@ conclusions.
 - [Formats and channels](docs/formats.md), [limitations](docs/limitations.md),
   [worker isolation](docs/isolation.md)
 - [Architecture](docs/architecture.md), [threat model](docs/threat-model.md)
-- [Integration design](docs/integrations.md) (pytest, SARIF, pre-commit, CI: not built yet)
+- [Integration design](docs/integrations.md) (SARIF built; pytest, pre-commit and CI designed)
 - [Roadmap](ROADMAP.md), [changelog](CHANGELOG.md), [citation](CITATION.cff)
 
 ## Security

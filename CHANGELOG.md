@@ -7,6 +7,9 @@ All notable changes are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `--format sarif` and `Report.to_sarif()`: SARIF 2.1.0 output. Coverage
+  gaps and errors are tool notifications; allowlisted findings are
+  suppressions; the output guard also checks percent-decoded text.
 - View V4: look-alike characters from other scripts (Unicode confusables,
   UTS #39, data file 16.0.0) are matched. Such findings have the new
   evidence class `KNOWN_CONFUSABLE` and severity medium.
