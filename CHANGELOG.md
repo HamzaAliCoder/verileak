@@ -20,7 +20,8 @@ All notable changes are recorded here. The format follows
 - File discovery with symlink and special-file safety, and bounded reading.
 - Adapters for text, Markdown, JSON, JSON Lines and CSV/TSV.
 - PDF adapter (technical spike):
-  - every revision, read through two extraction paths;
+  - every revision, read through two extraction paths; the second path
+    also reads Form XObjects, with a cycle check and a depth limit;
   - metadata, XMP, form fields, annotations, outlines and attachments;
   - objects that no revision references, including members of object
     streams, with per-object coverage gaps for undecodable data and a

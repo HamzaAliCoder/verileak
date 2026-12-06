@@ -185,14 +185,15 @@ def _resolve(obj: Any) -> Any:
     return obj.get_object() if isinstance(obj, IndirectObject) else obj
 
 
-def _xobject_kinds(page: Any, max_depth: int = 32) -> set[str]:
-    """Subtypes of XObjects reachable from a page, including nested forms.
+def _xobjects(page: Any, max_depth: int = 32) -> tuple[set[str], list[Any]]:
+    """Subtypes of XObjects reachable from a page, and its Form XObjects.
 
     Walks Form XObject resources iteratively with a visited set (reference
     cycles are legal in malformed files) and a depth limit; ``"/Limit"`` is
-    added when the depth limit stops the walk.
+    added to the subtypes when the depth limit stops the walk.
     """
     kinds: set[str] = set()
+    forms: list[Any] = []
     seen: set[int] = set()
     stack: list[tuple[Any, int]] = [(page, 0)]
     while stack:
@@ -202,19 +203,19 @@ def _xobject_kinds(page: Any, max_depth: int = 32) -> set[str]:
         if not isinstance(xobjects, dict):
             continue
         for ref in xobjects.values():
-            key = id(_resolve(ref))
-            if key in seen:
-                continue
-            seen.add(key)
             xobj = _resolve(ref)
+            if id(xobj) in seen or not isinstance(xobj, dict):
+                continue
+            seen.add(id(xobj))
             subtype = str(xobj.get("/Subtype", ""))
             kinds.add(subtype)
             if subtype == "/Form":
-                if depth + 1 >= max_depth:
+                if depth + 1 > max_depth:
                     kinds.add("/Limit")
-                else:
-                    stack.append((xobj, depth + 1))
-    return kinds
+                    continue
+                forms.append(xobj)
+                stack.append((xobj, depth + 1))
+    return kinds, forms
 
 
 def _outline_titles(items: Any) -> Iterator[str]:
@@ -303,12 +304,20 @@ def _inspect_revision(reader: PdfReader, ctx: TargetContext, rev: int, latest: b
             revisions=revs,
             in_latest=latest,
         )
+        kinds: set[str] = set()
         with group as (p1, p2), _pypdf_errors():
             stream = page.get_contents()
             if stream is not None:
                 raw = stream.get_data()
                 ctx.budget.charge_decompressed(len(raw))
                 p2.emit(content_strings(raw), path="P2")
+            # P2 also reads every Form XObject drawn from this page, nested
+            # ones included; a decode failure fails the whole group closed.
+            kinds, forms = _xobjects(page)
+            for index, form in enumerate(forms, 1):
+                raw = form.get_data()
+                ctx.budget.charge_decompressed(len(raw))
+                p2.emit(content_strings(raw), where=f"{where}/form{index}", path="P2")
             p1.emit(page.extract_text() or "", path="P1")
         annots = _resolve(page.get("/Annots"))
         if annots:
@@ -324,16 +333,8 @@ def _inspect_revision(reader: PdfReader, ctx: TargetContext, rev: int, latest: b
                     action = _resolve(annot.get("/A")) or {}
                     if isinstance(action, dict) and "/URI" in action:
                         ch.emit(str(action["/URI"]), where=f"{where}/annot{j}/URI")
-        kinds = _xobject_kinds(page)
         if "/Image" in kinds:
             ctx.declare("pdf.rev.page.image", CoverageState.NOT_INSPECTED_UNSUPPORTED, where)
-        if "/Form" in kinds:
-            # P2 reads only the page content stream, not Form XObjects.
-            ctx.declare(
-                "pdf.rev.page.form_xobject.content_strings",
-                CoverageState.NOT_INSPECTED_UNSUPPORTED,
-                where,
-            )
         if "/Limit" in kinds:
             ctx.declare("pdf.rev.page.xobject_tree", CoverageState.NOT_INSPECTED_LIMIT, where)
 

@@ -224,26 +224,47 @@ def test_pdf_input_unchanged(tmp_path: Path) -> None:
     assert r.status is Status.LEAK_DETECTED
 
 
-FORM_GAP = "pdf.rev.page.form_xobject.content_strings"
+TREE_GAP = "pdf.rev.page.xobject_tree"
 
 
 @pytest.mark.parametrize("nested", [False, True], ids=["form", "nested-form"])
-def test_form_xobject_text_found_by_p1_and_p2_gap_declared(tmp_path: Path, nested: bool) -> None:
+def test_form_xobject_text_found_by_p1_and_p2(tmp_path: Path, nested: bool) -> None:
     r = run(tmp_path, fx.in_form_xobject(f"Dear {NAME}", nested=nested))
     assert r.status is Status.LEAK_DETECTED
     assert found(r)["pdf.rev.page.text"][0] == ("P1",)
-    assert gaps(r)[FORM_GAP] is CoverageState.NOT_INSPECTED_UNSUPPORTED
+    assert found(r)["pdf.rev.page.content_strings"][0] == ("P2",)
+    assert gaps(r) == {}
 
 
-def test_clean_form_xobject_is_not_success(tmp_path: Path) -> None:
+def test_clean_form_xobject_is_inspected(tmp_path: Path) -> None:
     r = run(tmp_path, fx.in_form_xobject("Quarterly summary"))
-    assert r.status is Status.UNSUPPORTED
-    assert set(gaps(r)) == {FORM_GAP}
-    assert r.to_dict()["targets"][0]["coverage"]  # machine-readable record exists
-    assert FORM_GAP in r.to_json()
+    assert r.status is Status.NO_FINDINGS_WITHIN_SCOPE
+    assert gaps(r) == {}
 
 
 def test_form_xobject_reference_cycle_terminates(tmp_path: Path) -> None:
     r = run(tmp_path, fx.self_referencing_form())
-    assert r.status in {Status.UNSUPPORTED, Status.ERROR, Status.INCOMPLETE}
-    assert FORM_GAP in gaps(r)
+    assert TREE_GAP not in gaps(r)
+    assert r.status is not Status.LEAK_DETECTED
+
+
+def test_form_xobject_depth_limit_is_declared(tmp_path: Path) -> None:
+    r = run(tmp_path, fx.deep_forms(40, f"Dear {NAME}"))
+    assert gaps(r)[TREE_GAP] is CoverageState.NOT_INSPECTED_LIMIT
+    assert r.status is not Status.NO_FINDINGS_WITHIN_SCOPE
+
+
+def test_form_xobject_within_depth_limit_found_by_p2(tmp_path: Path) -> None:
+    r = run(tmp_path, fx.deep_forms(20, f"Dear {NAME}"))
+    assert TREE_GAP not in gaps(r)
+    assert found(r)["pdf.rev.page.content_strings"][0] == ("P2",)
+
+
+def test_form_xobject_over_stream_limit_fails_closed(tmp_path: Path) -> None:
+    r = run(
+        tmp_path,
+        fx.deep_forms(2, "x" * 20_000),
+        limits=Limits(max_decompressed_bytes_per_stream=10_000),
+    )
+    assert r.status is Status.INCOMPLETE
+    assert gaps(r)["pdf.rev.page.content_strings"] is CoverageState.NOT_INSPECTED_LIMIT

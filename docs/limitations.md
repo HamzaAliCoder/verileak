@@ -21,7 +21,8 @@ the result `INCOMPLETE` or `UNSUPPORTED`.
 **Inspected:**
 - objects in the file that no revision refers to (see below for limits);
 - page text through two paths: pypdf extraction (P1) and VeriLeak's own
-  scan of content-stream strings (P2);
+  scan of content-stream strings (P2), which also reads Form XObjects,
+  nested ones included;
 - every incremental revision;
 - the document information dictionary and XMP metadata;
 - form field names and values;
@@ -43,10 +44,8 @@ the result `INCOMPLETE` or `UNSUPPORTED`.
   objects cannot be decrypted and are declared as `pdf.unreferenced_objects:
   NOT_INSPECTED_ENCRYPTED`. If no revision can be opened, which objects are
   unreferenced is unknown, and that is declared too;
-- **text inside Form XObjects on the P2 path**: P1 (pypdf) reads this text,
-  but VeriLeak's own scanner reads only the page content stream. Pages that
-  use Form XObjects (including nested ones) carry
-  `pdf.rev.page.form_xobject.content_strings: NOT_INSPECTED_UNSUPPORTED`.
+- Form XObjects nested more than 32 levels deep, declared as
+  `pdf.rev.page.xobject_tree: NOT_INSPECTED_LIMIT`.
 
 **Not inspected, and not yet declared in the coverage record:**
 - the structure tree (`/Alt`, `/ActualText`), optional-content layer names,

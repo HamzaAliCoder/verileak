@@ -315,3 +315,31 @@ def with_object_streams(base: bytes) -> bytes:
     with pikepdf.open(io.BytesIO(base)) as pdf:
         pdf.save(out, object_stream_mode=pikepdf.ObjectStreamMode.generate)
     return out.getvalue()
+
+
+def deep_forms(depth: int, text: str) -> bytes:
+    """A chain of ``depth`` Form XObjects; only the innermost draws text."""
+    writer = _writer_with_page(b"q /Fm0 Do Q", ["/FlateDecode"])
+    inner_ref = None
+    for level in reversed(range(depth)):
+        body = show_text(text) if inner_ref is None else f"q /Fm{level + 1} Do Q".encode()
+        form = _stream(body, ["/FlateDecode"])
+        form[NameObject("/Type")] = NameObject("/XObject")
+        form[NameObject("/Subtype")] = NameObject("/Form")
+        form[NameObject("/BBox")] = ArrayObject(
+            [NumberObject(0)] * 2 + [NumberObject(612), NumberObject(792)]
+        )
+        if inner_ref is not None:
+            form[NameObject("/Resources")] = DictionaryObject(
+                {
+                    NameObject("/XObject"): DictionaryObject(
+                        {NameObject(f"/Fm{level + 1}"): inner_ref}
+                    )
+                }
+            )
+        inner_ref = writer._add_object(form)
+    page = writer.pages[0]
+    page[NameObject("/Resources")][NameObject("/XObject")] = DictionaryObject(
+        {NameObject("/Fm0"): inner_ref}
+    )
+    return _bytes(writer)
