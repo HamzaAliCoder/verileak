@@ -8,6 +8,7 @@ data is synthetic.
 | G3 baseline (32 cases) | first comparison with two other tools | none: shares generators with the tests | `benchmarks/README.md` |
 | Internal holdout (355 files) | detection, silent misses, false positives, fail-open, by channel | **internal**: separate generator, same author | `benchmarks/holdout/SPEC.md`, `RESULTS.md` |
 | Sealed corpus kit | the same metrics on someone else's files, without sharing them | independent once run by an unrelated party | `benchmarks/sealed/README.md` |
+| Extraction experiments (10 files) | what a text-extraction check concludes on PDF and DOCX redaction mistakes | **internal** | `benchmarks/experiments/README.md` |
 
 ## Latest internal holdout result
 
@@ -17,6 +18,17 @@ data is synthetic.
 the corpus, its generator and VeriLeak share one author. Wilson 95 %
 intervals are in the result files; for example 0/108 false positives means
 a rate below about 3.4 %, not zero.
+
+## Experiments: what text extraction misses
+
+Two small experiments ask whether checking a redacted file by extracting and
+searching its text finds the name that was left behind. Three PDF extractors
+returned the name when a black box was drawn over it, but none of them showed a
+name kept only in an earlier PDF revision or in the metadata. The three DOCX
+extractors did not show tracked deletions, comments or document properties.
+VeriLeak 0.1.0 reported all eight leaks and passed both correctly redacted files.
+Method, commands, versions and limitations are in
+[benchmarks/experiments](https://github.com/HamzaAliCoder/verileak/blob/main/benchmarks/experiments/README.md).
 
 ## Reproduce
 

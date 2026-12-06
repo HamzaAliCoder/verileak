@@ -16,6 +16,10 @@ All notable changes are recorded here. The format follows
   (`.githooks/pre-push`) reject commits that use the maintainer's name
   without the maintainer's no-reply address; addresses are never printed.
 - Package metadata lists the maintainer.
+- `benchmarks/experiments`: two reproducible internal experiments (PDF and DOCX)
+  comparing text-extraction checks with VeriLeak on synthetic redaction
+  mistakes, with fixtures, checksums and raw results; a test keeps the
+  published VeriLeak result true for every fixture.
 - Documentation site: link-preview (OpenGraph) tags with the social card,
   page descriptions, `sitemap.xml` and `robots.txt`.
 

@@ -1,0 +1,37 @@
+[
+  {
+    "case": "black_box_over_text",
+    "pypdf": "visible in text",
+    "pdfminer.six": "visible in text",
+    "PyMuPDF": "visible in text",
+    "VeriLeak": "LEAK_DETECTED pdf.rev.page.content_strings,pdf.rev.page.text"
+  },
+  {
+    "case": "white_text",
+    "pypdf": "visible in text",
+    "pdfminer.six": "visible in text",
+    "PyMuPDF": "visible in text",
+    "VeriLeak": "LEAK_DETECTED pdf.rev.page.content_strings,pdf.rev.page.text"
+  },
+  {
+    "case": "incremental_save",
+    "pypdf": "not seen",
+    "pdfminer.six": "not seen",
+    "PyMuPDF": "not seen",
+    "VeriLeak": "LEAK_DETECTED pdf.rev.page.content_strings,pdf.rev.page.text"
+  },
+  {
+    "case": "metadata_only",
+    "pypdf": "not seen",
+    "pdfminer.six": "not seen",
+    "PyMuPDF": "not seen",
+    "VeriLeak": "LEAK_DETECTED pdf.rev.info"
+  },
+  {
+    "case": "correct_removal",
+    "pypdf": "not seen",
+    "pdfminer.six": "not seen",
+    "PyMuPDF": "not seen",
+    "VeriLeak": "NO_FINDINGS_WITHIN_SCOPE"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "case": "tracked_deletion",
+    "python-docx": "not seen",
+    "docx2txt": "not seen",
+    "mammoth": "not seen",
+    "VeriLeak": "LEAK_DETECTED docx.body"
+  },
+  {
+    "case": "comment",
+    "python-docx": "not seen",
+    "docx2txt": "not seen",
+    "mammoth": "not seen",
+    "VeriLeak": "LEAK_DETECTED docx.comments"
+  },
+  {
+    "case": "hidden_text",
+    "python-docx": "visible in text",
+    "docx2txt": "visible in text",
+    "mammoth": "visible in text",
+    "VeriLeak": "LEAK_DETECTED docx.body"
+  },
+  {
+    "case": "document_properties",
+    "python-docx": "not seen",
+    "docx2txt": "not seen",
+    "mammoth": "not seen",
+    "VeriLeak": "LEAK_DETECTED docx.core_props"
+  },
+  {
+    "case": "correct_removal",
+    "python-docx": "not seen",
+    "docx2txt": "not seen",
+    "mammoth": "not seen",
+    "VeriLeak": "NO_FINDINGS_WITHIN_SCOPE"
+  }
+]
