@@ -265,6 +265,26 @@ def selftest_cmd(fmt: str, isolation: str) -> None:
     sys.exit(0 if result["passed"] else 3)
 
 
+@cli.command("demo")
+@click.argument("directory", type=click.Path(file_okay=False))
+def demo_cmd(directory: str) -> None:
+    """Create a folder of synthetic documents where redaction went wrong.
+
+    DIRECTORY must not exist. The files contain one fictional name; nothing
+    is downloaded. Then run the command that is printed.
+    """
+    from verileak import demo
+
+    try:
+        paths = demo.build(directory)
+    except FileExistsError as exc:
+        raise ConfigError("the demo directory already exists; choose a new one") from exc
+    click.echo(f"Created 6 synthetic documents in {paths['documents']}")
+    click.echo("Five still contain a fictional name in places a viewer does not show.")
+    click.echo("Run:")
+    click.echo(f'  verileak verify "{paths["documents"]}" --expected-file "{paths["expected"]}"')
+
+
 @cli.command("version")
 def version_cmd() -> None:
     """Show VeriLeak and key dependency versions."""

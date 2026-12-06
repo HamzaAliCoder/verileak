@@ -16,6 +16,9 @@ All notable changes are recorded here. The format follows
   small files).
 
 ### Added
+- `verileak demo DIR`: six synthetic documents showing five ways redaction
+  fails (incremental PDF save, unreferenced PDF object, tracked deletion,
+  comment, JSON unicode escapes) and one correct rewrite.
 - Fuzz tests for the text, Markdown, JSON and CSV adapters, including
   detection of values written with JSON unicode escapes and inside quoted
   CSV fields.

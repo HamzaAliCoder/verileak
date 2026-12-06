@@ -19,6 +19,17 @@ uv run verileak selftest
 or paths. Optional: `pip install ".[fast]"` adds pyahocorasick for faster
 matching of long value lists.
 
+## See it work first
+
+```sh
+uv run verileak demo ./verileak-demo
+uv run verileak verify ./verileak-demo/documents --expected-file ./verileak-demo/expected.txt
+```
+
+`demo` writes six synthetic documents with one fictional name into a new
+folder (it never overwrites). Five still contain the name somewhere a viewer
+does not show it.
+
 ## Check a file for values that should be gone
 
 1. Put the values that must not appear in a file, one per line, **outside
