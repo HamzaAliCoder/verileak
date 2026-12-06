@@ -31,6 +31,8 @@ jobs:
       - run: uv run ruff format --check
       - run: uv run ruff check
       - run: uv run mypy
+      - name: Workflow and action security audit (zizmor)
+        run: uvx zizmor@1.33.1 --offline --min-severity medium .github/workflows action.yml
       - name: Public-safety guard over the whole history
         run: uv run python scripts/check_public_safety.py --all-history
 
