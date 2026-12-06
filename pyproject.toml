@@ -77,6 +77,7 @@ known-local-folder = ["canaries", "canary_plugin", "docx_fixtures", "pdf_fixture
 "benchmarks/cases.py" = ["E501", "S106"]  # one case per line; synthetic fixture password
 "benchmarks/holdout/generate.py" = ["E501", "S106"]  # OOXML templates; synthetic fixture password
 "benchmarks/holdout/run.py" = ["E501"]  # report table rows
+"benchmarks/holdout/compare.py" = ["E501", "S603", "S607"]  # report rows; runs the comparator tools
 "tests/docx_fixtures.py" = ["E501"]  # OOXML namespace and relationship URIs
 "scripts/**" = ["T20", "S603", "S607"]
 
