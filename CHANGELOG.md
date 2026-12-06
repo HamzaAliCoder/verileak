@@ -7,6 +7,10 @@ All notable changes are recorded here. The format follows
 ## [Unreleased]
 
 ### Changed
+- macOS: the worker memory limit is now polled. The parent reads the
+  worker's physical footprint every 50 ms and kills it above the limit
+  (`limit.memory_polled`, result `ERROR`); results carry
+  `worker.memory_limit_polled` instead of `worker.memory_limit_unenforced`.
 - Worker start-up: adapters are imported on first use, so a worker loads
   only the parser its file needs (about 32% less time on a mixed set of
   small files).

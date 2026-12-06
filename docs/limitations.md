@@ -138,8 +138,9 @@ National Insurance numbers and Pakistani CNICs have no public checksum.
   between PDF pages. The command line also runs each file in a worker
   process with a hard timeout and a memory limit (see
   [isolation](isolation.md)). The Python API does this only with
-  `isolation="process"`. On macOS the memory limit is not enforced, and this
-  is reported in the result.
+  `isolation="process"`. On macOS the kernel does not enforce the memory
+  limit; VeriLeak polls the worker's memory and kills it above the limit,
+  which is weaker, and the result says "polled".
 - **PDF object limit.** `max_pdf_objects` bounds the reference-graph walk
   used to find unreferenced objects. When it is reached,
   `pdf.unreferenced_objects` is declared `NOT_INSPECTED_LIMIT`.

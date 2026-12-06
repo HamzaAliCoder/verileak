@@ -42,7 +42,7 @@ Nothing is unpickled. A result that does not validate is reported as
 | Limit | Windows | Linux | macOS |
 |---|---|---|---|
 | Hard wall-clock timeout (target timeout + 5 s) | process killed | process group killed | process group killed |
-| Memory (`--max-memory`, default 2 GiB) | Job Object process memory limit | `RLIMIT_AS` | **not enforced**: reported as `worker.memory_limit_unenforced` |
+| Memory (`--max-memory`, default 2 GiB) | Job Object process memory limit | `RLIMIT_AS` | **polled**: the parent reads the worker's physical footprint (`proc_pid_rusage`) every 50 ms and kills it above the limit; reported as `worker.memory_limit_polled` (`worker.memory_limit_unenforced` if polling is unavailable) |
 | No further processes | Job Object, active process limit 1 | not enforced | not enforced |
 | Worker killed when VeriLeak exits | Job Object kill-on-close | not guaranteed | not guaranteed |
 | Core dumps disabled | n/a (no dump is requested) | `RLIMIT_CORE = 0` | `RLIMIT_CORE = 0` |
@@ -58,6 +58,9 @@ Outcomes:
 - **Crash or non-zero exit.** The target gets `worker: NOT_INSPECTED_ERROR`,
   the diagnostic `error.worker_exit` and the observation `worker.exit_code`.
   The result is `ERROR`.
+- **Over the limit on macOS.** The watchdog kills the worker. The target gets
+  `worker: NOT_INSPECTED_ERROR` and the diagnostic `limit.memory_polled`. The
+  result is `ERROR`.
 
 ## Cost and parallel workers
 
@@ -94,5 +97,9 @@ only. Isolation can be turned off for trusted input with `--isolation none`
   boundary, not a filesystem sandbox.
 - `RLIMIT_AS` limits address space, not resident memory, so the limit that
   has an effect on Linux is somewhat lower than the number suggests.
+- On macOS the memory limit is polled, not enforced by the kernel. Memory
+  allocated and used between two readings (50 ms) is not seen, and processes
+  started by the worker are not counted. It is a backstop against runaway
+  parsers, not a guarantee.
 - Custom detector objects cannot be sent to a worker. With
   `isolation="process"` only the built-in detector sets are accepted.

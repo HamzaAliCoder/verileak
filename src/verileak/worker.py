@@ -15,8 +15,11 @@ Design (see docs/isolation.md):
   grace period, and the target is ``NOT_INSPECTED_TIMEOUT``.
 * Memory: on Windows a Job Object limits process memory, allows no child
   processes and kills the worker when the handle closes. On Linux the worker
-  sets ``RLIMIT_AS``. macOS does not enforce ``RLIMIT_AS``; this is reported
-  as the observation ``worker.memory_limit_unenforced``.
+  sets ``RLIMIT_AS``. macOS does not enforce ``RLIMIT_AS``; there the parent
+  polls the worker's physical footprint and kills it above the limit. That is
+  weaker than a kernel limit (a spike between two polls is not seen), so it
+  is reported as the observation ``worker.memory_limit_polled``. If polling
+  is unavailable, ``worker.memory_limit_unenforced`` is reported.
 * Core dumps are disabled in the worker (``RLIMIT_CORE = 0``) where the
   platform supports it, so expected values cannot end up in a dump file.
 * The worker's stderr is discarded: messages from libraries may quote
@@ -31,6 +34,8 @@ import os
 import signal
 import subprocess
 import sys
+import threading
+from collections.abc import Callable
 from dataclasses import replace
 from typing import Any
 
@@ -54,6 +59,8 @@ MAX_RESULT_BYTES = 256 * 1024 * 1024
 MAX_CHILD_DEPTH = 32
 EXIT_OK = 0
 EXIT_BAD_JOB = 70
+#: Interval of the memory watchdog where the OS limit is not enforced (macOS).
+POLL_SECONDS = 0.05
 
 _BOOTSTRAP = (
     "import sys,json;"
@@ -104,6 +111,57 @@ def _search_path() -> list[str]:
     return [p for p in sys.path if p and os.path.isabs(p)]
 
 
+Probe = Callable[[int], int | None]
+
+
+def _memory_probe() -> Probe | None:
+    """Footprint probe for platforms whose kernel does not enforce the limit."""
+    if sys.platform != "darwin":
+        return None
+    from verileak import _macmem
+
+    return _macmem.footprint_probe()
+
+
+class _MemoryWatchdog:
+    """Poll a worker's memory and kill it above the limit (best effort)."""
+
+    def __init__(self, proc: subprocess.Popen[bytes], probe: Probe, limit: int) -> None:
+        self.proc = proc
+        self.probe = probe
+        self.limit = limit
+        self.exceeded = False
+        self.working = False  # at least one successful reading
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._loop, name="verileak-memwatch", daemon=True)
+        self._thread.start()
+
+    def _loop(self) -> None:
+        while not self._stop.is_set() and self.proc.poll() is None:
+            used = self.probe(self.proc.pid)
+            if used is not None:
+                self.working = True
+                if used > self.limit:
+                    self.exceeded = True
+                    _kill(self.proc)
+                    return
+            self._stop.wait(POLL_SECONDS)
+
+    def stop(self) -> None:
+        self._stop.set()
+        self._thread.join()
+
+
+def _mark_polled(report: TargetReport) -> TargetReport:
+    observations = tuple(
+        replace(o, id="worker.memory_limit_polled")
+        if o.id == "worker.memory_limit_unenforced"
+        else o
+        for o in report.observations
+    )
+    return replace(report, observations=observations)
+
+
 def inspect_isolated(run: Run, ctx: TargetContext, path: str, detectors: str) -> None:
     """Inspect ``path`` in a worker process and merge the result into ``ctx``."""
     limits = run.limits
@@ -121,6 +179,7 @@ def inspect_isolated(run: Run, ctx: TargetContext, path: str, detectors: str) ->
         **popen_kw,
     )
     job_handle = None
+    watchdog = None
     try:
         if sys.platform == "win32":
             from verileak import _winjob
@@ -128,6 +187,9 @@ def inspect_isolated(run: Run, ctx: TargetContext, path: str, detectors: str) ->
             # Assigned before the job is written: the worker reads its job
             # first, so no document byte is parsed outside the Job Object.
             job_handle = _winjob.confine(proc, limits.max_worker_memory_bytes)
+        probe = _memory_probe()
+        if probe is not None:
+            watchdog = _MemoryWatchdog(proc, probe, limits.max_worker_memory_bytes)
         payload = (
             json.dumps(_search_path()).encode()
             + b"\n"
@@ -144,10 +206,16 @@ def inspect_isolated(run: Run, ctx: TargetContext, path: str, detectors: str) ->
             ctx.diagnose("limit.timeout_hard")
             return
     finally:
+        if watchdog is not None:
+            watchdog.stop()
         if job_handle is not None:
             from verileak import _winjob
 
             _winjob.close(job_handle)
+    if watchdog is not None and watchdog.exceeded:
+        ctx.declare("worker", CoverageState.NOT_INSPECTED_ERROR)
+        ctx.diagnose("limit.memory_polled")
+        return
     if proc.returncode != EXIT_OK:
         ctx.declare("worker", CoverageState.NOT_INSPECTED_ERROR)
         ctx.diagnose("error.worker_exit", exc=None)
@@ -159,6 +227,8 @@ def inspect_isolated(run: Run, ctx: TargetContext, path: str, detectors: str) ->
         ctx.declare("worker", CoverageState.NOT_INSPECTED_ERROR)
         ctx.diagnose("error.worker_protocol")
         return
+    if watchdog is not None and watchdog.working:
+        result = _mark_polled(result)
     ctx.absorb(result)
 
 

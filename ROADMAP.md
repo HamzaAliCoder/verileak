@@ -15,7 +15,7 @@ can change after review or user feedback.
 - [x] Internal holdout benchmark with a separate generator ([SPEC](benchmarks/holdout/SPEC.md))
 - [ ] Independent evaluation of the benchmark by someone other than the author
 - [x] Fuzzing of the PDF and DOCX adapters (structure-aware, Hypothesis)
-- [ ] macOS worker memory limit
+- [x] macOS worker memory limit: polled footprint watchdog (kernel enforcement is not available)
 
 ## Next: first release candidate
 

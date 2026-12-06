@@ -21,6 +21,7 @@ NAME = canaries.NAME
 
 
 UNENFORCED = "worker.memory_limit_unenforced"
+POLLED = "worker.memory_limit_polled"
 
 
 def _comparable(report: Any) -> list[dict[str, Any]]:
@@ -29,7 +30,9 @@ def _comparable(report: Any) -> list[dict[str, Any]]:
     for t in report.targets:
         d = t.to_dict()
         if sys.platform == "darwin":  # asserted separately below
-            d["observations"] = [o for o in d["observations"] if o["id"] != UNENFORCED]
+            d["observations"] = [
+                o for o in d["observations"] if o["id"] not in (UNENFORCED, POLLED)
+            ]
         out.append(d)
     return out
 
@@ -153,7 +156,10 @@ def test_memory_limit_is_enforced(tmp_path: Path) -> None:
     assert r.status is Status.ERROR
     t = r.targets[0]
     exceptions = {d.exception_type for d in t.diagnostics}
-    assert "MemoryError" in exceptions or "error.worker_exit" in {d.code for d in t.diagnostics}
+    codes = {d.code for d in t.diagnostics}
+    # Linux/Windows: the allocation fails or the worker exits. macOS: the
+    # parent's footprint watchdog kills the worker.
+    assert "MemoryError" in exceptions or codes & {"error.worker_exit", "limit.memory_polled"}
 
 
 @pytest.mark.skipif(sys.platform == "darwin", reason="macOS does not enforce RLIMIT_AS")
@@ -170,10 +176,12 @@ def test_modest_memory_limit_still_inspects(tmp_path: Path) -> None:
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
-def test_memory_limit_unenforced_is_reported_on_macos(tmp_path: Path) -> None:
+def test_memory_limit_is_polled_on_macos(tmp_path: Path) -> None:
     (tmp_path / "a.txt").write_text("hello world", encoding="utf-8")
     r = scan(str(tmp_path / "a.txt"), expected=[NAME], isolation="process")
-    assert "worker.memory_limit_unenforced" in {o.id for o in r.targets[0].observations}
+    ids = {o.id for o in r.targets[0].observations}
+    assert POLLED in ids
+    assert UNENFORCED not in ids
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows Job Object")
