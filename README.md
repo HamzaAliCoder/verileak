@@ -10,6 +10,7 @@
 [![Docs](https://img.shields.io/badge/docs-hamzaalicoder.github.io-0b7285)](https://hamzaalicoder.github.io/verileak/)
 [![Python 3.11–3.14](https://img.shields.io/badge/python-3.11%E2%80%933.14-3776ab)](pyproject.toml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-0b7285)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/HamzaAliCoder/verileak?style=social)](https://github.com/HamzaAliCoder/verileak/stargazers)
 
 **Find what redaction missed.**
 
@@ -24,6 +25,20 @@ together with a record of what was and was not inspected.
 
 > **Status: alpha (0.1.0).** Interfaces may change before 1.0.
 
+## Features
+
+- **Checks hidden places as well as visible text.** Earlier PDF revisions, unreferenced PDF objects,
+  metadata, XMP, annotations, attachments, form fields, Word comments, tracked changes, headers and footers,
+  JSON keys and CSV headers.
+- **Catches values that only look different.** Matching survives zero-width characters, odd whitespace,
+  case, Unicode compatibility forms and look-alike letters from other scripts.
+- **Never prints what it finds.** Reports point to the location and the line in your expected-values file,
+  never to the sensitive value itself.
+- **Fails closed.** Anything it could not inspect is reported as partial. It never calls a file "clean".
+- **Runs where you need it.** CLI, Python API, pytest plugin, pre-commit hooks, GitHub Action, SARIF output
+  for code scanning.
+- **Formats:** PDF, DOCX, JSON / JSON Lines, CSV / TSV, plain text and Markdown.
+
 ## Try it in one minute
 
 ```sh
@@ -33,7 +48,7 @@ verileak verify /tmp/verileak-demo/documents \
     --expected-file /tmp/verileak-demo/expected.txt
 ```
 
-<img src="docs/assets/demo.svg" alt="Output of verileak demo and verileak verify: five synthetic documents reported as LEAK_DETECTED with their channels, one as NO_FINDINGS_WITHIN_SCOPE" width="100%">
+<img src="docs/assets/demo.gif" alt="Animated terminal recording: Output of verileak demo and verileak verify: five synthetic documents reported as LEAK_DETECTED with their channels, one as NO_FINDINGS_WITHIN_SCOPE" width="100%">
 
 The demo folder holds five documents where redaction went wrong (an
 incrementally saved PDF, a PDF object no page uses, a tracked deletion in
@@ -199,6 +214,19 @@ conclusions.
 - [Benchmarks and how to reproduce them](docs/benchmarks.md)
 - [Experiments: what text extraction misses in PDF and Word files](benchmarks/experiments/README.md) (internal, reproducible)
 - [Roadmap](ROADMAP.md), [changelog](CHANGELOG.md), [citation](CITATION.cff)
+
+## Contributing
+
+Bug reports, false positives, false negatives and new format ideas are all welcome.
+
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+- Look for issues labelled [`good first issue`](https://github.com/HamzaAliCoder/verileak/labels/good%20first%20issue)
+  or [`help wanted`](https://github.com/HamzaAliCoder/verileak/labels/help%20wanted).
+- Found a redaction failure VeriLeak misses? Open an issue with a **synthetic** reproduction. Never attach a real
+  document.
+- Report security problems privately as described in [SECURITY.md](SECURITY.md).
+
+If VeriLeak is useful to you, a ⭐ on the repository helps other people find it.
 
 ## Security
 
