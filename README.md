@@ -65,6 +65,7 @@ sixth as `NO_FINDINGS_WITHIN_SCOPE`.
 | Tests | pytest plugin: `verileak.assert_absent(path, values=[...])` |
 | Before commits | pre-commit hooks `verileak-verify`, `verileak-scan` |
 | CI | GitHub Action `HamzaAliCoder/verileak`, SARIF for code scanning |
+| Container | `docker run --rm -v "$PWD:/work:ro" ghcr.io/hamzaalicoder/verileak verify . --expected-file expected.txt` |
 
 ## Why
 

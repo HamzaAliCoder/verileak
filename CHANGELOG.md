@@ -7,6 +7,8 @@ All notable changes are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- Container image `ghcr.io/hamzaalicoder/verileak`, built from the released PyPI
+  package and published on each release.
 - Governance, copyright, authorship and name/logo policy: GOVERNANCE.md,
   COPYRIGHT.md, AUTHORS.md, TRADEMARK.md; official sources listed in the
   README, the documentation, NOTICE and CITATION.cff.

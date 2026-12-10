@@ -1,0 +1,73 @@
+name: Container image
+
+# Publishes ghcr.io/hamzaalicoder/verileak from the released PyPI package
+# when a GitHub release is published, or on demand for an existing version.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Released version to package (for example 0.1.0)
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: container
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: Build and push image
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Resolve version
+        id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          INPUT: ${{ inputs.version }}
+        run: |
+          v="${INPUT:-${TAG#v}}"
+          if ! printf '%s' "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([a-z0-9.]*)?$'; then
+            echo "invalid version: $v" >&2; exit 1
+          fi
+          echo "value=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for the version on PyPI
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          for _ in $(seq 1 30); do
+            if curl -fsS "https://pypi.org/pypi/verileak/$VERSION/json" > /dev/null; then exit 0; fi
+            sleep 20
+          done
+          echo "verileak $VERSION not found on PyPI" >&2; exit 1
+
+      - name: Build
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/verileak"
+          docker build --pull --build-arg "VERILEAK_VERSION=$VERSION" \
+            -t "$image:$VERSION" -t "$image:latest" .
+          docker run --rm "$image:$VERSION" --version
+
+      - name: Push
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/verileak"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image:$VERSION"
+          docker push "$image:latest"
+          docker logout ghcr.io
